@@ -81,6 +81,16 @@
     .notes-line{margin-top:8px;font-size:.88rem;color:var(--amber-ink)}
     .icon-btn{border:0;background:#eef2ff;color:#2f4eb4;border-radius:10px;padding:6px 10px;font-weight:700;font-size:.88rem}
     .history{display:none;padding:clamp(18px,4vw,30px)}.history h2{margin:0 0 6px}.history-intro{color:var(--muted);line-height:1.7;margin:0 0 18px}.history-item{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px;margin:12px 0}.history-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.history-score{font-size:1.2rem;font-weight:800;color:var(--blue)}.history-date{color:var(--muted);font-size:.88rem}.history-item details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.history-item summary{cursor:pointer;font-weight:700;color:#46536c}.history-miss{border-top:1px solid #edf0f6;margin-top:10px;padding-top:10px}.history-miss .sentence{direction:ltr;text-align:left;font-family:Georgia,serif;line-height:1.7}.history-miss .typed{direction:ltr;text-align:left;color:var(--red);margin-top:4px;overflow-wrap:anywhere}.history-notes{font-size:.86rem;color:var(--amber-ink);margin-top:4px}.empty-history{padding:24px;text-align:center;border:1px dashed #cbd3e2;border-radius:16px;color:var(--muted);line-height:1.8}
+    .install-help{width:100%;margin-top:14px;background:#3159d9;color:#fff}
+    .install-help:hover{background:#2446b8}
+    .install-overlay{position:fixed;inset:0;z-index:1000;background:#111827aa;display:grid;place-items:center;padding:16px}
+    .install-overlay[hidden]{display:none}
+    .install-dialog{direction:rtl;text-align:right;width:min(540px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:24px;box-shadow:0 20px 70px #0004}
+    .install-dialog h2{margin:0 0 8px;font-size:1.3rem}
+    .install-dialog p,.install-dialog li{color:#46536c;line-height:1.8}
+    .install-dialog ol{padding-right:24px}
+    .install-dialog .note{background:#fff8e9;border-radius:12px;padding:12px;color:#715624}
+    .install-dialog .close-row{display:flex;justify-content:flex-start;margin-top:16px}
     .footer{text-align:center;color:#7b879b;font-size:.82rem;margin-top:18px}
     @media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;order:2}.voice-wrap{width:100%;margin:3px 0 0}header{align-items:flex-start}.badge{font-size:.8rem}}
     @media(max-width:440px){.shell{padding:16px 10px 35px}.badge{display:none}.main{padding:16px 12px}.btn{padding:10px 13px}.key{height:44px;font-size:1.05rem}.kb{padding:6px}.kb-row{gap:4px}.dot{width:30px;height:30px}}
@@ -126,6 +136,7 @@
         <div class="stat"><span>تمت الإجابة</span><strong id="answeredStat">0 / 10</strong></div>
         <div class="stat"><span>مرات الاستماع المتبقية</span><strong id="playsStat">3</strong></div>
         <div class="tip">نصيحة: بعد كتابة الجملة، اقرئيها مرة واحدة بصوت منخفض وقارني الأحرف الكبيرة والنقطة قبل الانتقال.</div>
+        <button class="btn install-help" id="installHelpBtn" type="button">📲 احفظي الصفحة على شاشة الآيباد</button>
         <button class="btn soft" id="historyBtn" type="button" style="width:100%;margin-top:15px">النتائج السابقة</button>
         <button class="btn plain" id="restartBtn" type="button" style="width:100%;margin-top:8px">ابدئي من جديد</button>
       </aside>
@@ -148,6 +159,20 @@
       <div id="historyList"></div>
       <button class="btn plain" id="backFromHistoryBtn" type="button" style="margin-top:12px">العودة للتدريب</button>
     </section>
+    <div class="install-overlay" id="installOverlay" hidden>
+      <section class="install-dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+        <h2 id="installTitle">إضافة التدريب إلى شاشة الآيباد</h2>
+        <p>اتبعي هذه الخطوات في Safari حتى تفتحي التدريب مثل التطبيق:</p>
+        <ol>
+          <li>اضغطي زر <b>المشاركة</b> في Safari (مربع مع سهم للأعلى).</li>
+          <li>اختاري <b>إضافة إلى الشاشة الرئيسية</b>. إذا لم يظهر الخيار، اضغطي «المزيد» في القائمة.</li>
+          <li>إذا ظهر خيار <b>فتح كتطبيق ويب</b>، فعّليه، ثم اضغطي <b>إضافة</b>.</li>
+        </ol>
+        <p class="note">للتدريب دون إنترنت: اتركي الإنترنت شغالاً، افتحي الأيقونة التي أُضيفت للشاشة وانتظري تحميل الصفحة مرة واحدة. بعدها تستطيعين تجربة فتحها من الأيقونة دون إنترنت. النطق الصوتي قد يعتمد على الأصوات المحمّلة على الآيباد.</p>
+        <p>هذه الخطوات تضيف أيقونة على الشاشة الرئيسية للآيباد؛ لا تغيّر صفحة البداية التي تظهر عند فتح Safari.</p>
+        <div class="close-row"><button class="btn plain" id="closeInstallHelp" type="button">حسناً</button></div>
+      </section>
+    </div>
     <div class="footer">النص: Leontes and Polixenes</div>
   </div>
 
@@ -516,6 +541,15 @@
   buildKeyboard(); refreshShift(); applyKbMode();
   if("speechSynthesis" in window){ fillVoices(); speechSynthesis.onvoiceschanged = fillVoices; }
   render();
+  const installOverlay = $("installOverlay");
+  function closeInstallHelp(){ installOverlay.hidden = true; document.body.style.overflow = ""; $("installHelpBtn").focus(); }
+  $("installHelpBtn").addEventListener("click", () => {
+    installOverlay.hidden = false; document.body.style.overflow = "hidden"; $("closeInstallHelp").focus();
+  });
+  $("closeInstallHelp").addEventListener("click", closeInstallHelp);
+  installOverlay.addEventListener("click", e => { if(e.target === installOverlay) closeInstallHelp(); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && !installOverlay.hidden) closeInstallHelp(); });
+
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   }
