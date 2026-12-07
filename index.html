@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>تدريب الإملاء | Leontes and Polixenes</title>
+  <style>
+    :root{--ink:#17233b;--muted:#68758d;--blue:#3159d9;--blue-dark:#2446b8;--mint:#e8f7f1;--green:#16815e;--rose:#fff0ee;--red:#b8473d;--line:#e3e8f1;--paper:#fff;--bg:#f4f7fb;--gold:#f2bd57}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 90% 0%,#e8edff 0,transparent 28rem),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+    button,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .shell{width:min(980px,100%);margin:auto;padding:26px 18px 48px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+    .brand{display:flex;align-items:center;gap:12px}.brand-icon{width:46px;height:46px;border-radius:15px;background:#e5eaff;color:var(--blue);display:grid;place-items:center;font-size:23px;font-weight:800}
+    h1{font-size:clamp(1.25rem,3vw,1.8rem);margin:0;letter-spacing:-.03em}.subtitle{color:var(--muted);font-size:.95rem;margin-top:4px}
+    .badge{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:#56637c;font-size:.88rem;white-space:nowrap}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 35px #1a2e5a0a}
+    .main{padding:clamp(20px,4vw,34px)}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+    .step{font-size:.93rem;color:var(--muted);font-weight:650}.step b{color:var(--blue);font-size:1.08rem}
+    .progress{height:8px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:10px 0 24px}.progress span{display:block;height:100%;width:10%;background:linear-gradient(90deg,#5c7cff,#3159d9);border-radius:20px;transition:width .25s}
+    .prompt{border:1px solid #e5eafe;background:#f7f8ff;border-radius:18px;padding:19px 20px;margin-bottom:18px}
+    .prompt-title{font-weight:750;font-size:1.08rem;margin-bottom:5px}.prompt-help{color:var(--muted);font-size:.95rem;line-height:1.7}
+    .listen-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 18px}
+    .btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;transition:transform .12s,background .12s}.btn:active{transform:scale(.98)}
+    .primary{background:var(--blue);color:#fff}.primary:hover{background:var(--blue-dark)}
+    .soft{background:#eef2ff;color:#2f4eb4}.soft:hover{background:#e4eaff}
+    .plain{background:#f1f3f7;color:#46536c}.plain:hover{background:#e7eaf0}
+    .voice-wrap{display:flex;align-items:center;gap:8px;margin-inline-start:auto;color:var(--muted);font-size:.88rem}
+    select{max-width:185px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:8px 30px 8px 10px;direction:ltr}
+    label{display:block;font-weight:750;margin:16px 0 8px}
+    textarea{direction:ltr;text-align:left;width:100%;min-height:122px;resize:vertical;border:1.5px solid #dce2ed;border-radius:15px;padding:15px 16px;line-height:1.65;color:#18233a;background:#fff;outline:none;font-size:1.08rem}
+    textarea:focus{border-color:#7790f5;box-shadow:0 0 0 4px #3159d916}
+    .answer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+    .mode-switch{display:flex;gap:8px;margin:0 0 14px;padding:5px;background:#f1f3f8;border-radius:14px;width:max-content;max-width:100%}
+    .mode-switch button{border:0;border-radius:10px;padding:9px 13px;background:transparent;color:#5b6680;font-weight:700}
+    .mode-switch button.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px #1a2e5a12}
+    .feedback{margin-top:17px;border-radius:15px;padding:15px 17px;line-height:1.8;display:none}.feedback.good{display:block;background:var(--mint);color:#17694f}.feedback.try{display:block;background:var(--rose);color:#75332d}
+    .feedback .your,.feedback .correct{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:1.08rem;margin-top:5px}
+    .feedback .correct{font-weight:700}.wrong-word{color:var(--red);text-decoration:underline;text-decoration-style:wavy;text-underline-offset:3px}
+    .nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+    .side{padding:20px;position:sticky;top:16px}.side h2{font-size:1rem;margin:0 0 14px}.side p{font-size:.9rem;line-height:1.7;color:var(--muted);margin:0 0 17px}
+    .stat{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.94rem}.stat strong{color:var(--blue)}
+    .tip{background:#fff8e9;border:1px solid #f8e9c7;padding:13px;border-radius:14px;color:#715624;font-size:.88rem;line-height:1.65;margin-top:16px}
+    .end{display:none;text-align:center;padding:35px 18px}.end h2{font-size:1.7rem;margin:0 0 8px}.end p{color:var(--muted);line-height:1.8}.score{font-size:2.7rem;color:var(--blue);font-weight:850;margin:14px 0}
+    .review-list{display:none;text-align:right;margin:22px auto 0;max-width:680px}.review-item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#fff}.review-item .en{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:1.05rem;line-height:1.7}.review-item .typed{direction:ltr;text-align:left;color:var(--red);margin:5px 0 10px;overflow-wrap:anywhere}.review-item button{font-size:.9rem}
+    .footer{text-align:center;color:#7b879b;font-size:.82rem;margin-top:18px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;order:2}.voice-wrap{width:100%;margin:3px 0 0}.side h2{margin-bottom:8px}header{align-items:flex-start}.badge{font-size:.8rem}}
+    @media(max-width:440px){.shell{padding:18px 12px 35px}.badge{display:none}.main{padding:19px 15px}.btn{padding:10px 13px}.topline{margin-bottom:15px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><div class="brand-icon" aria-hidden="true">Aa</div><div><h1>تدريب الإملاء</h1><div class="subtitle">Leontes and Polixenes · الصف السادس</div></div></div>
+      <div class="badge">اسمعي، اكتبي، ثم راجعي</div>
+    </header>
+    <div class="layout" id="practiceLayout">
+      <main class="card main" id="practiceCard">
+        <div class="topline"><div class="step">الجملة <b id="currentNum">1</b> من <span id="totalNum">10</span></div><div class="step" id="doneLabel">ابدئي على راحتك</div></div>
+        <div class="progress" role="progressbar" aria-label="التقدم"><span id="progressBar"></span></div>
+        <div class="mode-switch" role="group" aria-label="اختيار طريقة التدريب"><button id="practiceModeBtn" class="active" type="button" aria-pressed="true">تدريب خطوة خطوة</button><button id="examModeBtn" type="button" aria-pressed="false">وضع الامتحان</button></div>
+        <section class="prompt"><div class="prompt-title">جاهزة؟ اسمعي الجملة واكتبيها بالإنجليزية</div><div class="prompt-help">يمكنك تشغيلها أكثر من مرة. بعد الكتابة اضغطي «تحقّق من إجابتي» لتعرفي الكلمات التي تحتاج مراجعة.</div></section>
+        <div class="listen-row">
+          <button class="btn primary" id="listenBtn" type="button">▶ اسمعي الجملة</button>
+          <button class="btn soft" id="slowBtn" type="button" aria-pressed="false">🐢 ببطء</button>
+          <div class="voice-wrap"><label for="voiceSelect" style="margin:0;font-weight:600">الصوت</label><select id="voiceSelect" aria-label="اختيار الصوت الإنجليزي"><option value="">الإنجليزية الافتراضية</option></select></div>
+        </div>
+        <label for="answer">اكتبي ما سمعتِ:</label>
+        <textarea id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the sentence here…"></textarea>
+        <div class="answer-actions"><button class="btn primary" id="checkBtn" type="button">تحقّق من إجابتي</button><button class="btn plain" id="showBtn" type="button">أرني الجملة</button></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="nav"><button class="btn plain" id="prevBtn" type="button">السابق</button><button class="btn soft" id="nextBtn" type="button">الجملة التالية</button></div>
+      </main>
+      <aside class="card side">
+        <h2>تقدّمك اليوم</h2><p>خذي وقتك. الأهم أن تسمعي النهايات مثل <b>-ed</b>، وتنتبهي للأسماء الكبيرة وعلامات الترقيم.</p>
+        <div class="stat"><span>تمت مراجعتها</span><strong id="reviewedStat">0 / 10</strong></div>
+        <div class="stat"><span>إجابات صحيحة</span><strong id="correctStat">0</strong></div>
+        <div class="tip">نصيحة: بعد كل جملة، أعيدي كتابتها مرة واحدة من الذاكرة قبل الانتقال للجملة التالية.</div>
+        <button class="btn plain" id="restartBtn" type="button" style="width:100%;margin-top:15px">ابدئي من جديد</button>
+      </aside>
+    </div>
+    <section class="card end" id="endCard"><h2>أحسنتِ! أنهيتِ التدريب 🎉</h2><p id="resultMessage">راجعي الكلمات التي أخطأتِ بها، ثم جربي الإملاء مرة ثانية.</p><div class="score" id="finalScore">0 / 10</div><button class="btn soft" id="reviewBtn" type="button">راجعي الجمل التي أخطأتِ بها</button><button class="btn primary" id="againBtn" type="button" style="margin-inline-start:8px">أعيد التدريب</button><div class="review-list" id="reviewList" aria-live="polite"></div></section>
+    <div class="footer">النص التدريبي: Leontes and Polixenes</div>
+  </div>
+<script>
+  const sentences = [
+    "Leontes was the King of Sicily.",
+    "He was very happily married to his queen, Hermione.",
+    "One day Leontes invited his old school friend, Polixenes, the King of Bohemia, to come and stay with him.",
+    "The two old friends hadn't seen each other for many years and enjoyed their reunion very much.",
+    "They discussed their old school days and Hermione loved listening to their stories.",
+    "When it was time for Polixenes to go back to Bohemia, Leontes was very sad.",
+    "He tried to persuade his old friend to stay longer, but Polixenes refused his offer.",
+    "Hermione knew how much her husband wanted Polixenes to stay, so she tried to persuade him too.",
+    "When Hermione asked Polixenes if he could stay longer, he agreed.",
+    "Instead of making Leontes happy, however, this made him very suspicious and jealous."
+  ];
+  let index = 0;
+  let slow = false;
+  let mode = "practice";
+  const answers = Array(sentences.length).fill("");
+  const checked = Array(sentences.length).fill(false);
+  const correct = Array(sentences.length).fill(false);
+  const $ = id => document.getElementById(id);
+  const answer = $("answer"), feedback = $("feedback");
+  $("totalNum").textContent = sentences.length;
+
+  function normalized(s){return s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9']/g," ").replace(/\s+/g," ").trim()}
+  function updateStats(){
+    const reviewed=checked.filter(Boolean).length, right=correct.filter(Boolean).length;
+    $("reviewedStat").textContent=`${reviewed} / ${sentences.length}`;
+    $("correctStat").textContent=right;
+    $("doneLabel").textContent=reviewed?`راجعتِ ${reviewed} جمل${reviewed===1?"ة":"اً"}`:"ابدئي على راحتك";
+    $("progressBar").style.width=`${((index+1)/sentences.length)*100}%`;
+  }
+  function render(){
+    $("currentNum").textContent=index+1;
+    answer.value=answers[index];
+    $("prevBtn").disabled=index===0;
+    $("prevBtn").style.opacity=index===0?".45":"1";
+    $("nextBtn").textContent=index===sentences.length-1?"إنهاء التدريب":"الجملة التالية";
+    $("checkBtn").textContent=mode==="exam"?"احفظي الإجابة":"تحقّق من إجابتي";
+    $("showBtn").hidden=mode==="exam";
+    feedback.className="feedback"; feedback.innerHTML="";
+    updateStats();
+    if(checked[index]&&mode==="practice") showFeedback(correct[index],false);
+  }
+  function speak(){
+    if(!("speechSynthesis" in window)){alert("ميزة القراءة الصوتية غير متاحة في هذا المتصفح. يمكن لولي الأمر قراءة الجملة من زر «أرني الجملة».");return;}
+    speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(sentences[index]);
+    utterance.lang="en-GB"; utterance.rate=slow?.72:.92;
+    const selected=$("voiceSelect").value;
+    const voice=speechSynthesis.getVoices().find(v=>v.name===selected);
+    if(voice) utterance.voice=voice;
+    speechSynthesis.speak(utterance);
+  }
+  function fillVoices(){
+    if(!("speechSynthesis" in window)) return;
+    const voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith("en"));
+    const select=$("voiceSelect"), current=select.value;
+    select.innerHTML='<option value="">الإنجليزية الافتراضية</option>';
+    voices.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=`${v.name} (${v.lang})`;select.append(o)});
+    if(current) select.value=current;
+  }
+  function showFeedback(isCorrect, reveal=true){
+    const typed=answer.value.trim();
+    feedback.className=`feedback ${isCorrect?"good":"try"}`;
+    if(isCorrect){feedback.innerHTML=`<strong>ممتاز! إجابتك صحيحة.</strong>${reveal?"":"<div class=\"correct\">"+sentences[index]+"</div>"}`;}
+    else {
+      const words=sentences[index].split(/(\s+)/);
+      const typedWords=normalized(typed).split(" ");let n=0;
+      const marked=words.map(w=>{
+        if(!w.trim()) return w;
+        const isPunct=/^[,.;:!?]+$/.test(w);
+        if(isPunct) return w;
+        const expected=normalized(w), actual=typedWords[n++];
+        return actual===expected?w:`<span class="wrong-word">${w}</span>`;
+      }).join("");
+      feedback.innerHTML=`<strong>${reveal?"هذه الجملة الصحيحة:":"فيها بعض الاختلافات—راجعي الكلمات المعلّمة."}</strong><div class="correct">${reveal?sentences[index]:marked}</div>${typed?`<div style="margin-top:8px">إجابتك: <span class="your">${escapeHtml(typed)}</span></div>`:""}`;
+    }
+  }
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+  $("listenBtn").addEventListener("click",speak);
+  $("slowBtn").addEventListener("click",()=>{slow=!slow;$("slowBtn").setAttribute("aria-pressed",slow);$("slowBtn").textContent=slow?"🐢 السرعة البطيئة مفعّلة":"🐢 ببطء"});
+  $("checkBtn").addEventListener("click",()=>{
+    answers[index]=answer.value; checked[index]=true;
+    correct[index]=normalized(answer.value)===normalized(sentences[index]);
+    if(mode==="exam"){
+      feedback.className="feedback good";feedback.textContent="تم حفظ إجابتك. تابعي للجملة التالية.";
+    }else showFeedback(correct[index]);
+    updateStats();
+  });
+  $("showBtn").addEventListener("click",()=>{answers[index]=answer.value;checked[index]=true;correct[index]=false;showFeedback(false,true);updateStats()});
+  answer.addEventListener("input",()=>{answers[index]=answer.value});
+  $("prevBtn").addEventListener("click",()=>{if(index>0){index--;render()}});
+  function finish(){
+    answers[index]=answer.value;
+    answers.forEach((value,i)=>{checked[i]=true;correct[i]=normalized(value)===normalized(sentences[i])});
+    $("practiceLayout").style.display="none";$("endCard").style.display="block";
+    $("finalScore").textContent=`${correct.filter(Boolean).length} / ${sentences.length}`;
+    $("resultMessage").textContent=mode==="exam"?"انتهى الامتحان. افتحي قائمة المراجعة لتتدرّبي على الجمل التي تحتاجينها.":"راجعي الجمل التي تحتاجينها، ثم جربي الإملاء مرة ثانية.";
+    $("reviewList").style.display="none";$("reviewList").innerHTML="";
+  }
+  $("nextBtn").addEventListener("click",()=>{
+    answers[index]=answer.value;
+    if(index<sentences.length-1){index++;render()}
+    else finish();
+  });
+  function setMode(next){
+    mode=next;
+    $("practiceModeBtn").classList.toggle("active",mode==="practice");
+    $("examModeBtn").classList.toggle("active",mode==="exam");
+    $("practiceModeBtn").setAttribute("aria-pressed",mode==="practice");
+    $("examModeBtn").setAttribute("aria-pressed",mode==="exam");
+    $("doneLabel").textContent=mode==="exam"?"التصحيح في النهاية":"ابدئي على راحتك";
+    document.querySelector(".prompt-help").textContent=mode==="exam"?"اكتبي ما تسمعينه وانتقلي بين الجمل. لن يظهر التصحيح أو الإجابة الصحيحة حتى تنهي التدريب.":"يمكنك تشغيلها أكثر من مرة. بعد الكتابة اضغطي «تحقّق من إجابتي» لتعرفي الكلمات التي تحتاج مراجعة.";
+    render();
+  }
+  $("practiceModeBtn").addEventListener("click",()=>setMode("practice"));
+  $("examModeBtn").addEventListener("click",()=>setMode("exam"));
+  $("reviewBtn").addEventListener("click",()=>{
+    const list=$("reviewList"), missed=sentences.map((text,i)=>({text,i})).filter(({i})=>!correct[i]);
+    list.style.display="block";
+    if(!missed.length){list.innerHTML="<p><strong>رائع! كل إجاباتك صحيحة.</strong></p>";return;}
+    list.innerHTML="<h3>الجمل التي تحتاج مراجعة</h3>"+missed.map(({text,i})=>`<article class="review-item"><div class="en">${escapeHtml(text)}</div><div class="typed">إجابتك: ${answers[i]?escapeHtml(answers[i]):"بدون إجابة"}</div><button class="btn soft" type="button" data-practice="${i}">تدرّبي على هذه الجملة</button></article>`).join("");
+    list.querySelectorAll("[data-practice]").forEach(button=>button.addEventListener("click",()=>{
+      index=Number(button.dataset.practice);setMode("practice");$("practiceLayout").style.display="grid";$("endCard").style.display="none";render();
+    }));
+  });
+  function restart(){index=0;answers.fill("");checked.fill(false);correct.fill(false);mode="practice";$("practiceLayout").style.display="grid";$("endCard").style.display="none";setMode("practice");if("speechSynthesis"in window)speechSynthesis.cancel();render()}
+  $("restartBtn").addEventListener("click",restart);$("againBtn").addEventListener("click",restart);
+  if("speechSynthesis"in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;}
+  render();
+</script>
+</body>
+</html>
+
