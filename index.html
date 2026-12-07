@@ -4,88 +4,139 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f7fb">
-  <title>تدريب الإملاء | Leontes and Polixenes</title>
+  <title>امتحان الإملاء | Leontes and Polixenes</title>
   <style>
-    :root{--ink:#17233b;--muted:#68758d;--blue:#3159d9;--blue-dark:#2446b8;--mint:#e8f7f1;--green:#16815e;--rose:#fff0ee;--red:#b8473d;--line:#e3e8f1;--paper:#fff;--bg:#f4f7fb;--gold:#f2bd57}
+    :root{--ink:#17233b;--muted:#68758d;--blue:#3159d9;--blue-dark:#2446b8;--mint:#e8f7f1;--green:#16815e;--rose:#fff0ee;--red:#b8473d;--amber:#fff1cf;--amber-ink:#8a5a00;--line:#e3e8f1;--paper:#fff;--bg:#f4f7fb}
     *{box-sizing:border-box}
     body{margin:0;background:radial-gradient(circle at 90% 0%,#e8edff 0,transparent 28rem),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
     button,textarea,select{font:inherit}
     button{cursor:pointer}
+    button:disabled{cursor:not-allowed}
+    :focus-visible{outline:3px solid #7790f5;outline-offset:2px}
     .shell{width:min(980px,100%);margin:auto;padding:26px 18px 48px}
     header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
     .brand{display:flex;align-items:center;gap:12px}.brand-icon{width:46px;height:46px;border-radius:15px;background:#e5eaff;color:var(--blue);display:grid;place-items:center;font-size:23px;font-weight:800}
     h1{font-size:clamp(1.25rem,3vw,1.8rem);margin:0;letter-spacing:-.03em}.subtitle{color:var(--muted);font-size:.95rem;margin-top:4px}
     .badge{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:#56637c;font-size:.88rem;white-space:nowrap}
-    .layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
     .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 35px #1a2e5a0a}
-    .main{padding:clamp(20px,4vw,34px)}
-    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+    .main{padding:clamp(18px,4vw,32px)}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .step{font-size:.93rem;color:var(--muted);font-weight:650}.step b{color:var(--blue);font-size:1.08rem}
-    .progress{height:8px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:10px 0 24px}.progress span{display:block;height:100%;width:10%;background:linear-gradient(90deg,#5c7cff,#3159d9);border-radius:20px;transition:width .25s}
-    .prompt{border:1px solid #e5eafe;background:#f7f8ff;border-radius:18px;padding:19px 20px;margin-bottom:18px}
-    .prompt-title{font-weight:750;font-size:1.08rem;margin-bottom:5px}.prompt-help{color:var(--muted);font-size:.95rem;line-height:1.7}
-    .listen-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 18px}
+    .progress{height:8px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:10px 0 14px}.progress span{display:block;height:100%;width:10%;background:linear-gradient(90deg,#5c7cff,#3159d9);border-radius:20px;transition:width .25s}
+    .dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+    .dot{width:34px;height:34px;border-radius:10px;border:1.5px solid #d6dcea;background:#fff;color:#5b6680;font-weight:700;font-size:.9rem;padding:0}
+    .dot.done{background:#e8edff;border-color:#b9c6fb;color:var(--blue-dark)}
+    .dot.current{background:var(--blue);border-color:var(--blue);color:#fff}
+    .prompt{border:1px solid #e5eafe;background:#f7f8ff;border-radius:18px;padding:16px 18px;margin-bottom:16px}
+    .prompt-title{font-weight:750;font-size:1.05rem;margin-bottom:4px}.prompt-help{color:var(--muted);font-size:.93rem;line-height:1.7}
+    .listen-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 6px}
     .btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;transition:transform .12s,background .12s}.btn:active{transform:scale(.98)}
+    .btn:disabled{opacity:.5}
     .primary{background:var(--blue);color:#fff}.primary:hover{background:var(--blue-dark)}
     .soft{background:#eef2ff;color:#2f4eb4}.soft:hover{background:#e4eaff}
     .plain{background:#f1f3f7;color:#46536c}.plain:hover{background:#e7eaf0}
     .voice-wrap{display:flex;align-items:center;gap:8px;margin-inline-start:auto;color:var(--muted);font-size:.88rem}
     select{max-width:185px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:8px 30px 8px 10px;direction:ltr}
-    label{display:block;font-weight:750;margin:16px 0 8px}
-    textarea{direction:ltr;text-align:left;width:100%;min-height:122px;resize:vertical;border:1.5px solid #dce2ed;border-radius:15px;padding:15px 16px;line-height:1.65;color:#18233a;background:#fff;outline:none;font-size:1.08rem}
+    .notice{display:none;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--amber);color:var(--amber-ink);font-size:.9rem;line-height:1.6}
+    label.field{display:block;font-weight:750;margin:14px 0 8px}
+    textarea{direction:ltr;text-align:left;width:100%;min-height:110px;resize:vertical;border:1.5px solid #dce2ed;border-radius:15px;padding:14px 16px;line-height:1.65;color:#18233a;background:#fff;outline:none;font-size:1.1rem}
     textarea:focus{border-color:#7790f5;box-shadow:0 0 0 4px #3159d916}
-    .answer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
-    .mode-switch{display:flex;gap:8px;margin:0 0 14px;padding:5px;background:#f1f3f8;border-radius:14px;width:max-content;max-width:100%}
-    .mode-switch button{border:0;border-radius:10px;padding:9px 13px;background:transparent;color:#5b6680;font-weight:700}
-    .mode-switch button.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px #1a2e5a12}
-    .feedback{margin-top:17px;border-radius:15px;padding:15px 17px;line-height:1.8;display:none}.feedback.good{display:block;background:var(--mint);color:#17694f}.feedback.try{display:block;background:var(--rose);color:#75332d}
-    .feedback .your,.feedback .correct{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:1.08rem;margin-top:5px}
-    .feedback .correct{font-weight:700}.wrong-word{color:var(--red);text-decoration:underline;text-decoration-style:wavy;text-underline-offset:3px}
-    .nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+    .kb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 8px;flex-wrap:wrap}
+    .kb-bar .count{color:var(--muted);font-size:.88rem}
+    .kb{direction:ltr;display:grid;gap:6px;background:#eef1f8;border-radius:16px;padding:8px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+    .kb.hidden{display:none}
+    .kb-row{display:flex;gap:5px;justify-content:center}
+    .key{flex:1 1 0;min-width:0;height:46px;border:0;border-radius:9px;background:#fff;color:#1b2740;font-size:1.12rem;font-weight:600;box-shadow:0 1.5px 0 #c9d0e0;padding:0}
+    .key:active{background:#dfe5f7;transform:translateY(1px);box-shadow:none}
+    .key.wide{flex:1.55 1 0;background:#dfe5f1;font-size:1rem}
+    .key.space{flex:6 1 0;font-size:.95rem;color:#5b6680}
+    .key.on{background:var(--blue);color:#fff;box-shadow:0 1.5px 0 var(--blue-dark)}
+    .key.punct{background:#f7f8fc}
+    .nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
     .side{padding:20px;position:sticky;top:16px}.side h2{font-size:1rem;margin:0 0 14px}.side p{font-size:.9rem;line-height:1.7;color:var(--muted);margin:0 0 17px}
     .stat{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.94rem}.stat strong{color:var(--blue)}
     .tip{background:#fff8e9;border:1px solid #f8e9c7;padding:13px;border-radius:14px;color:#715624;font-size:.88rem;line-height:1.65;margin-top:16px}
-    .end{display:none;text-align:center;padding:35px 18px}.end h2{font-size:1.7rem;margin:0 0 8px}.end p{color:var(--muted);line-height:1.8}.score{font-size:2.7rem;color:var(--blue);font-weight:850;margin:14px 0}
-    .review-list{display:none;text-align:right;margin:22px auto 0;max-width:680px}.review-item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#fff}.review-item .en{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:1.05rem;line-height:1.7}.review-item .typed{direction:ltr;text-align:left;color:var(--red);margin:5px 0 10px;overflow-wrap:anywhere}.review-item button{font-size:.9rem}
+    .end{display:none;padding:30px clamp(16px,4vw,32px)}
+    .end-head{text-align:center}.end h2{font-size:1.7rem;margin:0 0 8px}.end p{color:var(--muted);line-height:1.8;margin:0}
+    .score{font-size:2.7rem;color:var(--blue);font-weight:850;margin:12px 0 2px;text-align:center}
+    .score-sub{text-align:center;color:var(--muted);font-size:.95rem;margin-bottom:16px}
+    .end-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+    .legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:.85rem;color:var(--muted);margin:16px 0 4px}
+    .review-list{max-width:720px;margin:10px auto 0}
+    .review-item{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;background:#fff}
+    .review-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+    .tag{font-size:.82rem;font-weight:750;padding:4px 10px;border-radius:99px}
+    .tag.perfect{background:var(--mint);color:#17694f}.tag.notes{background:var(--amber);color:var(--amber-ink)}.tag.wrong{background:var(--rose);color:#75332d}
+    .line{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:1.05rem;line-height:1.8;overflow-wrap:anywhere}
+    .line-label{font-size:.82rem;color:var(--muted);margin:8px 0 2px}
+    .wrong-word{color:var(--red);text-decoration:underline;text-decoration-style:wavy;text-underline-offset:3px}
+    .extra-word{color:var(--red);text-decoration:line-through}
+    .case-word{background:var(--amber);border-radius:4px;padding:0 3px}
+    .notes-line{margin-top:8px;font-size:.88rem;color:var(--amber-ink)}
+    .icon-btn{border:0;background:#eef2ff;color:#2f4eb4;border-radius:10px;padding:6px 10px;font-weight:700;font-size:.88rem}
     .footer{text-align:center;color:#7b879b;font-size:.82rem;margin-top:18px}
-    @media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;order:2}.voice-wrap{width:100%;margin:3px 0 0}.side h2{margin-bottom:8px}header{align-items:flex-start}.badge{font-size:.8rem}}
-    @media(max-width:440px){.shell{padding:18px 12px 35px}.badge{display:none}.main{padding:19px 15px}.btn{padding:10px 13px}.topline{margin-bottom:15px}}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;order:2}.voice-wrap{width:100%;margin:3px 0 0}header{align-items:flex-start}.badge{font-size:.8rem}}
+    @media(max-width:440px){.shell{padding:16px 10px 35px}.badge{display:none}.main{padding:16px 12px}.btn{padding:10px 13px}.key{height:44px;font-size:1.05rem}.kb{padding:6px}.kb-row{gap:4px}.dot{width:30px;height:30px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 </head>
 <body>
   <div class="shell">
     <header>
-      <div class="brand"><div class="brand-icon" aria-hidden="true">Aa</div><div><h1>تدريب الإملاء</h1><div class="subtitle">Leontes and Polixenes · الصف السادس</div></div></div>
+      <div class="brand"><div class="brand-icon" aria-hidden="true">Aa</div><div><h1>امتحان الإملاء</h1><div class="subtitle">Leontes and Polixenes · الصف السادس</div></div></div>
       <div class="badge">اسمعي، اكتبي، ثم راجعي</div>
     </header>
-    <div class="layout" id="practiceLayout">
-      <main class="card main" id="practiceCard">
-        <div class="topline"><div class="step">الجملة <b id="currentNum">1</b> من <span id="totalNum">10</span></div><div class="step" id="doneLabel">ابدئي على راحتك</div></div>
+
+    <div class="layout" id="examLayout">
+      <main class="card main">
+        <div class="topline"><div class="step">الجملة <b id="currentNum">1</b> من <span id="totalNum">10</span></div><div class="step" id="doneLabel">لم تجيبي بعد</div></div>
         <div class="progress" role="progressbar" aria-label="التقدم"><span id="progressBar"></span></div>
-        <div class="mode-switch" role="group" aria-label="اختيار طريقة التدريب"><button id="practiceModeBtn" class="active" type="button" aria-pressed="true">تدريب خطوة خطوة</button><button id="examModeBtn" type="button" aria-pressed="false">وضع الامتحان</button></div>
-        <section class="prompt"><div class="prompt-title">جاهزة؟ اسمعي الجملة واكتبيها بالإنجليزية</div><div class="prompt-help">يمكنك تشغيلها أكثر من مرة. بعد الكتابة اضغطي «تحقّق من إجابتي» لتعرفي الكلمات التي تحتاج مراجعة.</div></section>
+        <nav class="dots" id="dots" aria-label="التنقل بين الجمل"></nav>
+
+        <section class="prompt"><div class="prompt-title">اسمعي الجملة واكتبيها بالإنجليزية</div><div class="prompt-help">اكتبي الجملة بالأحرف الكبيرة وعلامات الترقيم كما تسمعينها. يظهر التصحيح بعد إنهاء الامتحان فقط.</div></section>
+
         <div class="listen-row">
-          <button class="btn primary" id="listenBtn" type="button">▶ اسمعي الجملة</button>
+          <button class="btn primary" id="listenBtn" type="button"></button>
           <button class="btn soft" id="slowBtn" type="button" aria-pressed="false">🐢 ببطء</button>
           <div class="voice-wrap"><label for="voiceSelect" style="margin:0;font-weight:600">الصوت</label><select id="voiceSelect" aria-label="اختيار الصوت الإنجليزي"><option value="">الإنجليزية الافتراضية</option></select></div>
         </div>
-        <label for="answer">اكتبي ما سمعتِ:</label>
-        <textarea id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the sentence here…"></textarea>
-        <div class="answer-actions"><button class="btn primary" id="checkBtn" type="button">تحقّق من إجابتي</button><button class="btn plain" id="showBtn" type="button">أرني الجملة</button></div>
-        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="notice" id="notice" role="status"></div>
+
+        <label class="field" for="answer">اكتبي ما سمعتِ:</label>
+        <textarea id="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="none" placeholder="Type the sentence here…"></textarea>
+
+        <div class="kb-bar">
+          <button class="btn plain" id="kbToggle" type="button" style="padding:8px 12px;font-size:.88rem">استخدام لوحة مفاتيح الجهاز</button>
+          <span class="count" id="wordCount">0 words</span>
+        </div>
+        <div class="kb" id="kb" role="group" aria-label="لوحة المفاتيح الإنجليزية"></div>
+
         <div class="nav"><button class="btn plain" id="prevBtn" type="button">السابق</button><button class="btn soft" id="nextBtn" type="button">الجملة التالية</button></div>
       </main>
       <aside class="card side">
-        <h2>تقدّمك اليوم</h2><p>خذي وقتك. الأهم أن تسمعي النهايات مثل <b>-ed</b>، وتنتبهي للأسماء الكبيرة وعلامات الترقيم.</p>
-        <div class="stat"><span>تمت مراجعتها</span><strong id="reviewedStat">0 / 10</strong></div>
-        <div class="stat"><span>إجابات صحيحة</span><strong id="correctStat">0</strong></div>
-        <div class="tip">نصيحة: بعد كل جملة، أعيدي كتابتها مرة واحدة من الذاكرة قبل الانتقال للجملة التالية.</div>
+        <h2>تقدّمك</h2><p>خذي وقتك. انتبهي لنهايات الكلمات مثل <b>-ed</b>، وللأسماء الكبيرة، وللنقطة في آخر الجملة.</p>
+        <div class="stat"><span>تمت الإجابة</span><strong id="answeredStat">0 / 10</strong></div>
+        <div class="stat"><span>مرات الاستماع المتبقية</span><strong id="playsStat">3</strong></div>
+        <div class="tip">نصيحة: بعد كتابة الجملة، اقرئيها مرة واحدة بصوت منخفض وقارني الأحرف الكبيرة والنقطة قبل الانتقال.</div>
         <button class="btn plain" id="restartBtn" type="button" style="width:100%;margin-top:15px">ابدئي من جديد</button>
       </aside>
     </div>
-    <section class="card end" id="endCard"><h2>أحسنتِ! أنهيتِ التدريب 🎉</h2><p id="resultMessage">راجعي الكلمات التي أخطأتِ بها، ثم جربي الإملاء مرة ثانية.</p><div class="score" id="finalScore">0 / 10</div><button class="btn soft" id="reviewBtn" type="button">راجعي الجمل التي أخطأتِ بها</button><button class="btn primary" id="againBtn" type="button" style="margin-inline-start:8px">أعيد التدريب</button><div class="review-list" id="reviewList" aria-live="polite"></div></section>
-    <div class="footer">النص التدريبي: Leontes and Polixenes</div>
+
+    <section class="card end" id="endCard" aria-live="polite">
+      <div class="end-head"><h2 id="endTitle">انتهى الامتحان 🎉</h2><p id="resultMessage"></p></div>
+      <div class="score" id="finalScore">0 / 10</div>
+      <div class="score-sub" id="finalSub"></div>
+      <div class="end-actions">
+        <button class="btn primary" id="againBtn" type="button">إعادة الامتحان كاملاً</button>
+        <button class="btn soft" id="retryMissedBtn" type="button">امتحان بالجمل التي أخطأتِ بها فقط</button>
+      </div>
+      <div class="legend"><span><span class="wrong-word">كلمة</span> خطأ في الكلمة</span><span><span class="extra-word">كلمة</span> كلمة زائدة</span><span><span class="case-word">Word</span> الأحرف الكبيرة/الصغيرة</span></div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+    <div class="footer">النص: Leontes and Polixenes</div>
   </div>
+
 <script>
   const sentences = [
     "Leontes was the King of Sicily.",
@@ -99,122 +150,279 @@
     "When Hermione asked Polixenes if he could stay longer, he agreed.",
     "Instead of making Leontes happy, however, this made him very suspicious and jealous."
   ];
-  let index = 0;
-  let slow = false;
-  let mode = "practice";
-  const answers = Array(sentences.length).fill("");
-  const checked = Array(sentences.length).fill(false);
-  const correct = Array(sentences.length).fill(false);
-  const $ = id => document.getElementById(id);
-  const answer = $("answer"), feedback = $("feedback");
-  $("totalNum").textContent = sentences.length;
+  const MAX_PLAYS = 3;          // عدد مرات الاستماع لكل جملة. ضعي 0 لعدم وضع حد.
+  const STORE_KEY = "dictation-exam-v1";
 
-  function normalized(s){return s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9']/g," ").replace(/\s+/g," ").trim()}
-  function updateStats(){
-    const reviewed=checked.filter(Boolean).length, right=correct.filter(Boolean).length;
-    $("reviewedStat").textContent=`${reviewed} / ${sentences.length}`;
-    $("correctStat").textContent=right;
-    $("doneLabel").textContent=reviewed?`راجعتِ ${reviewed} جمل${reviewed===1?"ة":"اً"}`:"ابدئي على راحتك";
-    $("progressBar").style.width=`${((index+1)/sentences.length)*100}%`;
+  const $ = id => document.getElementById(id);
+  const answer = $("answer");
+  let order = sentences.map((_, i) => i);   // الجمل المشمولة في هذه المحاولة
+  let pos = 0, slow = false, kbOn = true, shift = 0, voiceName = "";
+  let answers = {}, plays = {};
+  let lastTap = 0;
+
+  /* ---------- الحفظ التلقائي ---------- */
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify({order,pos,answers,plays,voiceName,kbOn})); }catch(e){}
   }
-  function render(){
-    $("currentNum").textContent=index+1;
-    answer.value=answers[index];
-    $("prevBtn").disabled=index===0;
-    $("prevBtn").style.opacity=index===0?".45":"1";
-    $("nextBtn").textContent=index===sentences.length-1?"إنهاء التدريب":"الجملة التالية";
-    $("checkBtn").textContent=mode==="exam"?"احفظي الإجابة":"تحقّق من إجابتي";
-    $("showBtn").hidden=mode==="exam";
-    feedback.className="feedback"; feedback.innerHTML="";
-    updateStats();
-    if(checked[index]&&mode==="practice") showFeedback(correct[index],false);
+  function load(){
+    try{
+      const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if(!s || !Array.isArray(s.order) || !s.order.every(i => Number.isInteger(i) && i >= 0 && i < sentences.length) || !s.order.length) return;
+      order = s.order; pos = Math.min(Math.max(+s.pos || 0, 0), order.length - 1);
+      answers = s.answers && typeof s.answers === "object" ? s.answers : {};
+      plays = s.plays && typeof s.plays === "object" ? s.plays : {};
+      voiceName = typeof s.voiceName === "string" ? s.voiceName : "";
+      kbOn = s.kbOn !== false;
+    }catch(e){}
   }
-  function speak(){
-    if(!("speechSynthesis" in window)){alert("ميزة القراءة الصوتية غير متاحة في هذا المتصفح. يمكن لولي الأمر قراءة الجملة من زر «أرني الجملة».");return;}
+  function clearSaved(){ try{ localStorage.removeItem(STORE_KEY); }catch(e){} }
+
+  /* ---------- أدوات ---------- */
+  const cur = () => order[pos];
+  const ans = i => (answers[i] || "");
+  const escapeHtml = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const wordsOf = s => s.replace(/[’‘]/g, "'").match(/[A-Za-z0-9']+/g) || [];
+  const punctOf = s => s.replace(/[’‘]/g, "'").replace(/[A-Za-z0-9']+/g, "").replace(/\s+/g, "");
+  const answeredCount = () => order.filter(i => ans(i).trim()).length;
+  const playsLeft = i => MAX_PLAYS ? Math.max(0, MAX_PLAYS - (plays[i] || 0)) : Infinity;
+
+  /* ---------- مقارنة على مستوى الكلمات ---------- */
+  function align(exp, got){
+    const E = exp.map(w => w.toLowerCase()), G = got.map(w => w.toLowerCase());
+    const n = E.length, m = G.length;
+    const d = Array.from({length:n+1}, () => Array(m+1).fill(0));
+    for(let i=0;i<=n;i++) d[i][0] = i;
+    for(let j=0;j<=m;j++) d[0][j] = j;
+    for(let i=1;i<=n;i++) for(let j=1;j<=m;j++){
+      d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (E[i-1]===G[j-1]?0:1));
+    }
+    const es = Array(n).fill("wrong"), gs = Array(m).fill("extra");
+    let i = n, j = m;
+    while(i>0 || j>0){
+      if(i>0 && j>0 && d[i][j] === d[i-1][j-1] + (E[i-1]===G[j-1]?0:1)){
+        if(E[i-1]===G[j-1]){ const st = exp[i-1]===got[j-1] ? "ok" : "case"; es[i-1]=st; gs[j-1]=st; }
+        else { es[i-1]="wrong"; gs[j-1]="wrong"; }
+        i--; j--;
+      } else if(i>0 && d[i][j] === d[i-1][j]+1){ es[i-1]="wrong"; i--; }
+      else { gs[j-1]="extra"; j--; }
+    }
+    return {es, gs};
+  }
+  function markup(text, statuses){
+    let k = 0;
+    return text.split(/([A-Za-z0-9’‘']+)/).map((part, idx) => {
+      if(idx % 2 === 0) return escapeHtml(part);
+      const st = statuses[k++];
+      const cls = st==="wrong" ? "wrong-word" : st==="extra" ? "extra-word" : st==="case" ? "case-word" : "";
+      return cls ? `<span class="${cls}">${escapeHtml(part)}</span>` : escapeHtml(part);
+    }).join("");
+  }
+  function grade(i){
+    const exp = sentences[i], typed = ans(i).trim();
+    const ew = wordsOf(exp), gw = wordsOf(typed);
+    const {es, gs} = align(ew, gw);
+    const spelled = es.filter(s => s==="ok" || s==="case").length;
+    const hasWrong = es.includes("wrong") || gs.includes("extra");
+    const hasCase = es.includes("case");
+    const punctIssue = typed ? punctOf(exp) !== punctOf(typed) : true;
+    const perfect = !hasWrong && !hasCase && !punctIssue && !!typed;
+    return {perfect, hasWrong, hasCase, punctIssue, spelled, total: ew.length,
+            expHtml: markup(exp, es), gotHtml: typed ? markup(typed, gs) : ""};
+  }
+
+  /* ---------- الصوت ---------- */
+  function showNotice(msg){ const n = $("notice"); n.textContent = msg; n.style.display = msg ? "block" : "none"; }
+  function updateListenBtn(){
+    const left = playsLeft(cur());
+    $("listenBtn").textContent = MAX_PLAYS ? `▶ اسمعي الجملة (${left} متبقية)` : "▶ اسمعي الجملة";
+    $("listenBtn").disabled = left === 0;
+    $("playsStat").textContent = MAX_PLAYS ? left : "بلا حد";
+  }
+  function speak(i = cur(), counted = true){
+    if(!("speechSynthesis" in window)){ showNotice("القراءة الصوتية غير متاحة في هذا المتصفح. جرّبي متصفحاً آخر أو اطلبي من أحد قراءة الجملة."); return; }
+    if(counted){ if(playsLeft(i) === 0) return; plays[i] = (plays[i] || 0) + 1; save(); updateListenBtn(); }
     speechSynthesis.cancel();
-    const utterance=new SpeechSynthesisUtterance(sentences[index]);
-    utterance.lang="en-GB"; utterance.rate=slow?.72:.92;
-    const selected=$("voiceSelect").value;
-    const voice=speechSynthesis.getVoices().find(v=>v.name===selected);
-    if(voice) utterance.voice=voice;
-    speechSynthesis.speak(utterance);
+    const u = new SpeechSynthesisUtterance(sentences[i]);
+    u.lang = "en-GB"; u.rate = slow ? .72 : .92;
+    const v = speechSynthesis.getVoices().find(v => v.name === $("voiceSelect").value);
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
   }
   function fillVoices(){
     if(!("speechSynthesis" in window)) return;
-    const voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith("en"));
-    const select=$("voiceSelect"), current=select.value;
-    select.innerHTML='<option value="">الإنجليزية الافتراضية</option>';
-    voices.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=`${v.name} (${v.lang})`;select.append(o)});
-    if(current) select.value=current;
+    const voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("en"));
+    const select = $("voiceSelect"), want = select.value || voiceName;
+    select.innerHTML = '<option value="">الإنجليزية الافتراضية</option>';
+    voices.forEach(v => { const o = document.createElement("option"); o.value = v.name; o.textContent = `${v.name} (${v.lang})`; select.append(o); });
+    if(want && voices.some(v => v.name === want)) select.value = want;
+    else if(!want){ const gb = voices.find(v => v.lang.toLowerCase().replace("_","-") === "en-gb"); if(gb) select.value = gb.name; }
   }
-  function showFeedback(isCorrect, reveal=true){
-    const typed=answer.value.trim();
-    feedback.className=`feedback ${isCorrect?"good":"try"}`;
-    if(isCorrect){feedback.innerHTML=`<strong>ممتاز! إجابتك صحيحة.</strong>${reveal?"":"<div class=\"correct\">"+sentences[index]+"</div>"}`;}
-    else {
-      const words=sentences[index].split(/(\s+)/);
-      const typedWords=normalized(typed).split(" ");let n=0;
-      const marked=words.map(w=>{
-        if(!w.trim()) return w;
-        const isPunct=/^[,.;:!?]+$/.test(w);
-        if(isPunct) return w;
-        const expected=normalized(w), actual=typedWords[n++];
-        return actual===expected?w:`<span class="wrong-word">${w}</span>`;
-      }).join("");
-      feedback.innerHTML=`<strong>${reveal?"هذه الجملة الصحيحة:":"فيها بعض الاختلافات—راجعي الكلمات المعلّمة."}</strong><div class="correct">${reveal?sentences[index]:marked}</div>${typed?`<div style="margin-top:8px">إجابتك: <span class="your">${escapeHtml(typed)}</span></div>`:""}`;
+
+  /* ---------- لوحة المفاتيح ---------- */
+  const rows = [
+    ["q","w","e","r","t","y","u","i","o","p"],
+    ["a","s","d","f","g","h","j","k","l"],
+    ["SHIFT","z","x","c","v","b","n","m","BACK"],
+    [".",",","'","?","!","-",";",":","\""]
+  ];
+  function buildKeyboard(){
+    const kb = $("kb"); kb.innerHTML = "";
+    rows.forEach((r, ri) => {
+      const row = document.createElement("div"); row.className = "kb-row";
+      if(ri === 1) row.style.padding = "0 5%";
+      r.forEach(k => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "key"; b.dataset.k = k;
+        if(k === "SHIFT"){ b.classList.add("wide"); b.id = "shiftKey"; b.setAttribute("aria-label","Shift"); b.textContent = "⇧"; }
+        else if(k === "BACK"){ b.classList.add("wide"); b.setAttribute("aria-label","حذف"); b.textContent = "⌫"; }
+        else if(ri === 3){ b.classList.add("punct"); b.textContent = k; }
+        else b.textContent = k;
+        row.append(b);
+      });
+      kb.append(row);
+    });
+    const last = document.createElement("div"); last.className = "kb-row";
+    const sp = document.createElement("button"); sp.type = "button"; sp.className = "key space"; sp.dataset.k = "SPACE"; sp.textContent = "space";
+    last.append(sp); kb.append(last);
+  }
+  function refreshShift(){
+    const s = $("shiftKey"); if(!s) return;
+    s.classList.toggle("on", shift > 0);
+    s.textContent = shift === 2 ? "⇪" : "⇧";
+    document.querySelectorAll("#kb .key").forEach(b => {
+      const k = b.dataset.k;
+      if(k && k.length === 1 && /[a-z]/.test(k)) b.textContent = shift > 0 ? k.toUpperCase() : k;
+    });
+  }
+  function insertText(t){
+    if(answer.hidden) return;
+    const s = answer.selectionStart, e = answer.selectionEnd;
+    answer.setRangeText(t, s, e, "end");
+    answer.dispatchEvent(new Event("input"));
+  }
+  function backspace(){
+    const s = answer.selectionStart, e = answer.selectionEnd;
+    if(s !== e) answer.setRangeText("", s, e, "end");
+    else if(s > 0) answer.setRangeText("", s - 1, s, "end");
+    answer.dispatchEvent(new Event("input"));
+  }
+  function pressKey(k){
+    if(!document.activeElement || document.activeElement !== answer) answer.focus({preventScroll:true});
+    if(k === "SHIFT"){
+      const now = Date.now();
+      if(shift === 0) shift = 1; else if(shift === 1) shift = (now - lastTap < 450) ? 2 : 0; else shift = 0;
+      lastTap = now; refreshShift(); return;
     }
+    if(k === "BACK"){ backspace(); return; }
+    if(k === "SPACE"){ insertText(" "); return; }
+    insertText(/[a-z]/.test(k) && shift > 0 ? k.toUpperCase() : k);
+    if(shift === 1){ shift = 0; refreshShift(); }
   }
-  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
-  $("listenBtn").addEventListener("click",speak);
-  $("slowBtn").addEventListener("click",()=>{slow=!slow;$("slowBtn").setAttribute("aria-pressed",slow);$("slowBtn").textContent=slow?"🐢 السرعة البطيئة مفعّلة":"🐢 ببطء"});
-  $("checkBtn").addEventListener("click",()=>{
-    answers[index]=answer.value; checked[index]=true;
-    correct[index]=normalized(answer.value)===normalized(sentences[index]);
-    if(mode==="exam"){
-      feedback.className="feedback good";feedback.textContent="تم حفظ إجابتك. تابعي للجملة التالية.";
-    }else showFeedback(correct[index]);
-    updateStats();
+  $("kb").addEventListener("pointerdown", e => { if(e.target.closest(".key")) e.preventDefault(); });
+  $("kb").addEventListener("click", e => { const b = e.target.closest(".key"); if(b) pressKey(b.dataset.k); });
+  function applyKbMode(){
+    $("kb").classList.toggle("hidden", !kbOn);
+    answer.setAttribute("inputmode", kbOn ? "none" : "text");
+    $("kbToggle").textContent = kbOn ? "استخدام لوحة مفاتيح الجهاز" : "استخدام لوحة المفاتيح التي على الشاشة";
+  }
+  $("kbToggle").addEventListener("click", () => { kbOn = !kbOn; applyKbMode(); save(); answer.blur(); });
+
+  /* ---------- الواجهة ---------- */
+  function renderDots(){
+    $("dots").innerHTML = order.map((i, p) => {
+      const cls = p === pos ? "current" : ans(i).trim() ? "done" : "";
+      return `<button type="button" class="dot ${cls}" data-p="${p}" aria-label="الجملة ${p+1}"${p===pos?' aria-current="step"':""}>${p+1}</button>`;
+    }).join("");
+  }
+  function updateStats(){
+    const a = answeredCount();
+    $("answeredStat").textContent = `${a} / ${order.length}`;
+    $("doneLabel").textContent = a ? `أجبتِ عن ${a} من ${order.length}` : "لم تجيبي بعد";
+    $("progressBar").style.width = `${((pos+1)/order.length)*100}%`;
+    const w = wordsOf(answer.value).length;
+    $("wordCount").textContent = `${w} word${w===1?"":"s"}`;
+  }
+  function render(){
+    $("totalNum").textContent = order.length;
+    $("currentNum").textContent = pos + 1;
+    answer.value = ans(cur());
+    $("prevBtn").disabled = pos === 0;
+    $("prevBtn").style.opacity = pos === 0 ? ".45" : "1";
+    $("nextBtn").textContent = pos === order.length - 1 ? "إنهاء الامتحان" : "الجملة التالية";
+    showNotice("");
+    updateListenBtn(); renderDots(); updateStats();
+  }
+  function go(p){
+    if(p < 0 || p >= order.length) return;
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    pos = p; save(); render();
+  }
+  answer.addEventListener("input", () => { answers[cur()] = answer.value; save(); updateStats(); renderDots(); });
+  answer.addEventListener("keydown", e => { if(e.key === "Enter") e.preventDefault(); });
+  answer.addEventListener("paste", e => e.preventDefault());
+  $("dots").addEventListener("click", e => { const b = e.target.closest(".dot"); if(b) go(+b.dataset.p); });
+  $("listenBtn").addEventListener("click", () => speak());
+  $("slowBtn").addEventListener("click", () => { slow = !slow; $("slowBtn").setAttribute("aria-pressed", slow); $("slowBtn").textContent = slow ? "🐢 السرعة البطيئة مفعّلة" : "🐢 ببطء"; });
+  $("voiceSelect").addEventListener("change", () => { voiceName = $("voiceSelect").value; save(); });
+  $("prevBtn").addEventListener("click", () => go(pos - 1));
+  $("nextBtn").addEventListener("click", () => {
+    if(pos < order.length - 1) go(pos + 1);
+    else {
+      const blank = order.length - answeredCount();
+      if(blank && !confirm(`لم تجيبي عن ${blank} ${blank === 1 ? "جملة" : "جمل"}. هل تريدين إنهاء الامتحان؟`)) return;
+      finish();
+    }
   });
-  $("showBtn").addEventListener("click",()=>{answers[index]=answer.value;checked[index]=true;correct[index]=false;showFeedback(false,true);updateStats()});
-  answer.addEventListener("input",()=>{answers[index]=answer.value});
-  $("prevBtn").addEventListener("click",()=>{if(index>0){index--;render()}});
+
+  /* ---------- النتيجة ---------- */
   function finish(){
-    answers[index]=answer.value;
-    answers.forEach((value,i)=>{checked[i]=true;correct[i]=normalized(value)===normalized(sentences[i])});
-    $("practiceLayout").style.display="none";$("endCard").style.display="block";
-    $("finalScore").textContent=`${correct.filter(Boolean).length} / ${sentences.length}`;
-    $("resultMessage").textContent=mode==="exam"?"انتهى الامتحان. افتحي قائمة المراجعة لتتدرّبي على الجمل التي تحتاجينها.":"راجعي الجمل التي تحتاجينها، ثم جربي الإملاء مرة ثانية.";
-    $("reviewList").style.display="none";$("reviewList").innerHTML="";
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    const results = order.map(i => ({i, g: grade(i)}));
+    const perfect = results.filter(r => r.g.perfect).length;
+    const wordsOk = results.reduce((a, r) => a + r.g.spelled, 0), wordsAll = results.reduce((a, r) => a + r.g.total, 0);
+    const caseN = results.filter(r => r.g.hasCase).length, punctN = results.filter(r => r.g.punctIssue && ans(r.i).trim()).length;
+    $("examLayout").style.display = "none"; $("endCard").style.display = "block";
+    $("finalScore").textContent = `${perfect} / ${order.length}`;
+    $("finalSub").textContent = `جمل صحيحة تماماً · كلمات مكتوبة بشكل صحيح: ${wordsOk} من ${wordsAll}`;
+    $("resultMessage").textContent = perfect === order.length ? "ممتاز! كتبتِ كل الجمل بشكل صحيح تماماً." :
+      (caseN || punctN) && perfect + results.filter(r => !r.g.hasWrong && r.g.hasCase + r.g.punctIssue > 0).length === order.length ?
+      "كلماتك صحيحة. راجعي الأحرف الكبيرة وعلامات الترقيم." : "راجعي الجمل أدناه، ثم أعيدي الامتحان بالجمل التي أخطأتِ بها.";
+    $("retryMissedBtn").style.display = perfect === order.length ? "none" : "";
+    $("reviewList").innerHTML = results.map(({i, g}, n) => {
+      const kind = g.perfect ? "perfect" : g.hasWrong ? "wrong" : "notes";
+      const label = g.perfect ? "صحيحة ✓" : g.hasWrong ? "فيها أخطاء" : "تحتاج انتباهاً";
+      const notes = [];
+      if(!g.perfect && !g.hasWrong && g.hasCase) notes.push("الأحرف الكبيرة والصغيرة");
+      else if(g.hasCase) notes.push("الأحرف الكبيرة والصغيرة");
+      if(g.punctIssue && ans(i).trim()) notes.push("علامات الترقيم");
+      return `<article class="review-item"><div class="review-top"><span class="tag ${kind}">${n+1}. ${label}</span><button class="icon-btn" type="button" data-say="${i}">🔊 استمعي</button></div>
+        <div class="line-label">الجملة الصحيحة</div><div class="line">${g.expHtml}</div>
+        <div class="line-label">إجابتك</div><div class="line">${g.gotHtml || '<em style="font-family:inherit;color:#68758d">بدون إجابة</em>'}</div>
+        ${notes.length && !g.perfect ? `<div class="notes-line">راجعي: ${notes.join(" و ")}</div>` : ""}</article>`;
+    }).join("");
+    clearSaved(); window.scrollTo({top:0, behavior:"smooth"});
   }
-  $("nextBtn").addEventListener("click",()=>{
-    answers[index]=answer.value;
-    if(index<sentences.length-1){index++;render()}
-    else finish();
-  });
-  function setMode(next){
-    mode=next;
-    $("practiceModeBtn").classList.toggle("active",mode==="practice");
-    $("examModeBtn").classList.toggle("active",mode==="exam");
-    $("practiceModeBtn").setAttribute("aria-pressed",mode==="practice");
-    $("examModeBtn").setAttribute("aria-pressed",mode==="exam");
-    $("doneLabel").textContent=mode==="exam"?"التصحيح في النهاية":"ابدئي على راحتك";
-    document.querySelector(".prompt-help").textContent=mode==="exam"?"اكتبي ما تسمعينه وانتقلي بين الجمل. لن يظهر التصحيح أو الإجابة الصحيحة حتى تنهي التدريب.":"يمكنك تشغيلها أكثر من مرة. بعد الكتابة اضغطي «تحقّق من إجابتي» لتعرفي الكلمات التي تحتاج مراجعة.";
-    render();
+  $("reviewList").addEventListener("click", e => { const b = e.target.closest("[data-say]"); if(b) speak(+b.dataset.say, false); });
+  let lastResults = [];
+  function startExam(indices){
+    order = indices; pos = 0; answers = {}; plays = {};
+    $("endCard").style.display = "none"; $("examLayout").style.display = "grid";
+    shift = 0; refreshShift(); save(); render(); window.scrollTo({top:0});
   }
-  $("practiceModeBtn").addEventListener("click",()=>setMode("practice"));
-  $("examModeBtn").addEventListener("click",()=>setMode("exam"));
-  $("reviewBtn").addEventListener("click",()=>{
-    const list=$("reviewList"), missed=sentences.map((text,i)=>({text,i})).filter(({i})=>!correct[i]);
-    list.style.display="block";
-    if(!missed.length){list.innerHTML="<p><strong>رائع! كل إجاباتك صحيحة.</strong></p>";return;}
-    list.innerHTML="<h3>الجمل التي تحتاج مراجعة</h3>"+missed.map(({text,i})=>`<article class="review-item"><div class="en">${escapeHtml(text)}</div><div class="typed">إجابتك: ${answers[i]?escapeHtml(answers[i]):"بدون إجابة"}</div><button class="btn soft" type="button" data-practice="${i}">تدرّبي على هذه الجملة</button></article>`).join("");
-    list.querySelectorAll("[data-practice]").forEach(button=>button.addEventListener("click",()=>{
-      index=Number(button.dataset.practice);setMode("practice");$("practiceLayout").style.display="grid";$("endCard").style.display="none";render();
-    }));
+  $("againBtn").addEventListener("click", () => startExam(sentences.map((_, i) => i)));
+  $("retryMissedBtn").addEventListener("click", () => {
+    const missed = order.filter(i => !grade(i).perfect);
+    startExam(missed.length ? missed : sentences.map((_, i) => i));
   });
-  function restart(){index=0;answers.fill("");checked.fill(false);correct.fill(false);mode="practice";$("practiceLayout").style.display="grid";$("endCard").style.display="none";setMode("practice");if("speechSynthesis"in window)speechSynthesis.cancel();render()}
-  $("restartBtn").addEventListener("click",restart);$("againBtn").addEventListener("click",restart);
-  if("speechSynthesis"in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;}
+  $("restartBtn").addEventListener("click", () => {
+    if(answeredCount() && !confirm("سيتم مسح إجاباتك والبدء من جديد. هل أنتِ متأكدة؟")) return;
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    startExam(sentences.map((_, i) => i));
+  });
+
+  /* ---------- بدء التشغيل ---------- */
+  load();
+  buildKeyboard(); refreshShift(); applyKbMode();
+  if("speechSynthesis" in window){ fillVoices(); speechSynthesis.onvoiceschanged = fillVoices; }
   render();
 </script>
 </body>
