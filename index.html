@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f7fb">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="تدريب الإملاء">
   <title>امتحان الإملاء | Leontes and Polixenes</title>
   <style>
     :root{--ink:#17233b;--muted:#68758d;--blue:#3159d9;--blue-dark:#2446b8;--mint:#e8f7f1;--green:#16815e;--rose:#fff0ee;--red:#b8473d;--amber:#fff1cf;--amber-ink:#8a5a00;--line:#e3e8f1;--paper:#fff;--bg:#f4f7fb}
@@ -511,6 +516,9 @@
   buildKeyboard(); refreshShift(); applyKbMode();
   if("speechSynthesis" in window){ fillVoices(); speechSynthesis.onvoiceschanged = fillVoices; }
   render();
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  }
 </script>
 </body>
 </html>
