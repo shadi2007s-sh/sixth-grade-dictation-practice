@@ -110,7 +110,7 @@
         <div class="progress" role="progressbar" aria-label="التقدم"><span id="progressBar"></span></div>
         <nav class="dots" id="dots" aria-label="التنقل بين الجمل"></nav>
 
-        <section class="prompt"><div class="prompt-title">اسمعي الجملة واكتبيها بالإنجليزية</div><div class="prompt-help">اكتبي الجملة بالأحرف الكبيرة وعلامات الترقيم كما تسمعينها. يظهر التصحيح بعد إنهاء الامتحان فقط.</div></section>
+        <section class="prompt"><div class="prompt-title">اسمعي الجملة واكتبيها بالإنجليزية</div><div class="prompt-help">اكتبي الكلمات كما تسمعينها. يعتمد التصحيح على تهجئة الكلمات وترتيبها فقط، ولا يحتسب علامات الترقيم أو الأحرف الكبيرة والصغيرة. يظهر التصحيح بعد إنهاء الامتحان.</div></section>
 
         <div class="listen-row">
           <button class="btn primary" id="listenBtn" type="button"></button>
@@ -151,7 +151,7 @@
         <button class="btn soft" id="retryMissedBtn" type="button">امتحان بالجمل التي أخطأتِ بها فقط</button>
         <button class="btn plain" id="historyResultBtn" type="button">النتائج السابقة</button>
       </div>
-      <div class="legend"><span><span class="wrong-word">كلمة</span> خطأ في الكلمة</span><span><span class="extra-word">كلمة</span> كلمة زائدة</span><span><span class="case-word">Word</span> الأحرف الكبيرة/الصغيرة</span></div>
+      <div class="legend"><span><span class="wrong-word">كلمة</span> خطأ في الكلمة</span><span><span class="extra-word">كلمة</span> كلمة زائدة</span></div>
       <div class="review-list" id="reviewList"></div>
     </section>
     <section class="card history" id="historyCard" aria-live="polite">
@@ -247,7 +247,7 @@
     let i = n, j = m;
     while(i>0 || j>0){
       if(i>0 && j>0 && d[i][j] === d[i-1][j-1] + (E[i-1]===G[j-1]?0:1)){
-        if(E[i-1]===G[j-1]){ const st = exp[i-1]===got[j-1] ? "ok" : "case"; es[i-1]=st; gs[j-1]=st; }
+        if(E[i-1]===G[j-1]){ const st = "ok"; es[i-1]=st; gs[j-1]=st; }
         else { es[i-1]="wrong"; gs[j-1]="wrong"; }
         i--; j--;
       } else if(i>0 && d[i][j] === d[i-1][j]+1){ es[i-1]="wrong"; i--; }
@@ -268,12 +268,10 @@
     const exp = sentences[i], typed = ans(i).trim();
     const ew = wordsOf(exp), gw = wordsOf(typed);
     const {es, gs} = align(ew, gw);
-    const spelled = es.filter(s => s==="ok" || s==="case").length;
+    const spelled = es.filter(s => s==="ok").length;
     const hasWrong = es.includes("wrong") || gs.includes("extra");
-    const hasCase = es.includes("case");
-    const punctIssue = typed ? punctOf(exp) !== punctOf(typed) : true;
-    const perfect = !hasWrong && !hasCase && !punctIssue && !!typed;
-    return {perfect, hasWrong, hasCase, punctIssue, spelled, total: ew.length,
+    const perfect = !hasWrong;
+    return {perfect, hasWrong, spelled, total: ew.length,
             expHtml: markup(exp, es), gotHtml: typed ? markup(typed, gs) : ""};
   }
 
@@ -462,25 +460,18 @@
     const results = order.map(i => ({i, g: grade(i)}));
     const perfect = results.filter(r => r.g.perfect).length;
     const wordsOk = results.reduce((a, r) => a + r.g.spelled, 0), wordsAll = results.reduce((a, r) => a + r.g.total, 0);
-    const caseN = results.filter(r => r.g.hasCase).length, punctN = results.filter(r => r.g.punctIssue && ans(r.i).trim()).length;
     $("examLayout").style.display = "none"; $("endCard").style.display = "block";
     $("finalScore").textContent = `${perfect} / ${order.length}`;
     $("finalSub").textContent = `جمل صحيحة تماماً · كلمات مكتوبة بشكل صحيح: ${wordsOk} من ${wordsAll}`;
-    $("resultMessage").textContent = perfect === order.length ? "ممتاز! كتبتِ كل الجمل بشكل صحيح تماماً." :
-      (caseN || punctN) && perfect + results.filter(r => !r.g.hasWrong && r.g.hasCase + r.g.punctIssue > 0).length === order.length ?
-      "كلماتك صحيحة. راجعي الأحرف الكبيرة وعلامات الترقيم." : "راجعي الجمل أدناه، ثم أعيدي الامتحان بالجمل التي أخطأتِ بها.";
+    $("resultMessage").textContent = perfect === order.length ? "ممتاز! تهجئة كل الكلمات صحيحة." : "راجعي الكلمات الملوّنة، ثم أعيدي التدريب على الجمل التي أخطأتِ بها.";
     $("retryMissedBtn").style.display = perfect === order.length ? "none" : "";
     $("reviewList").innerHTML = results.map(({i, g}, n) => {
-      const kind = g.perfect ? "perfect" : g.hasWrong ? "wrong" : "notes";
-      const label = g.perfect ? "صحيحة ✓" : g.hasWrong ? "فيها أخطاء" : "تحتاج انتباهاً";
-      const notes = [];
-      if(!g.perfect && !g.hasWrong && g.hasCase) notes.push("الأحرف الكبيرة والصغيرة");
-      else if(g.hasCase) notes.push("الأحرف الكبيرة والصغيرة");
-      if(g.punctIssue && ans(i).trim()) notes.push("علامات الترقيم");
+      const kind = g.perfect ? "perfect" : "wrong";
+      const label = g.perfect ? "صحيحة ✓" : "فيها أخطاء";
       return `<article class="review-item"><div class="review-top"><span class="tag ${kind}">${n+1}. ${label}</span><button class="icon-btn" type="button" data-say="${i}">🔊 استمعي</button></div>
         <div class="line-label">الجملة الصحيحة</div><div class="line">${g.expHtml}</div>
         <div class="line-label">إجابتك</div><div class="line">${g.gotHtml || '<em style="font-family:inherit;color:#68758d">بدون إجابة</em>'}</div>
-        ${notes.length && !g.perfect ? `<div class="notes-line">راجعي: ${notes.join(" و ")}</div>` : ""}</article>`;
+</article>`;
     }).join("");
     const record={date:new Date().toISOString(),score:perfect,total:order.length,wordsOk:wordsOk,wordsAll:wordsAll,answers:results.map(({i,g})=>({sentence:sentences[i],answer:ans(i),perfect:g.perfect,hasWrong:g.hasWrong,hasCase:g.hasCase,punctIssue:g.punctIssue}))};
     lastResults=record;
@@ -495,16 +486,18 @@
     if(!records.length){list.innerHTML='<div class="empty-history">ما في نتائج محفوظة على هذا المتصفح لحد الآن. بعد إنهاء الامتحان القادم، رح يظهر ملخّصه هنا.</div>';return;}
     list.innerHTML=records.map(function(record,index){
       const date=new Date(record.date).toLocaleString("ar-JO",{dateStyle:"medium",timeStyle:"short"});
-      const answers=Array.isArray(record.answers)?record.answers:[];
+      const answers=(Array.isArray(record.answers)?record.answers:[]).map(function(item){
+        const expected=wordsOf(item.sentence||""), typed=wordsOf(item.answer||"");
+        const perfect=expected.length===typed.length && expected.every(function(word,i){return word.toLowerCase()===typed[i].toLowerCase();});
+        return {...item,perfect,hasWrong:!perfect};
+      });
       const missed=answers.filter(function(item){return !item.perfect;});
+      const score=answers.filter(function(item){return item.perfect;}).length;
+      const total=Number(record.total||answers.length);
       const detail=missed.length?missed.map(function(item){
-        const notes=[];
-        if(item.hasWrong) notes.push("الكلمات");
-        if(item.hasCase) notes.push("الأحرف الكبيرة والصغيرة");
-        if(item.punctIssue) notes.push("علامات الترقيم");
-        return '<div class="history-miss"><div class="line-label">الجملة الصحيحة</div><div class="sentence">'+escapeHtml(item.sentence||"")+'</div><div class="line-label">إجابتها</div><div class="typed">'+(item.answer?escapeHtml(item.answer):"بدون إجابة")+'</div><div class="history-notes">راجعي: '+(notes.length?notes.join(" و "):"كتابة الجملة")+'</div></div>';
-      }).join(""):'<p>أحسنتِ! كانت كل الجمل صحيحة تماماً.</p>';
-      return '<article class="history-item"><div class="history-head"><span class="history-score">المحاولة '+(index+1)+': '+Number(record.score||0)+' / '+Number(record.total||0)+'</span><span class="history-date">'+escapeHtml(date)+'</span></div><p class="history-date">الكلمات الصحيحة: '+Number(record.wordsOk||0)+' من '+Number(record.wordsAll||0)+' · جمل تحتاج مراجعة: '+missed.length+'</p><details><summary>عرض الجمل والأخطاء</summary>'+detail+'</details></article>';
+        return '<div class="history-miss"><div class="line-label">الجملة الصحيحة</div><div class="sentence">'+escapeHtml(item.sentence||"")+'</div><div class="line-label">إجابتها</div><div class="typed">'+(item.answer?escapeHtml(item.answer):"بدون إجابة")+'</div><div class="history-notes">راجعي الكلمات فقط</div></div>';
+      }).join(""):'<p>أحسنتِ! كانت كل الجمل صحيحة من حيث الكلمات.</p>';
+      return '<article class="history-item"><div class="history-head"><span class="history-score">المحاولة '+(index+1)+': '+score+' / '+total+'</span><span class="history-date">'+escapeHtml(date)+'</span></div><p class="history-date">الكلمات الصحيحة: '+Number(record.wordsOk||0)+' من '+Number(record.wordsAll||0)+' · جمل تحتاج مراجعة: '+missed.length+'</p><details><summary>عرض الجمل والأخطاء</summary>'+detail+'</details></article>';
     }).join("");
   }
   function showHistory(){
