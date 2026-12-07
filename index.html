@@ -99,6 +99,7 @@
         <div class="listen-row">
           <button class="btn primary" id="listenBtn" type="button"></button>
           <button class="btn soft" id="slowBtn" type="button" aria-pressed="false">🐢 ببطء</button>
+          <select id="modeSelect" aria-label="طريقة القراءة" style="direction:rtl"><option value="phrases">قراءة على مقاطع (مثل المعلّمة)</option><option value="words">كلمة كلمة</option><option value="full">الجملة كاملة</option></select>
           <div class="voice-wrap"><label for="voiceSelect" style="margin:0;font-weight:600">الصوت</label><select id="voiceSelect" aria-label="اختيار الصوت الإنجليزي"><option value="">الإنجليزية الافتراضية</option></select></div>
         </div>
         <div class="notice" id="notice" role="status"></div>
@@ -156,13 +157,13 @@
   const $ = id => document.getElementById(id);
   const answer = $("answer");
   let order = sentences.map((_, i) => i);   // الجمل المشمولة في هذه المحاولة
-  let pos = 0, slow = false, kbOn = true, shift = 0, voiceName = "";
+  let pos = 0, slow = false, kbOn = true, shift = 0, voiceName = "", readMode = "phrases", speakToken = 0;
   let answers = {}, plays = {};
   let lastTap = 0;
 
   /* ---------- الحفظ التلقائي ---------- */
   function save(){
-    try{ localStorage.setItem(STORE_KEY, JSON.stringify({order,pos,answers,plays,voiceName,kbOn})); }catch(e){}
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify({order,pos,answers,plays,voiceName,kbOn,readMode})); }catch(e){}
   }
   function load(){
     try{
@@ -173,6 +174,7 @@
       plays = s.plays && typeof s.plays === "object" ? s.plays : {};
       voiceName = typeof s.voiceName === "string" ? s.voiceName : "";
       kbOn = s.kbOn !== false;
+      if(["phrases","words","full"].includes(s.readMode)) readMode = s.readMode;
     }catch(e){}
   }
   function clearSaved(){ try{ localStorage.removeItem(STORE_KEY); }catch(e){} }
@@ -238,24 +240,59 @@
     $("listenBtn").disabled = left === 0;
     $("playsStat").textContent = MAX_PLAYS ? left : "بلا حد";
   }
-  function speak(i = cur(), counted = true){
-    if(!("speechSynthesis" in window)){ showNotice("القراءة الصوتية غير متاحة في هذا المتصفح. جرّبي متصفحاً آخر أو اطلبي من أحد قراءة الجملة."); return; }
-    if(counted){ if(playsLeft(i) === 0) return; plays[i] = (plays[i] || 0) + 1; save(); updateListenBtn(); }
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(sentences[i]);
-    u.lang = "en-GB"; u.rate = slow ? .72 : .92;
-    const v = speechSynthesis.getVoices().find(v => v.name === $("voiceSelect").value);
-    if(v) u.voice = v;
+  function stopSpeech(){ speakToken++; if("speechSynthesis" in window) speechSynthesis.cancel(); }
+  function chunksOf(text, mode){
+    if(mode === "full") return [text];
+    const words = text.split(/\s+/);
+    if(mode === "words") return words;
+    const out = []; let c = [];
+    words.forEach(w => { c.push(w); if(/[,.;:!?]$/.test(w) || c.length >= 4){ out.push(c.join(" ")); c = []; } });
+    if(c.length) out.push(c.join(" "));
+    if(out.length > 1 && out[out.length-1].split(" ").length === 1 && out[out.length-2].split(" ").length < 5){
+      const last = out.pop(); out[out.length-1] += " " + last;
+    }
+    return out;
+  }
+  function speakSeq(parts, k, token, voice, mode){
+    if(token !== speakToken || k >= parts.length) return;
+    const u = new SpeechSynthesisUtterance(parts[k]);
+    u.lang = voice ? voice.lang : "en-GB"; u.rate = slow ? .68 : .85; u.pitch = 1; u.volume = 1;
+    if(voice) u.voice = voice;
+    const gap = mode === "full" ? 0 : mode === "words" ? (slow ? 800 : 500) : (slow ? 1200 : 750);
+    u.onend = () => setTimeout(() => speakSeq(parts, k + 1, token, voice, mode), gap);
     speechSynthesis.speak(u);
+  }
+  function speak(i = cur(), counted = true){
+    if(!("speechSynthesis" in window)){ showNotice("القراءة الصوتية غير متاحة في هذا المتصفح. جرّبي Chrome أو Edge."); return; }
+    if(counted){ if(playsLeft(i) === 0) return; plays[i] = (plays[i] || 0) + 1; save(); updateListenBtn(); }
+    stopSpeech();
+    const token = speakToken;
+    const mode = counted ? readMode : "full";
+    const voice = speechSynthesis.getVoices().find(v => v.name === $("voiceSelect").value) || null;
+    setTimeout(() => speakSeq(chunksOf(sentences[i], mode), 0, token, voice, mode), 60);
+  }
+  function voiceScore(v){
+    const n = v.name.toLowerCase(), l = v.lang.toLowerCase().replace("_","-");
+    let sc = 0;
+    if(l === "en-gb") sc += 30; else if(l === "en-us") sc += 20; else if(l.startsWith("en")) sc += 5;
+    if(/natural|neural|online/.test(n)) sc += 50;
+    if(/google/.test(n)) sc += 25;
+    if(/premium|enhanced|siri/.test(n)) sc += 20;
+    if(/samantha|daniel|serena|karen|ava|libby|sonia|ryan|aria|jenny|guy/.test(n)) sc += 10;
+    if(/espeak|compact|novelty|zarvox|bad|bubbles|whisper|trinoids|cellos|bells|boing|albert|fred|junior|organ|ralph|superstar/.test(n)) sc -= 80;
+    return sc;
   }
   function fillVoices(){
     if(!("speechSynthesis" in window)) return;
-    const voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("en"));
+    const voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("en")).sort((a,b) => voiceScore(b) - voiceScore(a));
     const select = $("voiceSelect"), want = select.value || voiceName;
     select.innerHTML = '<option value="">الإنجليزية الافتراضية</option>';
     voices.forEach(v => { const o = document.createElement("option"); o.value = v.name; o.textContent = `${v.name} (${v.lang})`; select.append(o); });
     if(want && voices.some(v => v.name === want)) select.value = want;
-    else if(!want){ const gb = voices.find(v => v.lang.toLowerCase().replace("_","-") === "en-gb"); if(gb) select.value = gb.name; }
+    else if(voices.length) select.value = voices[0].name;
+    voiceName = select.value;
+    const best = voices[0];
+    showNotice(best && voiceScore(best) < 40 ? "الأصوات المتوفرة على جهازك ليست واضحة جداً. للحصول على صوت أوضح افتحي الصفحة في Microsoft Edge أو Google Chrome واختاري صوتاً يحمل كلمة Natural أو Google." : "");
   }
 
   /* ---------- لوحة المفاتيح ---------- */
@@ -348,12 +385,11 @@
     $("prevBtn").disabled = pos === 0;
     $("prevBtn").style.opacity = pos === 0 ? ".45" : "1";
     $("nextBtn").textContent = pos === order.length - 1 ? "إنهاء الامتحان" : "الجملة التالية";
-    showNotice("");
     updateListenBtn(); renderDots(); updateStats();
   }
   function go(p){
     if(p < 0 || p >= order.length) return;
-    if("speechSynthesis" in window) speechSynthesis.cancel();
+    stopSpeech();
     pos = p; save(); render();
   }
   answer.addEventListener("input", () => { answers[cur()] = answer.value; save(); updateStats(); renderDots(); });
@@ -362,6 +398,8 @@
   $("dots").addEventListener("click", e => { const b = e.target.closest(".dot"); if(b) go(+b.dataset.p); });
   $("listenBtn").addEventListener("click", () => speak());
   $("slowBtn").addEventListener("click", () => { slow = !slow; $("slowBtn").setAttribute("aria-pressed", slow); $("slowBtn").textContent = slow ? "🐢 السرعة البطيئة مفعّلة" : "🐢 ببطء"; });
+  $("modeSelect").value = readMode;
+  $("modeSelect").addEventListener("change", () => { readMode = $("modeSelect").value; save(); });
   $("voiceSelect").addEventListener("change", () => { voiceName = $("voiceSelect").value; save(); });
   $("prevBtn").addEventListener("click", () => go(pos - 1));
   $("nextBtn").addEventListener("click", () => {
@@ -375,7 +413,7 @@
 
   /* ---------- النتيجة ---------- */
   function finish(){
-    if("speechSynthesis" in window) speechSynthesis.cancel();
+    stopSpeech();
     const results = order.map(i => ({i, g: grade(i)}));
     const perfect = results.filter(r => r.g.perfect).length;
     const wordsOk = results.reduce((a, r) => a + r.g.spelled, 0), wordsAll = results.reduce((a, r) => a + r.g.total, 0);
@@ -415,7 +453,7 @@
   });
   $("restartBtn").addEventListener("click", () => {
     if(answeredCount() && !confirm("سيتم مسح إجاباتك والبدء من جديد. هل أنتِ متأكدة؟")) return;
-    if("speechSynthesis" in window) speechSynthesis.cancel();
+    stopSpeech();
     startExam(sentences.map((_, i) => i));
   });
 
