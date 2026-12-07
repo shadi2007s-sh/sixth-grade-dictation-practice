@@ -75,6 +75,7 @@
     .case-word{background:var(--amber);border-radius:4px;padding:0 3px}
     .notes-line{margin-top:8px;font-size:.88rem;color:var(--amber-ink)}
     .icon-btn{border:0;background:#eef2ff;color:#2f4eb4;border-radius:10px;padding:6px 10px;font-weight:700;font-size:.88rem}
+    .history{display:none;padding:clamp(18px,4vw,30px)}.history h2{margin:0 0 6px}.history-intro{color:var(--muted);line-height:1.7;margin:0 0 18px}.history-item{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px;margin:12px 0}.history-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.history-score{font-size:1.2rem;font-weight:800;color:var(--blue)}.history-date{color:var(--muted);font-size:.88rem}.history-item details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.history-item summary{cursor:pointer;font-weight:700;color:#46536c}.history-miss{border-top:1px solid #edf0f6;margin-top:10px;padding-top:10px}.history-miss .sentence{direction:ltr;text-align:left;font-family:Georgia,serif;line-height:1.7}.history-miss .typed{direction:ltr;text-align:left;color:var(--red);margin-top:4px;overflow-wrap:anywhere}.history-notes{font-size:.86rem;color:var(--amber-ink);margin-top:4px}.empty-history{padding:24px;text-align:center;border:1px dashed #cbd3e2;border-radius:16px;color:var(--muted);line-height:1.8}
     .footer{text-align:center;color:#7b879b;font-size:.82rem;margin-top:18px}
     @media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;order:2}.voice-wrap{width:100%;margin:3px 0 0}header{align-items:flex-start}.badge{font-size:.8rem}}
     @media(max-width:440px){.shell{padding:16px 10px 35px}.badge{display:none}.main{padding:16px 12px}.btn{padding:10px 13px}.key{height:44px;font-size:1.05rem}.kb{padding:6px}.kb-row{gap:4px}.dot{width:30px;height:30px}}
@@ -120,7 +121,8 @@
         <div class="stat"><span>تمت الإجابة</span><strong id="answeredStat">0 / 10</strong></div>
         <div class="stat"><span>مرات الاستماع المتبقية</span><strong id="playsStat">3</strong></div>
         <div class="tip">نصيحة: بعد كتابة الجملة، اقرئيها مرة واحدة بصوت منخفض وقارني الأحرف الكبيرة والنقطة قبل الانتقال.</div>
-        <button class="btn plain" id="restartBtn" type="button" style="width:100%;margin-top:15px">ابدئي من جديد</button>
+        <button class="btn soft" id="historyBtn" type="button" style="width:100%;margin-top:15px">النتائج السابقة</button>
+        <button class="btn plain" id="restartBtn" type="button" style="width:100%;margin-top:8px">ابدئي من جديد</button>
       </aside>
     </div>
 
@@ -131,9 +133,15 @@
       <div class="end-actions">
         <button class="btn primary" id="againBtn" type="button">إعادة الامتحان كاملاً</button>
         <button class="btn soft" id="retryMissedBtn" type="button">امتحان بالجمل التي أخطأتِ بها فقط</button>
+        <button class="btn plain" id="historyResultBtn" type="button">النتائج السابقة</button>
       </div>
       <div class="legend"><span><span class="wrong-word">كلمة</span> خطأ في الكلمة</span><span><span class="extra-word">كلمة</span> كلمة زائدة</span><span><span class="case-word">Word</span> الأحرف الكبيرة/الصغيرة</span></div>
       <div class="review-list" id="reviewList"></div>
+    </section>
+    <section class="card history" id="historyCard" aria-live="polite">
+      <div class="history-head"><div><h2>سجل النتائج السابقة</h2><p class="history-intro">تظهر هنا المحاولات التي أُنجزت على هذا المتصفح والجهاز. النتائج محفوظة محلياً ولا تنتقل تلقائياً إلى أجهزة أخرى.</p></div></div>
+      <div id="historyList"></div>
+      <button class="btn plain" id="backFromHistoryBtn" type="button" style="margin-top:12px">العودة للتدريب</button>
     </section>
     <div class="footer">النص: Leontes and Polixenes</div>
   </div>
@@ -153,6 +161,7 @@
   ];
   const MAX_PLAYS = 3;          // عدد مرات الاستماع لكل جملة. ضعي 0 لعدم وضع حد.
   const STORE_KEY = "dictation-exam-v1";
+  const HISTORY_KEY = "dictation-exam-history-v1";
 
   const $ = id => document.getElementById(id);
   const answer = $("answer");
@@ -178,6 +187,12 @@
     }catch(e){}
   }
   function clearSaved(){ try{ localStorage.removeItem(STORE_KEY); }catch(e){} }
+  function readHistory(){
+    try{ const data=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]"); return Array.isArray(data)?data:[]; }catch(e){ return []; }
+  }
+  function saveHistory(record){
+    try{ const records=readHistory(); records.unshift(record); localStorage.setItem(HISTORY_KEY,JSON.stringify(records.slice(0,30))); return true; }catch(e){ return false; }
+  }
 
   /* ---------- أدوات ---------- */
   const cur = () => order[pos];
@@ -437,13 +452,47 @@
         <div class="line-label">إجابتك</div><div class="line">${g.gotHtml || '<em style="font-family:inherit;color:#68758d">بدون إجابة</em>'}</div>
         ${notes.length && !g.perfect ? `<div class="notes-line">راجعي: ${notes.join(" و ")}</div>` : ""}</article>`;
     }).join("");
+    const record={date:new Date().toISOString(),score:perfect,total:order.length,wordsOk:wordsOk,wordsAll:wordsAll,answers:results.map(({i,g})=>({sentence:sentences[i],answer:ans(i),perfect:g.perfect,hasWrong:g.hasWrong,hasCase:g.hasCase,punctIssue:g.punctIssue}))};
+    lastResults=record;
+    const stored=saveHistory(record);
+    $("finalSub").textContent += stored ? " · حُفظت هذه المحاولة في سجل النتائج على هذا المتصفح" : " · تعذّر حفظ المحاولة على هذا المتصفح";
     clearSaved(); window.scrollTo({top:0, behavior:"smooth"});
   }
   $("reviewList").addEventListener("click", e => { const b = e.target.closest("[data-say]"); if(b) speak(+b.dataset.say, false); });
-  let lastResults = [];
+  let lastResults = null;
+  function renderHistory(){
+    const records=readHistory(), list=$("historyList");
+    if(!records.length){list.innerHTML='<div class="empty-history">ما في نتائج محفوظة على هذا المتصفح لحد الآن. بعد إنهاء الامتحان القادم، رح يظهر ملخّصه هنا.</div>';return;}
+    list.innerHTML=records.map(function(record,index){
+      const date=new Date(record.date).toLocaleString("ar-JO",{dateStyle:"medium",timeStyle:"short"});
+      const answers=Array.isArray(record.answers)?record.answers:[];
+      const missed=answers.filter(function(item){return !item.perfect;});
+      const detail=missed.length?missed.map(function(item){
+        const notes=[];
+        if(item.hasWrong) notes.push("الكلمات");
+        if(item.hasCase) notes.push("الأحرف الكبيرة والصغيرة");
+        if(item.punctIssue) notes.push("علامات الترقيم");
+        return '<div class="history-miss"><div class="line-label">الجملة الصحيحة</div><div class="sentence">'+escapeHtml(item.sentence||"")+'</div><div class="line-label">إجابتها</div><div class="typed">'+(item.answer?escapeHtml(item.answer):"بدون إجابة")+'</div><div class="history-notes">راجعي: '+(notes.length?notes.join(" و "):"كتابة الجملة")+'</div></div>';
+      }).join(""):'<p>أحسنتِ! كانت كل الجمل صحيحة تماماً.</p>';
+      return '<article class="history-item"><div class="history-head"><span class="history-score">المحاولة '+(index+1)+': '+Number(record.score||0)+' / '+Number(record.total||0)+'</span><span class="history-date">'+escapeHtml(date)+'</span></div><p class="history-date">الكلمات الصحيحة: '+Number(record.wordsOk||0)+' من '+Number(record.wordsAll||0)+' · جمل تحتاج مراجعة: '+missed.length+'</p><details><summary>عرض الجمل والأخطاء</summary>'+detail+'</details></article>';
+    }).join("");
+  }
+  function showHistory(){
+    $("examLayout").style.display="none";$("endCard").style.display="none";$("historyCard").style.display="block";
+    renderHistory();window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function closeHistory(){
+    $("historyCard").style.display="none";
+    if(lastResults) $("endCard").style.display="block";
+    else{$("examLayout").style.display="grid";render();}
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  $("historyBtn").addEventListener("click",showHistory);
+  $("historyResultBtn").addEventListener("click",showHistory);
+  $("backFromHistoryBtn").addEventListener("click",closeHistory);
   function startExam(indices){
-    order = indices; pos = 0; answers = {}; plays = {};
-    $("endCard").style.display = "none"; $("examLayout").style.display = "grid";
+    order = indices; pos = 0; answers = {}; plays = {}; lastResults=null;
+    $("historyCard").style.display="none";$("endCard").style.display = "none"; $("examLayout").style.display = "grid";
     shift = 0; refreshShift(); save(); render(); window.scrollTo({top:0});
   }
   $("againBtn").addEventListener("click", () => startExam(sentences.map((_, i) => i)));
