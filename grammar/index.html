@@ -29,6 +29,12 @@ hr{border:0;border-top:1px solid #dbe6e3;margin:24px 0}
 #status{font-size:15px;font-weight:600}#status:empty{display:none}
 @media(max-width:900px){main{grid-template-columns:220px minmax(0,1fr);gap:15px}.banner{padding-right:22px}.badge{display:none}}
 @media(max-width:760px){header{justify-content:center;padding:12px 8px 6px;gap:7px}#tabs{gap:2px}#tabs button{font-size:15px;padding:9px}#menu progress{margin-bottom:5px}.panel{padding:18px}header strong{font-size:19px}#menu small{font-size:12px}}
+#choices button[aria-pressed=true]{border-color:#14695f;box-shadow:inset 0 0 0 2px #14695f;background:#dcf3eb}
+.dial{width:100px;height:100px;border-radius:50%;background:conic-gradient(#127465 var(--pct),#e4eeea 0);display:grid;place-items:center}
+.dial strong{display:grid;place-items:center;width:80px;height:80px;border-radius:50%;background:white}
+.summary{flex:1;min-width:160px;padding-left:8px}.last{margin:18px 0 8px;border-left:4px solid #58af98;padding:8px 14px;background:#f4f8f7}
+.wins{list-style:none;padding:0;margin:0 0 22px}.wins li{padding:4px 0}.wins li:before{content:'✓';color:#087762;font-weight:bold;margin-right:10px}
+@media(max-width:480px){.summary .points{font-size:23px}.dial{width:78px;height:78px}.dial strong{width:62px;height:62px;font-size:18px}}
 </style><header><strong>✦ Grammar Club <small> / GRADE 6</small></strong><div id="tabs"></div></header><div id="notice" role="alert"></div><main><aside id="menu"></aside><article id="page"></article></main><noscript>Open the published page in Safari with JavaScript enabled to take the quizzes.</noscript><script>
 const lessons=[
 ['Yes/no questions','Present of be','To turn a statement into a question, move *am*, *is* or *are* in front of the subject. Look at how *he* and *is* switch places.',
@@ -160,7 +166,7 @@ function valid(r){
 function loadData(data){
  if(data?.club!==2||!Array.isArray(data.marks)||!data.marks.every(valid))throw Error();
  const past={};lessons.forEach((l,t)=>{let v=data.past?.[t];if(Number.isInteger(v)&&v>=0&&v<=size(t))past[t]=v});
- return {past,marks:data.marks.map(r=>({time:r.time,i:r.i,rev:r.rev,answers:r.answers.map(([j,k,v])=>[j,k,v])}))}
+ return {past,marks:data.marks.map(r=>({time:r.time,i:r.i,rev:r.rev,...(r.rev&&r.check===true?{check:true}:{}),answers:r.answers.map(([j,k,v])=>[j,k,v])}))}
 }
 function pack(){return JSON.stringify({club:2,past:legacy,marks:records})}
 const warn=()=>{$('notice').textContent='Marks are only available in this tab right now. Save a backup in My marks before closing.'};
@@ -197,37 +203,75 @@ const button=(label,call,main=false)=>'<button class="'+(main?'go':'')+'" onclic
 function lesson(t){
  i=t;session=null;
  const [title,group,rule,examples,q]=lessons[i];
- show('Lessons',title,'LESSON '+(i+1)+' · '+group.toUpperCase(),'<section><p>'+fmt(rule)+'</p>'+examples.map((x,j)=>{let [h,...a]=x.split('|');return '<details '+(!j?'open':'')+'><summary>'+h+'</summary>'+a.map(t=>'<div>'+fmt(t)+'</div>').join('')+'</details>'}).join('')+'</section><footer><h2>Quick quiz</h2><p>'+q.length+' questions'+(i in best?' · Best mark '+best[i]+' / '+q.length:'')+'</p>'+button('Start quiz','start(false)',true)+(weak[i].size?button('Revise mistakes','review(i)'):'')+'</footer>')
+ show('Lessons',title,'LESSON '+(i+1)+' · '+group.toUpperCase(),'<section><p>'+fmt(rule)+'</p>'+examples.map((x,j)=>{let [h,...a]=x.split('|');return '<details '+(!j?'open':'')+'><summary>'+h+'</summary>'+a.map(t=>'<div>'+fmt(t)+'</div>').join('')+'</details>'}).join('')+'</section><footer><h2>Quick quiz</h2><p>'+q.length+' questions'+(i in best?' · Best mark '+best[i]+' / '+q.length:'')+'</p>'+button('Start quiz','start(false)',true)+(i in best?button('Check yourself','selfCheck(i)'):'')+(weak[i].size?button('Revise mistakes','review(i)'):'')+'</footer>')
 }
 function start(rev){
  const queue=rev?[...weak[i].values()].map(a=>[a.j,!a.v]):lessons[i][4].map((x,j)=>[j,false]);
  if(!queue.length)return revision();
  session={rev,queue,answers:[]};ask()
 }
+function selfCheck(t){
+ i=t;
+ const queue=lessons[t][4].map((_,j)=>[j,true]);
+ for(let a=queue.length-1;a>0;a--){let b=Math.floor(Math.random()*(a+1));[queue[a],queue[b]]=[queue[b],queue[a]]}
+ session={rev:true,check:true,queue,answers:[]};ask()
+}
+const kind=r=>r.check?'Independent assessment':r.rev?'Revision':'Full quiz';
 function ask(){
  const s=session,n=s.answers.length,[j,v]=s.queue[n],q=item(i,j,v);
- show(s.rev?'Revision':'Lessons',topic(i),(s.rev?'REVISION':'QUIZ')+' · QUESTION '+(n+1)+' OF '+s.queue.length,'<section><h2>'+q.question+'</h2><div id="choices"></div><div id="feedback" role="status"></div></section>');
+ show(s.rev&&!s.check?'Revision':'Lessons',topic(i),kind(s).toUpperCase()+' · QUESTION '+(n+1)+' OF '+s.queue.length,'<section>'+(s.check?'<p class="muted">Choose an answer. You’ll see your mark and corrections at the end.</p>':'')+'<h2>'+q.question+'</h2><div id="choices"></div><div id="feedback" role="status"></div></section>');
  const order=q.options.map((x,k)=>k);
  for(let a=order.length-1;a>0;a--){let b=Math.floor(Math.random()*(a+1));[order[a],order[b]]=[order[b],order[a]]}
  order.forEach(k=>{
  let btn=document.createElement('button');btn.textContent=q.options[k];$('choices').append(btn);
  btn.onclick=()=>{
  if(session!==s||s.answers.length!==n)return;
+ if(s.check){
+ for(const el of $('choices').children)el.setAttribute('aria-pressed',String(el===btn));
+ $('feedback').innerHTML=button(n+1===s.queue.length?'Finish assessment':'Next question','',true);
+ $('feedback').firstElementChild.onclick=submit;
+ }else submit();
+ function submit(){
+ if(session!==s||s.answers.length!==n)return;
  s.answers.push([j,k,v]);
+ if(s.answers.length===s.queue.length){
+ const r={time:Date.now(),i,rev:s.rev,...(s.check?{check:true}:{}),answers:s.answers};
+ records.push(r);save();calculate();return report(records.length-1,true)
+ }
+ if(s.check)return ask();
  for(let el of $('choices').children){el.disabled=true;if(el.textContent===q.options[0])el.className='good'}
  if(k)btn.className='bad';
- let last=s.answers.length===s.queue.length;
- if(last){
- const r={time:Date.now(),i,rev:s.rev,answers:s.answers};
- records.push(r);save();renderMenu();
- }
- $('feedback').innerHTML='<p><b>'+(k?'The answer is “'+q.options[0]+'”.':'Correct!')+'</b> '+q.hint+'</p>'+(last?result(records[records.length-1]):button('Next question','ask()',true));
+ $('feedback').innerHTML='<p><b>'+(k?'The answer is “'+q.options[0]+'”.':'Correct!')+'</b> '+q.hint+'</p>'+button('Next question','ask()',true);
  $('feedback').scrollIntoView({block:'nearest'})
+ }
  }})
 }
-function result(r){
+function report(index,fresh=false){
+ const r=records[index];i=r.i;
+ const yes=r.answers.filter(a=>!a[1]),no=r.answers.filter(a=>a[1]),pct=Math.round(100*points(r)/r.answers.length);
+ const earlier=records.slice(0,index).filter(a=>a.i===i);
+ const past=earlier.filter(a=>kind(a)===kind(r)).pop();
+ const previous=earlier.filter(a=>!a.rev).pop();
+ const last=r.answers[r.answers.length-1],end=item(i,last[0],last[2]);
+ const comparison=past&&(!r.rev||r.check)?'<div class="muted">Previous '+(r.check?'assessment':'quiz')+' · '+mark(past)+'</div>':'';
+ const before=r.rev&&previous?'<div class="muted">Full quiz · '+mark(previous)+' (unchanged)</div>':'';
+ const label=no.length===0?'All answers correct':yes.length===0?'Let’s go over this together':no.length===1?'One skill to practise':no.length+' skills to practise';
+ const lastWord=fresh&&!r.check?'<div class="last"><b>Last answer · '+(last[1]?'The answer is “'+end.options[0]+'”.':'Correct!')+'</b> '+end.hint+'</div>':'';
+ const top='<div class="row"><div class="dial" style="--pct:'+pct+'%"><strong>'+pct+'%</strong></div><div class="summary"><div class="points">'+mark(r)+' correct</div><b>'+label+'</b>'+comparison+before+'</div></div>';
+ const strengths=yes.length?'<h2>What you got right</h2><ul class="wins">'+yes.map(([j,k,v])=>'<li>'+item(i,j,v).skill+'</li>').join('')+'</ul>':'';
+ const fixes=no.length?'<h2>What to practise</h2>'+no.map(([j,k,v])=>correction(i,j,k,v)).join(''):'';
+ const focus=no.length?'<p>Start with <b>'+item(i,no[0][0]).skill+'</b>. '+item(i,no[0][0],no[0][2]).hint+'</p>':'<p>You got every question in this '+(r.check?'assessment':r.rev?'revision round':'quiz')+' right.</p>';
  let next=lessons.findIndex((l,t)=>t>i&&!(t in best));if(next<0)next=lessons.findIndex((l,t)=>!(t in best));
- return '<hr><div class="points">'+mark(r)+' · '+Math.round(100*points(r)/r.answers.length)+'%</div><p>'+(weak[i].size?'Let’s practise '+[...weak[i].values()].map(a=>item(i,a.j).skill).join(' · ')+'.':r.rev?'Great work! You cleared this lesson’s revision list.':'Excellent! You got every answer right.')+'</p><div class="stack">'+(weak[i].size?button('Revise my mistakes','review(i)',true):pending()?button('Continue revision','revision()',true):next>=0?button('Next lesson','lesson('+next+')',true):'')+button('My marks','marks()')+button('Retake full quiz','start(false)')+'</div>'
+ const actions='<div class="stack">'+(weak[i].size?button('Revise my mistakes','review(i)',true):'')+button('Check yourself','selfCheck(i)',!weak[i].size&&!r.check)+(fresh&&!weak[i].size&&next>=0?button('Next lesson','lesson('+next+')',r.check):'')+button('My marks','marks()')+'</div><p class="muted">Check yourself is a separate '+size(i)+'-question assessment. You’ll get feedback after the last question. It uses the same practice questions as revision.</p>';
+ const answers=yes.length?'<details><summary>See correct answers ('+yes.length+')</summary>'+yes.map(([j,k,v])=>{const q=item(i,j,v);return '<div class="line">'+q.question+'<br><b>✓ '+q.options[0]+'</b><br>'+q.hint+'</div>'}).join('')+'</details>':'';
+ show(fresh?'Lessons':'My marks',topic(i),kind(r).toUpperCase()+' · '+date(r),'<section><h2>Your assessment</h2>'+top+lastWord+focus+actions+'<hr>'+strengths+fixes+answers+'<div class="stack">'+button('Read lesson','lesson(i)')+button('Retake full quiz','start(false)')+'</div></section>')
+}
+function overview(){
+ const latest=lessons.map((l,t)=>records.filter(a=>a.i===t&&!a.rev).pop()).filter(Boolean);
+ if(!latest.length)return '';
+ const total=latest.reduce((n,a)=>n+a.answers.length,0),correct=latest.reduce((n,a)=>n+points(a),0);
+ const count=latest.length,clear=latest.filter(a=>!weak[a.i].size).length;
+ return '<div class="note"><strong>'+(count===lessons.length?'Overall assessment':'Assessment so far')+'</strong><div class="points">'+correct+' / '+total+' · '+Math.round(correct/total*100)+'%</div><p>Latest full quiz in each of '+count+' lessons. Revision and independent checks have separate marks.</p><p>'+clear+' of '+count+' lessons have no mistakes left to revise.</p></div>'
 }
 function revision(){
  const todo=lessons.map((l,t)=>t).filter(t=>weak[t].size);
@@ -249,10 +293,10 @@ function marks(){
  const rows=lessons.map((l,t)=>{
  if(!(t in best)&&!weak[t].size)return '';
  const attempts=records.filter(r=>r.i===t&&!r.rev);
- const last=attempts[attempts.length-1];
- return '<div class="line row"><div><strong>'+topic(t)+'</strong><div class="muted">'+(last?'Latest '+mark(last)+' · ':'')+(t in best?'Best '+best[t]+' / '+size(t):'')+'</div></div>'+(weak[t].size?button('Revise '+weak[t].size,'review('+t+')',true):button('Practise','lesson('+t+')'))+'</div>'
+ const last=attempts[attempts.length-1],test=records.filter(r=>r.i===t&&r.check).pop();
+ return '<div class="line row"><div><strong>'+topic(t)+'</strong><div class="muted">'+(last?'Latest '+mark(last)+' · ':'')+(t in best?'Best '+best[t]+' / '+size(t):'')+(test?'<br>Independent assessment · '+mark(test):'')+'</div></div><div class=stack>'+(last?button('Quiz report','report('+records.indexOf(last)+')'):'')+(test?button('Check report','report('+records.indexOf(test)+')'):'')+(weak[t].size?button('Revise '+weak[t].size,'review('+t+')',true):button('Practise','lesson('+t+')'))+'</div></div>'
  }).join('');
- show('My marks','My marks','PROGRESS ON THIS DEVICE','<section><div class="row"><h2>Quiz marks</h2>'+(pending()?button('Revision ('+pending()+')','revision()',true):'')+'</div>'+(rows||'<p>Finish a quiz to see your marks here.</p>'+button('Go to lessons','lesson(i)',true))+(records.length?'<hr><h2>All attempts</h2><p class="muted">Open an attempt to check your answers. Revision marks are separate from full quizzes.</p><div id="history"></div>':'')+'</section><div class="panel backup"><h2>Keep a copy</h2><p class="muted">Use the same browser and site address. Private browsing or clearing website data can erase marks. Save a backup to Files on your iPad to keep a copy.</p><div class="stack">'+button('Save backup','backup()')+button('Restore backup',"$('restore').click()")+'</div><input hidden type="file" accept=".json,application/json" id="restore" onchange="restore(this)"><div id="status" role="status"></div></div>');
+ show('My marks','My marks','PROGRESS ON THIS DEVICE','<section>'+overview()+'<div class="row"><h2>Quiz marks</h2>'+(pending()?button('Revision ('+pending()+')','revision()',true):'')+'</div>'+(rows||'<p>Finish a quiz to see your marks here.</p>'+button('Go to lessons','lesson(i)',true))+(records.length?'<hr><h2>All attempts</h2><p class="muted">Open an attempt to check your answers. Revision marks are separate from full quizzes.</p><div id="history"></div>':'')+'</section><div class="panel backup"><h2>Keep a copy</h2><p class="muted">Use the same browser and site address. Private browsing or clearing website data can erase marks. Save a backup to Files on your iPad to keep a copy.</p><div class="stack">'+button('Save backup','backup()')+button('Restore backup',"$('restore').click()")+'</div><input hidden type="file" accept=".json,application/json" id="restore" onchange="restore(this)"><div id="status" role="status"></div></div>');
  if(records.length)historyRows(records.length)
 }
 function historyRows(end){
@@ -260,7 +304,7 @@ function historyRows(end){
  let data='',from=Math.max(0,end-15);
  for(let x=end-1;x>=from;x--){
  const r=records[x];
- data+='<details><summary>'+topic(r.i)+' · '+mark(r)+'<div class="muted">'+(r.rev?'Revision':'Full quiz')+' · '+date(r)+'</div></summary>'+r.answers.map(([j,k,v])=>k?correction(r.i,j,k,v):'<div class="line">'+item(r.i,j,v).question+'<br><b>✓ '+item(r.i,j,v).options[0]+'</b></div>').join('')+'</details>'
+ data+='<details><summary>'+topic(r.i)+' · '+mark(r)+'<div class="muted">'+kind(r)+' · '+date(r)+'</div></summary>'+button('See assessment','report('+x+')')+r.answers.map(([j,k,v])=>k?correction(r.i,j,k,v):'<div class="line">'+item(r.i,j,v).question+'<br><b>✓ '+item(r.i,j,v).options[0]+'</b></div>').join('')+'</details>'
  }
  $('history').insertAdjacentHTML('beforeend',data+(from?'<button id="more" onclick="historyRows('+from+')">Older attempts</button>':''))
 }
