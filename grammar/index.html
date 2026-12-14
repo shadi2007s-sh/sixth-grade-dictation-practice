@@ -35,6 +35,12 @@ hr{border:0;border-top:1px solid #dbe6e3;margin:24px 0}
 .summary{flex:1;min-width:160px;padding-left:8px}.last{margin:18px 0 8px;border-left:4px solid #58af98;padding:8px 14px;background:#f4f8f7}
 .wins{list-style:none;padding:0;margin:0 0 22px}.wins li{padding:4px 0}.wins li:before{content:'✓';color:#087762;font-weight:bold;margin-right:10px}
 @media(max-width:480px){.summary .points{font-size:23px}.dial{width:78px;height:78px}.dial strong{width:62px;height:62px;font-size:18px}}
+#tabs button:last-child{color:#ffdb85}#tabs button.on:last-child{color:#163c40;background:#ffdb85}
+.examLine{display:grid;width:100%;grid-template-columns:34px 1fr;gap:8px;text-align:left;margin-top:9px;font-weight:500}
+.examLine span:first-child{color:#476264;font-weight:700}
+.examLine.blank{background:#fff4d5}.examLine.blank b{color:#885000}
+#examProgress{margin:14px 0 18px;display:block}
+@media(max-width:530px){#tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}#tabs button{padding:6px}}
 </style><header><strong>✦ Grammar Club <small> / GRADE 6</small></strong><div id="tabs"></div></header><div id="notice" role="alert"></div><main><aside id="menu"></aside><article id="page"></article></main><noscript>Open the published page in Safari with JavaScript enabled to take the quizzes.</noscript><script>
 const lessons=[
 ['Yes/no questions','Present of be','To turn a statement into a question, move *am*, *is* or *are* in front of the subject. Look at how *he* and *is* switch places.',
@@ -163,12 +169,106 @@ const validI=v=>Number.isInteger(v)&&v>=0&&v<lessons.length;
 function valid(r){
  return r&&validI(r.i)&&Number.isSafeInteger(r.time)&&r.time>0&&r.time<8640000000000000&&typeof r.rev==='boolean'&&Array.isArray(r.answers)&&r.answers.length>0&&r.answers.length<=size(r.i)&&(r.rev||r.answers.length===size(r.i))&&new Set(r.answers.map(a=>a[0])).size===r.answers.length&&r.answers.every(([j,k,v])=>Number.isInteger(j)&&j>=0&&j<size(r.i)&&typeof v==='boolean'&&(r.rev||!v)&&Number.isInteger(k)&&k>=0&&k<item(r.i,j,v).options.length);
 }
+const examLength=lessons.length*2;
+let exams=[],draft=null;
+function ready(){return lessons.every((_,t)=>t in best)}
+function shuffle(list){
+ const copy=list.slice();
+ for(let n=copy.length-1;n>0;n--){let m=Math.floor(Math.random()*(n+1));[copy[n],copy[m]]=[copy[m],copy[n]]}
+ return copy
+}
+function readExam(x,open=false){
+ if(!x||!Number.isSafeInteger(x.time)||x.time<=0||x.time>=8640000000000000||!Array.isArray(x.rows)||x.rows.length!==examLength)throw Error();
+ const seen=lessons.map(()=>new Set());
+ const rows=x.rows.map(([t,j,v,k,order])=>{
+ if(!validI(t)||!Number.isInteger(j)||j<0||j>=size(t)||typeof v!=='boolean'||!Array.isArray(order))throw Error();
+ const count=item(t,j,v).options.length;
+ if(order.length!==count||new Set(order).size!==count||!order.every(a=>Number.isInteger(a)&&a>=0&&a<count)||!(open&&k===null)&&!order.includes(k))throw Error();
+ seen[t].add(j);return [t,j,v,k,order]
+ });
+ if(!seen.every(s=>s.size===2))throw Error();
+ if(open&&(!Number.isInteger(x.pos)||x.pos<0||x.pos>examLength))throw Error();
+ return {time:x.time,rows,...(open?{pos:x.pos}:{})}
+}
+function makeExam(){
+ const sets=lessons.map((l,t)=>shuffle(l[4].map((_,j)=>j)).slice(0,2));
+ const first=shuffle(lessons.map((_,t)=>t)),second=shuffle(first);
+ if(first[first.length-1]===second[0])second.reverse();
+ const rows=first.concat(second).map((t,n)=>{
+ const j=sets[t][n<lessons.length?0:1];
+ const v=Math.random()<0.5;
+ return [t,j,v,null,shuffle(item(t,j,v).options.map((_,k)=>k))]
+ });
+ return {time:Date.now(),rows,pos:0}
+}
+const answered=x=>x.rows.filter(a=>a[3]!==null).length;
+const examScore=x=>x.rows.filter(a=>a[3]===0).length;
+const percent=x=>Math.round(100*examScore(x)/examLength);
+function examHistory(){
+ if(!exams.length)return '';
+ return '<h2>Final exam marks</h2>'+exams.map((x,n)=>'<div class="line row"><div><strong>Exam '+(n+1)+' · '+examScore(x)+' / '+examLength+' · '+percent(x)+'%</strong><div class="muted">'+date(x)+'</div></div>'+button('View assessment','examReport('+n+')')+'</div>').reverse().join('')
+}
+function examHome(){
+ calculate();
+ const missing=lessons.map((_,t)=>t).filter(t=>!(t in best));
+ const intro='<p>Two questions from each lesson, in mixed order. Each correct answer earns one mark. You’ll see the answers and your assessment after you submit.</p>';
+ const lockedInfo='<div class="note"><strong>'+ (lessons.length-missing.length)+' of '+lessons.length+' quizzes complete</strong><p>Finish each lesson quiz once to unlock the exam. Any score counts.</p></div><h2>Quizzes to finish</h2>'+missing.map(t=>'<div class="line row">'+topic(t)+button('Go to lesson','lesson('+t+')')+'</div>').join('');
+ const available=draft?'<div class="note"><strong>'+answered(draft)+' of '+examLength+' answered</strong><p>Continue where you left off.</p>'+button('Resume exam','examAt(draft.pos)',true)+'</div>':'<p>You can pause and return on this device. Check your answers before sending them for marking.</p>'+button(exams.length?'Take another exam':'Start final exam','beginExam()',true);
+ show('Final exam','Final exam',examLength+' MIXED QUESTIONS · '+lessons.length+' LESSONS','<section>'+intro+(missing.length?lockedInfo:available)+(exams.length?'<hr>'+examHistory():'')+'</section>')
+}
+function beginExam(){
+ if(!ready())return examHome();
+ if(!draft)draft=makeExam();
+ examAt(draft.pos)
+}
+function examAt(pos){
+ if(!draft||!ready())return examHome();
+ const d=draft;d.pos=pos;save();
+ if(pos===examLength)return examReview();
+ const [t,j,v,k,order]=d.rows[pos],q=item(t,j,v);
+ show('Final exam','Question '+(pos+1)+' of '+examLength,'FINAL EXAM · MIXED QUESTIONS','<section><div class="row"><span id="doneCount">'+answered(d)+' answered</span>'+button('Pause','examHome()')+'</div><progress id="examProgress" aria-label="Questions answered" value="'+answered(d)+'" max="'+examLength+'"></progress><h2>'+q.question+'</h2><div id="choices"></div><div class="stack">'+(pos?button('Back','examAt('+(pos-1)+')'):'')+button(pos===examLength-1?'Review answers':'Next question','examAt('+(pos+1)+')',true)+(pos<examLength-1?button('All questions','examAt(examLength)'):'')+'</div><p class="muted">You can change your answers until you submit.</p></section>');
+ order.forEach(a=>{
+ const b=document.createElement('button');b.textContent=q.options[a];b.setAttribute('aria-pressed',String(k===a));$('choices').append(b);
+ b.onclick=()=>{
+ if(draft!==d||d.pos!==pos)return;
+ d.rows[pos][3]=a;save();
+ for(const el of $('choices').children)el.setAttribute('aria-pressed',String(el===b));
+ $('doneCount').textContent=answered(d)+' answered';$('examProgress').value=answered(d)
+ }
+ })
+}
+function examReview(){
+ const left=examLength-answered(draft);
+ const links=draft.rows.map(([t,j,v,k],n)=>{
+ const q=item(t,j,v);
+ return '<button class="examLine'+(k===null?' blank':'')+'" onclick="examAt('+n+')"><span>'+(n+1)+'</span><span>'+q.question+'<br><b>'+(k===null?'Choose an answer':q.options[k])+'</b></span></button>'
+ }).join('');
+ const action=left?button('Go to first blank','examAt('+draft.rows.findIndex(a=>a[3]===null)+')',true):button('Submit final exam','submitExam()',true);
+ show('Final exam','Review your answers','FINAL EXAM · '+answered(draft)+' OF '+examLength+' ANSWERED','<section><p>Tap a question to change your answer. '+(left?'Answer every question before submitting.':'Once you submit, your mark is final.')+'</p><div class="stack">'+action+button('Pause','examHome()')+'</div>'+links+'<div class="stack">'+action+'</div></section>')
+}
+function submitExam(){
+ if(!draft||!ready()||draft.pos!==examLength||answered(draft)!==examLength)return;
+ exams.push({time:Date.now(),rows:draft.rows});draft=null;save();calculate();examReport(exams.length-1)
+}
+function examReport(n){
+ const x=exams[n],total=examScore(x),pct=percent(x);
+ const scores=lessons.map((l,t)=>({t,right:x.rows.filter(a=>a[0]===t&&a[3]===0).length}));
+ const strong=scores.filter(a=>a.right===2),needs=scores.filter(a=>a.right<2).sort((a,b)=>a.right-b.right);
+ const prev=n?'<div class="muted">Previous exam · '+examScore(exams[n-1])+' / '+examLength+'</div>':'';
+ const top='<div class="row"><div class="dial" style="--pct:'+pct+'%"><strong>'+pct+'%</strong></div><div class="summary"><div class="points">'+total+' / '+examLength+' correct</div><b>'+strong.length+' of '+lessons.length+' topics with full marks</b>'+prev+'</div></div>';
+ const priorities=needs.length?'<div class="note"><strong>Start with '+topic(needs[0].t)+'</strong><p>'+item(...x.rows.find(a=>a[0]===needs[0].t&&a[3]!==0).slice(0,3)).hint+'</p>'+button('Review this topic','lesson('+needs[0].t+')',true)+'</div><h2>Topics to practise</h2>'+needs.map(({t,right})=>'<div class="line row"><div><strong>'+topic(t)+' · '+right+' / 2</strong><div class="muted">'+x.rows.filter(a=>a[0]===t&&a[3]!==0).map(([t,j,v])=>item(t,j,v).skill).join(' · ')+'</div></div>'+(weak[t].size?button('Revise','review('+t+')'):button('Read lesson','lesson('+t+')'))+'</div>').join(''):'<p class="note">Excellent! You answered both questions correctly in every lesson.</p>';
+ const wins=strong.length?'<details '+(!needs.length?'open':'')+'><summary>Full marks · '+strong.length+' topics</summary><ul class="wins">'+strong.map(({t})=>'<li>'+topic(t)+' · 2 / 2</li>').join('')+'</ul></details>':'';
+ const missed=x.rows.map(([t,j,v,k],index)=>k?'<div class="line"><small>QUESTION '+(index+1)+'</small>'+correction(t,j,k,v)+'</div>':'').join('');
+ const right=x.rows.map(([t,j,v,k],index)=>{const q=item(t,j,v);return k?'':'<div class="line">'+(index+1)+'. '+q.question+'<br><b>✓ '+q.options[0]+'</b></div>'}).join('');
+ show('Final exam','Final exam assessment','EXAM '+(n+1)+' · '+date(x),'<section>'+top+priorities+wins+(missed?'<hr><h2>Corrections · '+(examLength-total)+'</h2>'+missed:'')+(right?'<details><summary>Correct answers · '+total+'</summary>'+right+'</details>':'')+'<div class="stack">'+button('My marks','marks()')+button('Final exam','examHome()',true)+'</div></section>')
+}
+
 function loadData(data){
  if(data?.club!==2||!Array.isArray(data.marks)||!data.marks.every(valid))throw Error();
  const past={};lessons.forEach((l,t)=>{let v=data.past?.[t];if(Number.isInteger(v)&&v>=0&&v<=size(t))past[t]=v});
- return {past,marks:data.marks.map(r=>({time:r.time,i:r.i,rev:r.rev,...(r.rev&&r.check===true?{check:true}:{}),answers:r.answers.map(([j,k,v])=>[j,k,v])}))}
+ return {exams:(data.exams??[]).map(x=>readExam(x)),draft:data.draft?readExam(data.draft,true):null,past,marks:data.marks.map(r=>({time:r.time,i:r.i,rev:r.rev,...(r.rev&&r.check===true?{check:true}:{}),answers:r.answers.map(([j,k,v])=>[j,k,v])}))}
 }
-function pack(){return JSON.stringify({club:2,past:legacy,marks:records})}
+function pack(){return JSON.stringify({club:2,past:legacy,marks:records,exams,draft})}
 const warn=()=>{$('notice').textContent='Marks are only available in this tab right now. Save a backup in My marks before closing.'};
 function save(){
  try{if(locked)throw Error();const raw=pack();localStorage.setItem(key,raw);if(localStorage.getItem(key)!==raw)throw Error();$('notice').textContent='';return true}catch{warn();return false}
@@ -176,12 +276,13 @@ function save(){
 try{
  const raw=localStorage.getItem(key);
  let data=loadData(raw?JSON.parse(raw):{club:2,past:JSON.parse(localStorage.getItem('grammarClub6v1')||'{}'),marks:[]});
- records=data.marks;legacy=data.past;
+ records=data.marks;legacy=data.past;exams=data.exams;draft=data.draft;
  localStorage.setItem(key+'.test','1');localStorage.removeItem(key+'.test')
 }catch{locked=true;warn()}
 function calculate(){
  best={...legacy};weak=lessons.map(()=>new Map());
- records.forEach(r=>{
+ const events=records.concat(exams.flatMap(x=>x.rows.map(([t,j,v,k])=>({i:t,rev:true,time:x.time,answers:[[j,k,v]]}))));
+ events.sort((a,b)=>a.time-b.time).forEach(r=>{
  if(!r.rev)best[r.i]=Math.max(best[r.i]||0,points(r));
  for(const [j,k,v] of r.answers){
  const w=weak[r.i];if(!k)w.delete(j);else w.set(j,{j,k,v,hits:(w.get(j)?.hits||0)+1});
@@ -190,7 +291,7 @@ function calculate(){
 function pending(){return weak.reduce((n,w)=>n+w.size,0)}
 function renderMenu(){
  calculate();
- $('tabs').innerHTML=['Lessons','My marks','Revision'].map((t,a)=>'<button class="'+(t===tab?'on':'')+'" onclick="'+['lesson(i)','marks()','revision()'][a]+'">'+t+(a===2&&pending()?'<span>'+pending()+'</span>':'')+'</button>').join('');
+ $('tabs').innerHTML=['Lessons','My marks','Revision','Final exam'].map((t,a)=>'<button class="'+(t===tab?'on':'')+'" onclick="'+['lesson(i)','marks()','revision()','examHome()'][a]+'">'+t+(a===2&&pending()?'<span>'+pending()+'</span>':'')+'</button>').join('');
  const done=Object.keys(best).length;
  menu.innerHTML='<small>'+done+' OF '+lessons.length+' QUIZZES DONE</small><progress aria-label="Completed quizzes" value="'+done+'" max="'+lessons.length+'"></progress><select aria-label="Choose lesson" onchange="lesson(+this.value)"><option value="" disabled '+(tab!=='Lessons'?'selected':'')+'>Choose a lesson</option>'+lessons.map((l,t)=>'<option value="'+t+'" '+(tab==='Lessons'&&i===t?'selected':'')+'>'+(t in best?'✓ ':t+1+'. ')+topic(t)+'</option>').join('')+'</select><nav>'+lessons.map((l,t)=>'<button class="'+(tab==='Lessons'&&i===t?'active':'')+'" onclick="lesson('+t+')"><span>'+(t in best?'✓':String(t+1).padStart(2,'0'))+'</span>'+topic(t)+(weak[t].size?'<em aria-label="Items to revise">'+weak[t].size+'</em>':'')+'</button>').join('')+'</nav>'
 }
@@ -262,7 +363,7 @@ function report(index,fresh=false){
  const fixes=no.length?'<h2>What to practise</h2>'+no.map(([j,k,v])=>correction(i,j,k,v)).join(''):'';
  const focus=no.length?'<p>Start with <b>'+item(i,no[0][0]).skill+'</b>. '+item(i,no[0][0],no[0][2]).hint+'</p>':'<p>You got every question in this '+(r.check?'assessment':r.rev?'revision round':'quiz')+' right.</p>';
  let next=lessons.findIndex((l,t)=>t>i&&!(t in best));if(next<0)next=lessons.findIndex((l,t)=>!(t in best));
- const actions='<div class="stack">'+(weak[i].size?button('Revise my mistakes','review(i)',true):'')+button('Check yourself','selfCheck(i)',!weak[i].size&&!r.check)+(fresh&&!weak[i].size&&next>=0?button('Next lesson','lesson('+next+')',r.check):'')+button('My marks','marks()')+'</div><p class="muted">Check yourself is a separate '+size(i)+'-question assessment. You’ll get feedback after the last question. It uses the same practice questions as revision.</p>';
+ const actions='<div class="stack">'+(ready()?button(draft?'Resume final exam':'Final exam','examHome()',true):'')+(weak[i].size?button('Revise my mistakes','review(i)',true):'')+button('Check yourself','selfCheck(i)',!weak[i].size&&!r.check)+(fresh&&!weak[i].size&&next>=0?button('Next lesson','lesson('+next+')',r.check):'')+button('My marks','marks()')+'</div><p class="muted">Check yourself is a separate '+size(i)+'-question assessment. You’ll get feedback after the last question. It uses the same practice questions as revision.</p>';
  const answers=yes.length?'<details><summary>See correct answers ('+yes.length+')</summary>'+yes.map(([j,k,v])=>{const q=item(i,j,v);return '<div class="line">'+q.question+'<br><b>✓ '+q.options[0]+'</b><br>'+q.hint+'</div>'}).join('')+'</details>':'';
  show(fresh?'Lessons':'My marks',topic(i),kind(r).toUpperCase()+' · '+date(r),'<section><h2>Your assessment</h2>'+top+lastWord+focus+actions+'<hr>'+strengths+fixes+answers+'<div class="stack">'+button('Read lesson','lesson(i)')+button('Retake full quiz','start(false)')+'</div></section>')
 }
@@ -296,7 +397,7 @@ function marks(){
  const last=attempts[attempts.length-1],test=records.filter(r=>r.i===t&&r.check).pop();
  return '<div class="line row"><div><strong>'+topic(t)+'</strong><div class="muted">'+(last?'Latest '+mark(last)+' · ':'')+(t in best?'Best '+best[t]+' / '+size(t):'')+(test?'<br>Independent assessment · '+mark(test):'')+'</div></div><div class=stack>'+(last?button('Quiz report','report('+records.indexOf(last)+')'):'')+(test?button('Check report','report('+records.indexOf(test)+')'):'')+(weak[t].size?button('Revise '+weak[t].size,'review('+t+')',true):button('Practise','lesson('+t+')'))+'</div></div>'
  }).join('');
- show('My marks','My marks','PROGRESS ON THIS DEVICE','<section>'+overview()+'<div class="row"><h2>Quiz marks</h2>'+(pending()?button('Revision ('+pending()+')','revision()',true):'')+'</div>'+(rows||'<p>Finish a quiz to see your marks here.</p>'+button('Go to lessons','lesson(i)',true))+(records.length?'<hr><h2>All attempts</h2><p class="muted">Open an attempt to check your answers. Revision marks are separate from full quizzes.</p><div id="history"></div>':'')+'</section><div class="panel backup"><h2>Keep a copy</h2><p class="muted">Use the same browser and site address. Private browsing or clearing website data can erase marks. Save a backup to Files on your iPad to keep a copy.</p><div class="stack">'+button('Save backup','backup()')+button('Restore backup',"$('restore').click()")+'</div><input hidden type="file" accept=".json,application/json" id="restore" onchange="restore(this)"><div id="status" role="status"></div></div>');
+ show('My marks','My marks','PROGRESS ON THIS DEVICE','<section>'+overview()+examHistory()+'<div class="stack">'+button(draft?'Resume final exam':'Final exam','examHome()',ready())+'</div><div class="row"><h2>Quiz marks</h2>'+(pending()?button('Revision ('+pending()+')','revision()',true):'')+'</div>'+(rows||'<p>Finish a quiz to see your marks here.</p>'+button('Go to lessons','lesson(i)',true))+(records.length?'<hr><h2>All attempts</h2><p class="muted">Open an attempt to check your answers. Revision marks are separate from full quizzes.</p><div id="history"></div>':'')+'</section><div class="panel backup"><h2>Keep a copy</h2><p class="muted">Use the same browser and site address. Private browsing or clearing website data can erase marks. Save a backup to Files on your iPad to keep a copy.</p><div class="stack">'+button('Save backup','backup()')+button('Restore backup',"$('restore').click()")+'</div><input hidden type="file" accept=".json,application/json" id="restore" onchange="restore(this)"><div id="status" role="status"></div></div>');
  if(records.length)historyRows(records.length)
 }
 function historyRows(end){
@@ -321,10 +422,14 @@ async function restore(input){
  const ids=new Set(records.map(r=>JSON.stringify(r)));
  let added=0;for(const r of data.marks){let id=JSON.stringify(r);if(!ids.has(id)){records.push(r);ids.add(id);added++}}
  records.sort((a,b)=>a.time-b.time);
+ const known=new Set(exams.map(x=>JSON.stringify(x)));
+ for(const x of data.exams){const id=JSON.stringify(x);if(!known.has(id)){known.add(id);exams.push(x);added++}}
+ exams.sort((a,b)=>a.time-b.time);
+ if(!draft&&data.draft&&!exams.some(x=>x.time>=data.draft.time))draft=data.draft;
  for(let t in data.past)legacy[t]=Math.max(legacy[t]||0,data.past[t]);
  const ok=save();marks();$('status').textContent=added+' new attempts added. '+(ok?'Saved on this device.':'Keep the backup file.');$('status').scrollIntoView({block:'nearest'})
  }catch{el.textContent='Choose a Grammar Club .json backup. This file could not be read.'}
 }
-calculate();lesson(0)
+calculate();if(draft)examHome();else lesson(0)
 if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./grammar-sw.js',{scope:'./'}).catch(()=>{});
 </script></html>
