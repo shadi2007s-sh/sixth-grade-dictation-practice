@@ -1,0 +1,286 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Grammar Club • Grade 6</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ee;color:#192f38;font:17px/1.5 "Segoe UI",sans-serif}header{background:#163c40;color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between}strong{font-size:22px}small{font-weight:700;letter-spacing:1px;font-size:13px}main{max-width:1130px;display:grid;grid-template-columns:255px 1fr;gap:32px;margin:32px auto;padding:0 20px}button,select{cursor:pointer;font:inherit;font-weight:600;border:1px solid #cedbd7;background:white;color:inherit;border-radius:12px;padding:11px 16px}button:hover{border-color:#128175;background:#edf9f4}nav button{background:none;text-align:left;width:100%;font-size:15px;border-color:transparent;padding:9px}nav button.active,.go{background:#14695f;color:white}.go:hover{background:#104d47}article{background:white;border:1px solid #dce2dc;border-radius:23px;overflow:hidden;box-shadow:0 6px 0 #e7e9df;align-self:start}section,.banner{padding:26px 32px}.banner{background:#cceee2;position:relative;padding-right:100px}.badge{position:absolute;right:28px;top:24px;background:#ffcf61;border:2px solid;border-radius:16px;transform:rotate(8deg);font:bold 32px/60px Georgia;width:60px;text-align:center;box-shadow:3px 3px #183c40}h1,h2,p{margin:5px 0 14px}h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin-bottom:0}h2{font-size:22px}b{color:#08695d}details{background:#f4f8f7;padding:13px 16px;border-radius:12px;margin:9px 0}summary{cursor:pointer;font-weight:650}details div{padding-top:7px}footer{border-top:1px dashed #bacbc4;padding:22px 32px;background:#fffaf0}footer button{margin:4px 6px 4px 0}.good{background:#cceee2!important;border-color:#14836f}.bad{background:#ffe0da;border-color:#b74231}button:disabled{cursor:default;color:inherit}select{display:none;width:100%}progress{accent-color:#137568;width:100%;height:12px}aside{min-width:0}#feedback{margin-top:10px} @media(max-width:760px){main{display:block;margin:15px auto;padding:0 12px}nav{display:none}select{display:block;margin:10px 0}section,footer,.banner{padding:18px}.badge{display:none}header{font-size:13px}strong{font-size:18px}}
+</style><style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:13px max(16px,calc((100% - 1090px)/2));gap:12px;flex-wrap:wrap}
+#tabs{display:flex;gap:5px;flex-wrap:wrap}#tabs button{padding:10px 14px;border:0;background:transparent;color:white;font-size:16px}#tabs .on,#tabs button:hover{background:#ffffff24}
+#tabs span{display:inline-block;padding:0 7px;border-radius:10px;background:#ffcf61;color:#163c40;margin-left:5px}
+button,summary,select{min-height:44px;touch-action:manipulation}
+summary{min-height:26px}button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #c26312;outline-offset:2px}
+#notice{background:#fff1c9;text-align:center;font-weight:600;padding:10px}
+#notice:empty{display:none}#page{min-width:0}nav button{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.25}
+nav button span{flex:0 0 22px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+nav button em{margin-left:auto;font-style:normal;font-size:14px;color:#95520a;background:#ffe8b0;border-radius:8px;padding:3px 6px}
+#menu progress{display:block;margin:6px 0 14px}
+.row{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.stack{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.muted{color:#476264;font-size:15px}.points{font-size:30px;font-weight:750;letter-spacing:-1px}
+#choices{display:grid;gap:9px}#choices button{text-align:left;margin:0;padding:14px}
+#choices .good:after{content:' ✓';color:#08695d}#choices .bad:after{content:' ×';color:#952828}
+#feedback{scroll-margin:18px}#feedback button{margin-top:12px}
+.note{padding:16px;background:#fff4d5;border-radius:14px;margin:15px 0}
+.note p:last-child{margin-bottom:0}.sample{border-left:4px solid #58af98;padding-left:14px;margin:18px 0 24px}
+.line{padding:13px 0;border-bottom:1px solid #dce5e3}.line:last-child{border:0}
+.line strong,details strong,.note strong{font-size:17px}.line .muted{margin:3px 0}
+hr{border:0;border-top:1px solid #dbe6e3;margin:24px 0}
+#page h2{margin-top:8px}.panel{padding:22px 32px}
+.backup{background:#f4f8f7;border-top:1px solid #dce5e3}.backup .stack{margin-bottom:5px}
+#status{font-size:15px;font-weight:600}#status:empty{display:none}
+@media(max-width:900px){main{grid-template-columns:220px minmax(0,1fr);gap:15px}.banner{padding-right:22px}.badge{display:none}}
+@media(max-width:760px){header{justify-content:center;padding:12px 8px 6px;gap:7px}#tabs{gap:2px}#tabs button{font-size:15px;padding:9px}#menu progress{margin-bottom:5px}.panel{padding:18px}header strong{font-size:19px}#menu small{font-size:12px}}
+</style><header><strong>✦ Grammar Club <small> / GRADE 6</small></strong><div id="tabs"></div></header><div id="notice" role="alert"></div><main><aside id="menu"></aside><article id="page"></article></main><noscript>Open the published page in Safari with JavaScript enabled to take the quizzes.</noscript><script>
+const lessons=[
+['Yes/no questions','Present of be','To turn a statement into a question, move *am*, *is* or *are* in front of the subject. Look at how *he* and *is* switch places.',
+['Statement → question|He *is* at a wedding.|*Is* he at a wedding?','Choose the first word|*Am* I right?|*Is* he a bus driver? • *Is* she single? • *Is* your car new?|*Are* you a writer? • *Are* we late? • *Are* they brothers?'],
+['___ he at a wedding?|Is|Are|Am|Put is before he.','___ I right?|Am|Is|Are|“I” goes with am.','___ they brothers?|Are|Is|Am|Use are before they.']],
+['Short answers','Present of be','After *yes*, keep the full verb. After *no*, you can often join two words into a contraction.',
+['Is she a server?|Yes, she *is*. Avoid “Yes, she’s.”','Is she married?|No, *she’s not*. Or say “No, she *isn’t*.”','Are they brothers?|Yes, they are.|No, they’re not. Or say “No, they aren’t.”','I and you|Am I right? → Yes, you are.|Are you a writer? → Yes, I am. / No, I’m not.'],
+['Is she single? Choose the yes answer.|Yes, she is.|Yes, she’s.|Keep is separate in a yes answer.','Are they brothers? No, they ___.|aren’t|isn’t|“They” takes are, so use aren’t.','Are you a writer? Yes, I ___.|am|are|Answer about yourself with I am.']],
+['Who and what','Present of be','Use *who* to ask about a person. Use *what* for a thing or idea, including a name. Both questions can ask about the subject.',
+['Person or name?|*Who* is that woman? → Kathy. / That’s Kathy.|*What* is her name? → Kathy. / It’s Kathy.','Shorter questions|In speech and informal writing, who is becomes *who’s* and what is becomes *what’s*.|Who’s that man? → Mark. / That’s Mark.'],
+['___ is that woman with Amanda?|Who|What|You are asking about a person.','___ her name?|What’s|Who’s|Ask for a name with what is.','Who’s that man? Choose the long answer.|That’s Mark.|Mark.|The long answer includes That’s.']],
+['Addresses and floors','Prepositions','Look for the clue after the blank. A street name takes *on*. A street number with the name takes *at*.',
+['In, on and at|Use *in* for a city, state, province, country or continent. It is *in Seattle*.|It is *on Main Street*. In informal speech or writing you can leave out street or avenue. “It’s on Main.”|My school is *at 15 Main Street*.','Two streets|My school is *on the corner of* Main and Third (3rd).','Streets and floors|Use ordinal numbers like first, second, third and eighth. We live *on Eighth (8th) Street*.|For floors, add *the*. We’re on *the first (1st) floor*. It’s on *the second (2nd) floor*.'],
+['It is ___ Seattle.|in|on|at|Seattle is a city.','It is ___ Main Street.|on|at|in|There is only a street name.','My school is ___ 15 Main Street.|at|in|on|15 gives the exact address.','My school is ___ Main and Third.|on the corner of|in|Two streets meet at a corner.','We live on ___ Street.|Eighth|Eight|Use the ordinal number Eighth.','It’s on ___ floor.|the third|third|the one|Use the before the ordinal number.']],
+['Was and were','Past of be','Use *was* or *were* to talk about the past. Find the subject first.',
+['I, he, she, it → was|I *was* at a movie last night.|He *was* at home. She *was* at the gym. It *was* hot.','You, we, they → were|You *were* great in the play.|We *were* at a birthday party yesterday.|The girls *were* at the library yesterday. The girls means *they*.'],
+['I ___ at a movie last night.|was|were|Use was with I.','You and Ryan ___ both wonderful.|were|was|You and Ryan are two people.','The girls ___ at the library yesterday.|were|was|The girls can be replaced by they.']],
+['Wasn’t and weren’t','Past of be','To make a negative statement, add *not* after *was* or *were*. Short forms are common in speech and informal writing.',
+['Was not → wasn’t|I *was not* alone.|She *wasn’t* at the library.','Were not → weren’t|You *were not* at home.|They *weren’t* at the library yesterday.'],
+['It ___ cold yesterday. Choose the negative.|wasn’t|weren’t|It goes with was not.','You ___ in class yesterday. Choose the negative.|weren’t|wasn’t|“You” goes with were not.','I wasn’t asleep. What does wasn’t mean?|was not|were not|Was and not join to make wasn’t.']],
+['Past yes/no questions','Past of be','Put *was* or *were* before the subject. In a short answer, use a pronoun like *she* or *they* and the matching verb.',
+['Questions and short answers|*Was* Mary at the library yesterday? → Yes, she was.|*Were* they at the game? → Yes, they were. / No, they weren’t.|Were you at home? → Yes, I was. / No, I wasn’t.','Add information after yes or no|Were your friends at home last night? → No, they were at a concert.'],
+['___ the movie interesting?|Was|Were|The movie is one thing.','___ you alone at the movie?|Were|Was|Put were before you.','Was he at home? No, he ___.|wasn’t|weren’t|Use wasn’t with he.','Were you at home? Yes, I ___.|was|were|The answer uses I, so use was.']],
+['Where, who and what','Past questions','Choose the question word by thinking about the answer you need. Short answers are common when speaking.',
+['Where → location|*Where* were you? → At the beach.|In California. → I was in California.','Who → person|*Who* was with you at the beach? → My cousin.|Who were you with? → Friends. / I was there with friends.|When who is the subject, ask “Who was in California?” → Mark. / Mark was in California.','What → place or thing|*What* was the name of the beach? → Venice Beach.'],
+['___ were you? At the beach.|Where|Who|What|At the beach tells us the location.','___ was with you at the beach? My cousin.|Who|Where|What|My cousin is a person.','___ was the name of the beach?|What|Where|Who|Ask for the name with what.']],
+['When, how and how long','Past questions','*When* asks for a time. *How long* asks for the length of time. *How* asks for a description.',
+['Compare the answers|*When* were you there? → In June.|*How long* were you there? → Ten days. / I was there for ten days.|*How* was your vacation? → Wonderful!'],
+['___ were you there? In June.|When|How long|June tells us when.','___ was your vacation? Ten days.|How long|How|Ten days tells us the length of time.','___ was your weekend? Great!|How|How long|Great describes the weekend.']],
+['It for the weather','Past questions','Use *it* to talk about the weather. You can answer with a single word or a full sentence.',
+['How was the weather?|Short answer → Hot.|Long answer → *It was* hot. *It was* sunny, too.'],
+['___ was sunny, too.|It|They|Use it for the weather.','How was the weather? Choose the full answer.|It was hot.|Hot.|Both work, but the full answer starts with It was.']],
+['Imperatives','Directions and requests','An imperative tells someone what to do. Use the base form of the verb, as in *Open* the door.',
+['Four uses|Direction → *Turn* left.|Instruction → *Answer* the questions.|Request → Please *hand* me my jacket.|Suggestion → *Try* this cake.','Polite requests|Put *please* at the beginning or end.|Please help me. / Help me, please.'],
+['“Turn left.” What is it?|A direction|A request|It tells someone which way to go.','“Try this cake.” What is it here?|A suggestion|A direction|It suggests something to try.','Where can please go in a request?|Beginning or end|Only at the end|Please help me and Help me, please both work.']],
+['Negative imperatives','Directions and requests','To tell someone what to avoid, put *do not* before the base verb. *Don’t* is the short form of *do not*.',
+['Compare the forms|Park here. → *Do not* park here. → *Don’t* park here.|Turn left. / *Don’t turn* right.'],
+['Which tells someone to avoid parking here?|Don’t park here.|Park here.|Don’t makes the direction negative.','___ turn right. Choose the short negative form.|Don’t|Do not|Don’t is the contraction of do not.']],
+['Facts and habits','Simple present','Use the simple present for facts and for things that happen again and again.',
+['Facts|I live in Redmond.|Everyone needs food and water.','Repeated actions|He studies *every evening*. The words every evening tell you the action repeats.'],
+['Everyone needs food and water.|A fact|A repeated action|This tells us something true about everyone.','He studies every evening.|A repeated action|A fact about where he lives|Every evening shows repetition.']],
+['Verb endings','Simple present','With *I, you, we, they*, use the base verb. With *he, she, it* or one name like Maria, the verb changes.',
+['Base verb or -s?|*You* can mean one person or several people.|They *like* music. Maria *likes* music.|Add *-s* to most verbs. He *needs* help.','Consonant + y|Change the y to *-ies*. Study → studies. She *studies* hard.','Add -es|For endings *-ch, -o, -ss, -x, -s, -z*, add *-es*.|Yukiko *watches* TV every evening.|Jomo *goes* to the university every day.'],
+['They ___ their home.|like|likes|“They” takes the base verb.','He ___ help.|needs|need|Add s with he.','She ___ hard.|studies|study|Change the y in study to ies.','Yukiko ___ TV every evening.|watches|watch|Watch ends in ch, so add es.','Jomo ___ to the university every day.|goes|go|Go ends in o, so add es.']],
+['Don’t and doesn’t','Simple present','Use *do not* or *does not* before the base verb. In speech and informal writing, shorten them to *don’t* and *doesn’t*.',
+['I, you, we, they → don’t|They *do not live* in the city. → They *don’t live* in the city.|You *do not understand*.','He, she, it → doesn’t|She *does not need* help. → She *doesn’t need* help.|It *does not rain* a lot in the desert.'],
+['They ___ live in the city. Choose the negative.|don’t|doesn’t|Use do not with they.','She doesn’t ___ help.|need|needs|After doesn’t, keep the base verb.','It ___ rain a lot in the desert.|does not|do not|Use does not with it.']],
+['Be and have','Simple present','*Be* and *have* are irregular. Learn the forms that go with each subject.',
+['Be → am, is, are|I *am* a student. Elena *is* a student, too.|Bi-Yun and Sung *are* teachers.','Have → have, has|I *have* a lot of friends. Bi-Yun *has* a lot of friends, too.|They *have* a beautiful house.'],
+['Elena ___ a student, too.|is|are|am|Elena is one person.','Bi-Yun and Sung ___ teachers.|are|is|There are two teachers.','Bi-Yun ___ a lot of friends, too.|has|have|Use has for Bi-Yun.','They ___ a beautiful house.|have|has|Use have with they.']],
+['Ending sounds','Pronunciation','With *he, she, it* and words like *everyone*, the ending of a simple present verb can sound like */s/*, */z/* or */ɪz/*. Say each group aloud.',
+['/s/ → writes, likes, helps|He *writes* letters. Everyone *likes* music. She *helps* us every night.','/z/ → reads, plays, needs|She *reads* novels. He *plays* the piano. Mary *needs* help.','/ɪz/ → watches, washes, misses|She *watches* TV a lot. Bob *washes* the dishes every night. Asha *misses* her children.'],
+['Which ending do you hear in “likes”?|/s/|/z/|/ɪz/|Likes ends like writes and helps.','Which ending do you hear in “plays”?|/z/|/s/|/ɪz/|Plays ends like reads and needs.','Which ending do you hear in “washes”?|/ɪz/|/z/|/s/|Washes ends like watches and misses.']]
+];
+const practice=[
+['Is + one person|___ he a bus driver?|Is|Am|Are|Use is before he.',
+'Am + I|Which question starts with Am?|Am I right?|Are they brothers?|“I” goes with am in the present.',
+'Are + a group|___ we late?|Are|Is|Am|We and they both go with are.'],
+['Yes answers|Is she a server?|Yes, she is.|Yes, she’s.|Keep is in full at the end of a yes answer.',
+'Negative short answers|Are they brothers? No, ___ not.|they’re|she’s|They’re not and they aren’t mean the same thing.',
+'I in short answers|Are you a writer? No, ___.|I’m not|you aren’t|When the question is about you, answer for yourself with I.'],
+['Asking about people|___ that man? Mark.|Who’s|What’s|Who’s means who is. Mark is a person.',
+'Asking for a name|___ is her name? Kathy.|What|Who|Use what to ask for a name.',
+'Long answers|Who is that woman? Choose the long answer.|That’s Kathy.|Kathy.|A long answer includes That’s.'],
+['Cities|Which goes with in?|Seattle|15 Main Street|Main Street|Use in for the city.',
+'Street names|Where’s your school? It’s ___ Main.|on|at|in|Main is a street name, even without the word Street.',
+'Numbered addresses|Which address needs at?|15 Main Street|Main Street|Seattle|The number 15 tells you the exact address.',
+'Street corners|Which words follow “on the corner of”?|Main and Third|the first floor|The two street names tell you where they meet.',
+'Ordinal numbers|Which means 8th Street?|Eighth Street|Eight Street|Use the ordinal number Eighth.',
+'The before a floor|We’re on ___ floor.|the first|the one|first|Use the and an ordinal number for a floor.'],
+['Was with I, he, she or it|She ___ at the gym.|was|were|She takes was, just like I.',
+'Were with you|You ___ great in the play.|were|was|Use were with you.',
+'Were with they|They ___ at the soccer game.|were|was|Use were with they.'],
+['Was not|She ___ at the library. Choose the negative.|wasn’t|weren’t|She takes was not, just like it.',
+'Were not|They ___ at the library yesterday. Choose the negative.|weren’t|wasn’t|“They” and “you” both use were not.',
+'Shortening was not|I was not alone. Which words can you shorten to wasn’t?|was not|were not|Was not becomes wasn’t.'],
+['Was before one subject|___ Mary at the library yesterday?|Was|Were|Mary is one person. Start with Was.',
+'Were in questions|___ you at home?|Were|Was|“You” takes were in the past.',
+'Negative past answers|Was she at the game? No, she ___.|wasn’t|weren’t|She takes was, so the negative is wasn’t.',
+'Answering about yourself|Were you at home? No, I ___.|wasn’t|weren’t|The answer starts with I. Use was or wasn’t.'],
+['Asking about location|Where were you? Choose a place.|In California.|Friends.|Ten days.|Where asks for a place.',
+'Asking about a person|___ was in California? Mark.|Who|Where|Mark is the person in the answer.',
+'Asking for a place’s name|Which question asks for a name?|What was the name of the beach?|Where were you?|What asks for the name. Where asks for the location.'],
+['Time|When were you there?|In June.|Ten days.|When asks at what time.',
+'Length of time|___ were you there? Ten days.|How long|When|Ten days tells you how long.',
+'Description|___ was your vacation? Wonderful!|How|How long|Wonderful describes the vacation.'],
+['Weather subject|___ was hot.|It|They|Use it to talk about the weather.',
+'Full weather answers|How was the weather? Choose the short answer.|Hot.|It was hot.|Hot is the short answer. It was hot is the full answer.'],
+['Giving directions|Which is a direction?|Turn left.|Answer the questions.|Turn left tells someone which way to go.',
+'Making suggestions|Which is a suggestion?|Try this cake.|Please hand me my jacket.|Try this cake suggests something to do.',
+'Polite requests|Which puts please at the end?|Help me, please.|Please help me.|Both are polite. In Help me, please, the last word is please.'],
+['Negative directions|Which is a negative direction?|Don’t turn right.|Turn left.|Don’t before turn says which action to avoid.',
+'Shortening do not|Do not park here. Choose the short form.|Don’t park here.|Park here.|Don’t means do not.'],
+['Facts|Which sentence does the book give as a fact?|I live in Redmond.|He studies every evening.|I live in Redmond tells where someone lives.',
+'Repeated actions|Which words show that studying happens again and again?|every evening|last night|Every evening shows a repeated action.'],
+['Base form|We ___ a big house.|want|wants|With we and they, use the base verb.',
+'Adding -s|It ___ a lot in New York City.|rains|rain|Add s with it.',
+'Changing -y to -ies|He ___ every evening.|studies|study|Study ends in a consonant and y. Change y to ies.',
+'Adding -es after -ch|She ___ TV a lot.|watches|watch|Add es after ch with she.',
+'Adding -es after -o|Which ending changes go to goes?|-es|-s|Go ends in o. Add es for Jomo.'],
+['Do not|You ___ understand. Choose the negative.|do not|does not|Use do not with you and they.',
+'Base form after doesn’t|It doesn’t ___ a lot in Los Angeles.|rain|rains|Use the base form after doesn’t.',
+'Does not|She ___ need help. Choose the negative.|doesn’t|don’t|She and it both take doesn’t.'],
+['Is with one person|Which subject fits “___ is a student, too”?|Elena|Bi-Yun and Sung|Elena is one person.',
+'Are with two people|Which subject fits “___ are teachers”?|Bi-Yun and Sung|Elena|Two people take are.',
+'Has with one name|Who takes has in “___ has a lot of friends, too”?|Bi-Yun|They|One name takes has.',
+'Have with I and they|I ___ a lot of friends.|have|has|I and they go with have.'],
+['The /s/ sound|Which word ends like likes?|helps|plays|washes|Writes, likes and helps end with /s/.',
+'The /z/ sound|Which word ends like plays?|needs|writes|misses|Reads, plays and needs end with /z/.',
+'The /ɪz/ sound|Which word ends like washes?|watches|reads|likes|Watches, washes and misses end with /ɪz/.']
+];
+const $=id=>document.getElementById(id),page=$('page'),menu=$('menu'),key='grammarClubGrade6.v2';
+const fmt=s=>s.replace(/\*([^*]+)\*/g,'<b>$1</b>');
+const topic=i=>lessons[i][0],size=i=>lessons[i][4].length;
+function item(i,j,r=false){
+ const [skill,...other]=practice[i][j].split('|');
+ let [question,...options]=r?other:lessons[i][4][j].split('|');
+ const hint=options.pop();
+ return {skill,question,options,hint};
+}
+let records=[],legacy={},best={},weak=[],i=0,tab='Lessons',session=null,locked=false;
+const points=r=>r.answers.filter(a=>a[1]===0).length;
+const mark=r=>points(r)+' / '+r.answers.length;
+const date=r=>new Date(r.time).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const validI=v=>Number.isInteger(v)&&v>=0&&v<lessons.length;
+function valid(r){
+ return r&&validI(r.i)&&Number.isSafeInteger(r.time)&&r.time>0&&r.time<8640000000000000&&typeof r.rev==='boolean'&&Array.isArray(r.answers)&&r.answers.length>0&&r.answers.length<=size(r.i)&&(r.rev||r.answers.length===size(r.i))&&new Set(r.answers.map(a=>a[0])).size===r.answers.length&&r.answers.every(([j,k,v])=>Number.isInteger(j)&&j>=0&&j<size(r.i)&&typeof v==='boolean'&&(r.rev||!v)&&Number.isInteger(k)&&k>=0&&k<item(r.i,j,v).options.length);
+}
+function loadData(data){
+ if(data?.club!==2||!Array.isArray(data.marks)||!data.marks.every(valid))throw Error();
+ const past={};lessons.forEach((l,t)=>{let v=data.past?.[t];if(Number.isInteger(v)&&v>=0&&v<=size(t))past[t]=v});
+ return {past,marks:data.marks.map(r=>({time:r.time,i:r.i,rev:r.rev,answers:r.answers.map(([j,k,v])=>[j,k,v])}))}
+}
+function pack(){return JSON.stringify({club:2,past:legacy,marks:records})}
+const warn=()=>{$('notice').textContent='Marks are only available in this tab right now. Save a backup in My marks before closing.'};
+function save(){
+ try{if(locked)throw Error();const raw=pack();localStorage.setItem(key,raw);if(localStorage.getItem(key)!==raw)throw Error();$('notice').textContent='';return true}catch{warn();return false}
+}
+try{
+ const raw=localStorage.getItem(key);
+ let data=loadData(raw?JSON.parse(raw):{club:2,past:JSON.parse(localStorage.getItem('grammarClub6v1')||'{}'),marks:[]});
+ records=data.marks;legacy=data.past;
+ localStorage.setItem(key+'.test','1');localStorage.removeItem(key+'.test')
+}catch{locked=true;warn()}
+function calculate(){
+ best={...legacy};weak=lessons.map(()=>new Map());
+ records.forEach(r=>{
+ if(!r.rev)best[r.i]=Math.max(best[r.i]||0,points(r));
+ for(const [j,k,v] of r.answers){
+ const w=weak[r.i];if(!k)w.delete(j);else w.set(j,{j,k,v,hits:(w.get(j)?.hits||0)+1});
+ }});
+}
+function pending(){return weak.reduce((n,w)=>n+w.size,0)}
+function renderMenu(){
+ calculate();
+ $('tabs').innerHTML=['Lessons','My marks','Revision'].map((t,a)=>'<button class="'+(t===tab?'on':'')+'" onclick="'+['lesson(i)','marks()','revision()'][a]+'">'+t+(a===2&&pending()?'<span>'+pending()+'</span>':'')+'</button>').join('');
+ const done=Object.keys(best).length;
+ menu.innerHTML='<small>'+done+' OF '+lessons.length+' QUIZZES DONE</small><progress aria-label="Completed quizzes" value="'+done+'" max="'+lessons.length+'"></progress><select aria-label="Choose lesson" onchange="lesson(+this.value)"><option value="" disabled '+(tab!=='Lessons'?'selected':'')+'>Choose a lesson</option>'+lessons.map((l,t)=>'<option value="'+t+'" '+(tab==='Lessons'&&i===t?'selected':'')+'>'+(t in best?'✓ ':t+1+'. ')+topic(t)+'</option>').join('')+'</select><nav>'+lessons.map((l,t)=>'<button class="'+(tab==='Lessons'&&i===t?'active':'')+'" onclick="lesson('+t+')"><span>'+(t in best?'✓':String(t+1).padStart(2,'0'))+'</span>'+topic(t)+(weak[t].size?'<em aria-label="Items to revise">'+weak[t].size+'</em>':'')+'</button>').join('')+'</nav>'
+}
+function show(name,heading,tag,html){
+ tab=name;renderMenu();
+ page.innerHTML='<div class=banner><span class=badge>Aa</span><small>'+tag+'</small><h1 tabindex="-1" id="heading">'+heading+'</h1></div>'+html;
+ $('heading').focus({preventScroll:true});window.scrollTo(0,0)
+}
+const button=(label,call,main=false)=>'<button class="'+(main?'go':'')+'" onclick="'+call+'">'+label+'</button>';
+function lesson(t){
+ i=t;session=null;
+ const [title,group,rule,examples,q]=lessons[i];
+ show('Lessons',title,'LESSON '+(i+1)+' · '+group.toUpperCase(),'<section><p>'+fmt(rule)+'</p>'+examples.map((x,j)=>{let [h,...a]=x.split('|');return '<details '+(!j?'open':'')+'><summary>'+h+'</summary>'+a.map(t=>'<div>'+fmt(t)+'</div>').join('')+'</details>'}).join('')+'</section><footer><h2>Quick quiz</h2><p>'+q.length+' questions'+(i in best?' · Best mark '+best[i]+' / '+q.length:'')+'</p>'+button('Start quiz','start(false)',true)+(weak[i].size?button('Revise mistakes','review(i)'):'')+'</footer>')
+}
+function start(rev){
+ const queue=rev?[...weak[i].values()].map(a=>[a.j,!a.v]):lessons[i][4].map((x,j)=>[j,false]);
+ if(!queue.length)return revision();
+ session={rev,queue,answers:[]};ask()
+}
+function ask(){
+ const s=session,n=s.answers.length,[j,v]=s.queue[n],q=item(i,j,v);
+ show(s.rev?'Revision':'Lessons',topic(i),(s.rev?'REVISION':'QUIZ')+' · QUESTION '+(n+1)+' OF '+s.queue.length,'<section><h2>'+q.question+'</h2><div id="choices"></div><div id="feedback" role="status"></div></section>');
+ const order=q.options.map((x,k)=>k);
+ for(let a=order.length-1;a>0;a--){let b=Math.floor(Math.random()*(a+1));[order[a],order[b]]=[order[b],order[a]]}
+ order.forEach(k=>{
+ let btn=document.createElement('button');btn.textContent=q.options[k];$('choices').append(btn);
+ btn.onclick=()=>{
+ if(session!==s||s.answers.length!==n)return;
+ s.answers.push([j,k,v]);
+ for(let el of $('choices').children){el.disabled=true;if(el.textContent===q.options[0])el.className='good'}
+ if(k)btn.className='bad';
+ let last=s.answers.length===s.queue.length;
+ if(last){
+ const r={time:Date.now(),i,rev:s.rev,answers:s.answers};
+ records.push(r);save();renderMenu();
+ }
+ $('feedback').innerHTML='<p><b>'+(k?'The answer is “'+q.options[0]+'”.':'Correct!')+'</b> '+q.hint+'</p>'+(last?result(records[records.length-1]):button('Next question','ask()',true));
+ $('feedback').scrollIntoView({block:'nearest'})
+ }})
+}
+function result(r){
+ let next=lessons.findIndex((l,t)=>t>i&&!(t in best));if(next<0)next=lessons.findIndex((l,t)=>!(t in best));
+ return '<hr><div class="points">'+mark(r)+' · '+Math.round(100*points(r)/r.answers.length)+'%</div><p>'+(weak[i].size?'Let’s practise '+[...weak[i].values()].map(a=>item(i,a.j).skill).join(' · ')+'.':r.rev?'Great work! You cleared this lesson’s revision list.':'Excellent! You got every answer right.')+'</p><div class="stack">'+(weak[i].size?button('Revise my mistakes','review(i)',true):pending()?button('Continue revision','revision()',true):next>=0?button('Next lesson','lesson('+next+')',true):'')+button('My marks','marks()')+button('Retake full quiz','start(false)')+'</div>'
+}
+function revision(){
+ const todo=lessons.map((l,t)=>t).filter(t=>weak[t].size);
+ const weight=t=>[...weak[t].values()].reduce((n,a)=>n+a.hits,0);
+ todo.sort((a,b)=>weight(b)-weight(a));
+ if(todo.length===1)return review(todo[0]);
+ show('Revision','My revision','PERSONAL PRACTICE','<section>'+(todo.length?'<p>Start with the lessons where you missed the most answers. Each correct answer clears one item.</p>'+todo.map((t,n)=>'<div class="line"><h2>'+topic(t)+'</h2><p>'+[...weak[t].values()].map(a=>item(t,a.j).skill).join(' · ')+'</p>'+button('Review ('+weak[t].size+')','review('+t+')',!n)+'</div>').join(''):'<p>'+(records.length?'All caught up! You have no mistakes left to revise.':'Finish a quiz first. Any questions you miss will appear here.')+'</p>'+button('Go to lessons','lesson(i)',true))+'</section>')
+}
+function correction(t,j,k,v){
+ const q=item(t,j,v);
+ return '<div class="sample"><b>'+q.skill+'</b><p>'+q.question+'</p><div class="muted">You chose “'+q.options[k]+'”</div><strong>Correct answer · '+q.options[0]+'</strong><p>'+q.hint+'</p></div>'
+}
+function review(t){
+ i=t;let missed=[...weak[t].values()].sort((a,b)=>b.hits-a.hits);
+ show('Revision',topic(t),'REVISION · '+missed.length+' TO PRACTISE','<section><p>'+fmt(lessons[t][2])+'</p>'+missed.map(a=>correction(t,a.j,a.k,a.v)).join('')+'<div class="stack">'+button('Start revision quiz','start(true)',true)+button('Read lesson','lesson(i)')+'</div><div class="muted">Your revision mark is recorded separately. Your original quiz mark stays in My marks.</div></section>')
+}
+function marks(){
+ calculate();
+ const rows=lessons.map((l,t)=>{
+ if(!(t in best)&&!weak[t].size)return '';
+ const attempts=records.filter(r=>r.i===t&&!r.rev);
+ const last=attempts[attempts.length-1];
+ return '<div class="line row"><div><strong>'+topic(t)+'</strong><div class="muted">'+(last?'Latest '+mark(last)+' · ':'')+(t in best?'Best '+best[t]+' / '+size(t):'')+'</div></div>'+(weak[t].size?button('Revise '+weak[t].size,'review('+t+')',true):button('Practise','lesson('+t+')'))+'</div>'
+ }).join('');
+ show('My marks','My marks','PROGRESS ON THIS DEVICE','<section><div class="row"><h2>Quiz marks</h2>'+(pending()?button('Revision ('+pending()+')','revision()',true):'')+'</div>'+(rows||'<p>Finish a quiz to see your marks here.</p>'+button('Go to lessons','lesson(i)',true))+(records.length?'<hr><h2>All attempts</h2><p class="muted">Open an attempt to check your answers. Revision marks are separate from full quizzes.</p><div id="history"></div>':'')+'</section><div class="panel backup"><h2>Keep a copy</h2><p class="muted">Use the same browser and site address. Private browsing or clearing website data can erase marks. Save a backup to Files on your iPad to keep a copy.</p><div class="stack">'+button('Save backup','backup()')+button('Restore backup',"$('restore').click()")+'</div><input hidden type="file" accept=".json,application/json" id="restore" onchange="restore(this)"><div id="status" role="status"></div></div>');
+ if(records.length)historyRows(records.length)
+}
+function historyRows(end){
+ const more=$('more');if(more)more.remove();
+ let data='',from=Math.max(0,end-15);
+ for(let x=end-1;x>=from;x--){
+ const r=records[x];
+ data+='<details><summary>'+topic(r.i)+' · '+mark(r)+'<div class="muted">'+(r.rev?'Revision':'Full quiz')+' · '+date(r)+'</div></summary>'+r.answers.map(([j,k,v])=>k?correction(r.i,j,k,v):'<div class="line">'+item(r.i,j,v).question+'<br><b>✓ '+item(r.i,j,v).options[0]+'</b></div>').join('')+'</details>'
+ }
+ $('history').insertAdjacentHTML('beforeend',data+(from?'<button id="more" onclick="historyRows('+from+')">Older attempts</button>':''))
+}
+function backup(){
+ const url=URL.createObjectURL(new Blob([pack()],{type:'application/json'})),a=document.createElement('a');
+ a.href=url;a.download='Grammar-Club-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ $('status').textContent='Keep the downloaded .json file in Files. Use Restore backup to bring it back.'
+}
+async function restore(input){
+ const file=input.files[0];if(!file)return;
+ const el=$('status');input.value='';
+ try{
+ const data=loadData(JSON.parse(await file.text()));
+ const ids=new Set(records.map(r=>JSON.stringify(r)));
+ let added=0;for(const r of data.marks){let id=JSON.stringify(r);if(!ids.has(id)){records.push(r);ids.add(id);added++}}
+ records.sort((a,b)=>a.time-b.time);
+ for(let t in data.past)legacy[t]=Math.max(legacy[t]||0,data.past[t]);
+ const ok=save();marks();$('status').textContent=added+' new attempts added. '+(ok?'Saved on this device.':'Keep the backup file.');$('status').scrollIntoView({block:'nearest'})
+ }catch{el.textContent='Choose a Grammar Club .json backup. This file could not be read.'}
+}
+calculate();lesson(0)
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./grammar-sw.js',{scope:'./'}).catch(()=>{});
+</script></html>
