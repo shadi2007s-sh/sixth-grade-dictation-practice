@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172548">
+<title>English Final Exam · Grade 6</title>
+<style>
+*{box-sizing:border-box}
+:root{font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172548;background:#f0f4fa}
+body{margin:0;padding-bottom:42px}
+header{background:#172548;color:white;padding:16px max(16px,calc((100% - 760px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;gap:12px;align-items:center;font-size:21px;letter-spacing:-.5px;font-weight:750}
+.brand svg{width:48px;height:48px}
+small,.label{font-size:13px;letter-spacing:1.3px;font-weight:750;text-transform:uppercase}
+.brand small{display:block;color:#aed8ff;font-size:11px}
+button{font:inherit;line-height:1.35;font-weight:650;cursor:pointer;min-height:48px;padding:12px 19px;border:1.5px solid #c8d3e5;border-radius:14px;background:#fff;color:inherit;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #c47812;outline-offset:3px}
+header button{background:#273b66;border-color:#45577a;font-size:15px;min-height:44px}
+button:disabled{background:#e5eaf3;color:#5c687f;cursor:default;border-color:transparent}
+main{width:min(760px,calc(100% - 32px));margin:26px auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress{color:#43516c;font-size:15px;font-weight:600}
+.track{display:flex;gap:5px;margin:11px 0 20px}
+.track span{height:7px;border-radius:7px;background:#ced9eb;flex:1}
+.track .filled{background:#168074}.track .current{background:#5951ca}
+article{border:1px solid #d9e1ef;background:white;border-radius:24px;box-shadow:0 6px 18px #26365f0a;overflow:hidden}
+.pad{padding:26px 30px}
+.prompt{background:#eeecff;padding:25px 30px 28px;color:#211e50}
+.prompt.alt{background:#dff5ef;color:#0d403b}
+.label{color:#5143b3}.alt .label{color:#11665d}
+h1,h2,p{margin:0}h1{line-height:1.28;letter-spacing:-.7px;font-size:clamp(27px,4vw,37px);margin-top:8px;outline:none}h1.definition{font-size:clamp(21px,3.4vw,26px);letter-spacing:-.3px}
+h2{font-size:21px;margin:6px 0 14px}p{margin-top:8px}.muted{color:#52617c;font-size:15px}
+.part{font-size:15px;font-weight:600;letter-spacing:0;vertical-align:middle;color:#585481}
+#options{display:grid;gap:11px;padding:22px 30px}
+.option{display:flex;align-items:center;gap:14px;text-align:left;padding:13px 16px;font-weight:550;line-height:1.4;min-height:64px}
+.letter{display:grid;place-items:center;background:#edf1f8;color:#475772;width:34px;height:34px;flex:none;border-radius:10px;font-size:15px;font-weight:750}
+@media(hover:hover){button:not(:disabled):hover{border-color:#6059cd}.primary:not(:disabled):hover{background:#4136ac}}
+.option[aria-pressed=true]{border-color:#5248c1;background:#f4f2ff;box-shadow:inset 0 0 0 1px #5248c1}
+.option[aria-pressed=true] .letter,.primary{background:#5145bc;color:#fff;border-color:#5145bc}
+footer{padding:18px 30px;border-top:1px solid #e3e9f3}
+.hint{text-align:center;margin-top:15px;font-size:14px;color:#51607c}
+#warning{background:#ffedb8;text-align:center;color:#663c0d;padding:8px}#warning:empty{display:none}
+.score{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.dial{width:108px;height:108px;border-radius:100%;display:grid;place-items:center;background:conic-gradient(#0e8576 var(--p),#c8e2df 0)}
+.dial b{display:grid;place-items:center;background:white;border-radius:100%;width:88px;height:88px;font-size:25px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+.correction{border-top:1px solid #e1e6ee;padding:16px 0}.correction strong{font-size:19px}.correction p{margin-top:4px}
+.miss{font-size:15px;color:#8e431e}.tag{font-size:13px;font-weight:700;letter-spacing:.4px;color:#6b5e8b;margin-bottom:5px}
+summary{padding:13px 0;cursor:pointer;font-weight:650}
+.history{border-top:1px solid #dce3ef;padding:14px 0}
+@media(max-width:560px){header{padding:12px}.brand{font-size:18px;gap:6px}.brand svg{width:35px}header button{padding:8px 12px;font-size:14px}main{width:calc(100% - 22px);margin-top:18px}.pad,.prompt,#options,footer{padding:17px}.option{font-size:16px;padding:11px;gap:10px}.track{gap:3px;margin-bottom:15px}.label,small{font-size:12px}.score{gap:14px}.dial{width:86px;height:86px}.dial b{width:70px;height:70px;font-size:20px}.progress{font-size:14px}}
+
+main{max-width:810px;width:calc(100% - 30px)}
+.hero{isolation:isolate;position:relative;background:#172548;color:white;padding:34px 32px;overflow:hidden}
+.hero small{color:#b8dffb}.hero p{color:#d9e3f8;max-width:64%;line-height:1.55}
+.hero h1{font-size:clamp(28px,4vw,41px);max-width:72%}.hero svg{position:absolute;right:-4%;top:0;width:42%;height:100%;z-index:-1}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 25px}
+.s0{--shade:#efedff;--ink:#493aa1}.s1{--shade:#dff5ef;--ink:#145e57}.s2{--shade:#fff1d5;--ink:#854914}
+.tile{padding:16px;background:var(--shade);color:var(--ink);border-radius:15px}
+.tile b{display:block;font-size:26px;letter-spacing:-.7px;margin-top:5px}
+.tile strong{font-size:17px}
+.tile div{font-size:15px;line-height:1.4}
+.prompt{background:var(--shade);color:#172548}.prompt .label{color:var(--ink)}
+.prompt h1{font-size:clamp(22px,3.4vw,28px);line-height:1.32}
+.meter{height:8px;background:#d6dfee;border-radius:10px;overflow:hidden;margin:11px 0 17px}.meter span{display:block;background:#168074;height:100%}
+.links{gap:6px}.links button{padding:9px 14px}
+.text{border:1px solid #e5d7bd;border-radius:13px;padding:0 15px;background:#fffcf5;margin-top:12px}
+.text summary{color:#75430f;font-size:16px}
+.text p{font:19px/1.6 Georgia,serif;margin:0 0 17px}.text p b{font:700 14px system-ui;color:#765119;padding-right:8px}
+.option{min-height:57px}
+.action{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.note{background:#f0f4fa;padding:15px 18px;border-radius:14px;margin:12px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(47px,1fr));gap:7px;margin-top:17px}
+.grid button{padding:6px;border-radius:11px;position:relative}.grid .chosen{background:#dff5ef;border-color:#abd9ce;color:#145e57}
+.grid .flag:before{content:"";position:absolute;right:3px;top:3px;border-radius:50%;width:10px;height:10px;background:#ec9c19;box-shadow:0 0 0 1px #8b5906}
+.flagged{background:#fff1d5;color:#75430f;border-color:#e2b25b}
+#flag{font-size:15px;padding:9px 12px;min-height:43px}
+.sep{margin:22px 0;border:0;border-top:1px solid #dee4ed}
+.why{border-left:3px solid #168074;padding-left:12px}
+summary{color:#4338a0}
+#number{font-weight:700}
+#status{font-size:15px}
+@media(max-width:610px){.subjects{gap:6px;margin-bottom:18px}.tile{padding:12px 5px;text-align:center}.tile strong{font-size:14px}.tile b{font-size:21px}.tile div{font-size:13px}.brand svg{display:none}.brand{font-size:17px}.links button{padding:8px;font-size:14px}header{flex-wrap:wrap;gap:6px}.hero{padding:24px 16px}.hero h1{max-width:79%}.hero p{max-width:100%}.hero svg{height:100px;top:0;right:-10%;width:43%}.action button,footer button{font-size:15px;padding:11px}.pad{padding:15px}.prompt{padding:17px}.text p{font-size:18px}.score h1{font-size:24px}main{margin:17px auto;width:calc(100% - 20px)}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 60 60" aria-hidden="true"><g transform="rotate(-28 30 30)"><circle cx="30" cy="30" r="18" fill="#c2b7ff"/><path d="M15 21Q28 26 46 23M14 37Q28 42 43 39" stroke="#9081e4" stroke-width="4" fill="none"/><path d="M12 26C-13 31 12 39 33 37S70 30 48 26" fill="none" stroke="#ffda84" stroke-width="4" stroke-linecap="round"/></g><path fill="#fff" d="M10 4l2 6 5 2-5 2-2 6-2-6-5-2 5-2zM49 42l1.5 4.5L55 48l-4.5 1.5L49 54l-1.5-4.5L43 48l4.5-1.5z"/></svg><div><small>Grade 6</small>English Final Exam</div></div>
+<div class="row links"><button onclick="home()">Home</button><button onclick="historyView()">My marks</button></div>
+</header>
+<div role="alert" id="warning"></div><main id="app"></main>
+<noscript>Open this page with JavaScript enabled to take the English final exam.</noscript>
+<script>
+const grammar=[
+ [
+  "Yes/no questions",
+  [
+   "___ he at a wedding?|Is|Are|Am|Put is before he.",
+   "___ I right?|Am|Is|Are|“I” goes with am.",
+   "___ they brothers?|Are|Is|Am|Use are before they."
+  ]
+ ],
+ [
+  "Short answers",
+  [
+   "Is she single? Choose the yes answer.|Yes, she is.|Yes, she’s.|Keep is separate in a yes answer.",
+   "Are they brothers? No, they ___.|aren’t|isn’t|“They” takes are, so use aren’t.",
+   "Are you a writer? Yes, I ___.|am|are|Answer about yourself with I am."
+  ]
+ ],
+ [
+  "Who and what",
+  [
+   "___ is that woman with Amanda?|Who|What|You are asking about a person.",
+   "___ her name?|What’s|Who’s|Ask for a name with what is.",
+   "Who’s that man? Choose the long answer.|That’s Mark.|Mark.|The long answer includes That’s."
+  ]
+ ],
+ [
+  "Addresses and floors",
+  [
+   "It is ___ Seattle.|in|on|at|Seattle is a city.",
+   "It is ___ Main Street.|on|at|in|There is only a street name.",
+   "My school is ___ 15 Main Street.|at|in|on|15 gives the exact address.",
+   "My school is ___ Main and Third.|on the corner of|in|Two streets meet at a corner.",
+   "We live on ___ Street.|Eighth|Eight|Use the ordinal number Eighth.",
+   "It’s on ___ floor.|the third|third|the one|Use the before the ordinal number."
+  ]
+ ],
+ [
+  "Was and were",
+  [
+   "I ___ at a movie last night.|was|were|Use was with I.",
+   "You and Ryan ___ both wonderful.|were|was|You and Ryan are two people.",
+   "The girls ___ at the library yesterday.|were|was|The girls can be replaced by they."
+  ]
+ ],
+ [
+  "Wasn’t and weren’t",
+  [
+   "It ___ cold yesterday. Choose the negative.|wasn’t|weren’t|It goes with was not.",
+   "You ___ in class yesterday. Choose the negative.|weren’t|wasn’t|“You” goes with were not.",
+   "I wasn’t asleep. What does wasn’t mean?|was not|were not|Was and not join to make wasn’t."
+  ]
+ ],
+ [
+  "Past yes/no questions",
+  [
+   "___ the movie interesting?|Was|Were|The movie is one thing.",
+   "___ you alone at the movie?|Were|Was|Put were before you.",
+   "Was he at home? No, he ___.|wasn’t|weren’t|Use wasn’t with he.",
+   "Were you at home? Yes, I ___.|was|were|The answer uses I, so use was."
+  ]
+ ],
+ [
+  "Where, who and what",
+  [
+   "___ were you? At the beach.|Where|Who|What|At the beach tells us the location.",
+   "___ was with you at the beach? My cousin.|Who|Where|What|My cousin is a person.",
+   "___ was the name of the beach?|What|Where|Who|Ask for the name with what."
+  ]
+ ],
+ [
+  "When, how and how long",
+  [
+   "___ were you there? In June.|When|How long|June tells us when.",
+   "___ was your vacation? Ten days.|How long|How|Ten days tells us the length of time.",
+   "___ was your weekend? Great!|How|How long|Great describes the weekend."
+  ]
+ ],
+ [
+  "It for the weather",
+  [
+   "___ was sunny, too.|It|They|Use it for the weather.",
+   "How was the weather? Choose the full answer.|It was hot.|Hot.|Both work, but the full answer starts with It was."
+  ]
+ ],
+ [
+  "Imperatives",
+  [
+   "“Turn left.” What is it?|A direction|A request|It tells someone which way to go.",
+   "“Try this cake.” What is it here?|A suggestion|A direction|It suggests something to try.",
+   "Where can “please” go in a request?|At the beginning or the end|Only at the end|Both “Please help me” and “Help me, please” are polite."
+  ]
+ ],
+ [
+  "Negative imperatives",
+  [
+   "Which tells someone to avoid parking here?|Don’t park here.|Park here.|Don’t makes the direction negative.",
+   "___ turn right. Choose the short negative form.|Don’t|Do not|Don’t is the contraction of do not."
+  ]
+ ],
+ [
+  "Facts and habits",
+  [
+   "What does this sentence express? “Everyone needs food and water.”|A fact|A repeated action|This tells us something true about everyone.",
+   "What do the words “every evening” show in “He studies every evening”?|A repeated action|A place|The words tell us that studying happens again and again."
+  ]
+ ],
+ [
+  "Verb endings",
+  [
+   "They ___ their home.|like|likes|“They” takes the base verb.",
+   "He ___ help.|needs|need|Add s with he.",
+   "She ___ hard.|studies|study|Change the y in study to ies.",
+   "Yukiko ___ TV every evening.|watches|watch|Watch ends in ch, so add es.",
+   "Jomo ___ to the university every day.|goes|go|Go ends in o, so add es."
+  ]
+ ],
+ [
+  "Don’t and doesn’t",
+  [
+   "They ___ live in the city. Choose the negative.|don’t|doesn’t|Use do not with they.",
+   "She doesn’t ___ help.|need|needs|After doesn’t, keep the base verb.",
+   "It ___ rain a lot in the desert.|does not|do not|Use does not with it."
+  ]
+ ],
+ [
+  "Be and have",
+  [
+   "Elena ___ a student, too.|is|are|am|Elena is one person.",
+   "Bi-Yun and Sung ___ teachers.|are|is|There are two teachers.",
+   "Bi-Yun ___ a lot of friends, too.|has|have|Use has for Bi-Yun.",
+   "They ___ a beautiful house.|have|has|Use have with they."
+  ]
+ ],
+ [
+  "Ending sounds",
+  [
+   "Which ending do you hear in “likes”?|/s/|/z/|/ɪz/|Likes ends like writes and helps.",
+   "Which ending do you hear in “plays”?|/z/|/s/|/ɪz/|Plays ends like reads and needs.",
+   "Which ending do you hear in “washes”?|/ɪz/|/z/|/s/|Washes ends like watches and misses."
+  ]
+ ]
+];
+const words=[
+ [
+  "Pod",
+  "N",
+  "A closed container or compartment used for a specific purpose, especially for sleeping or traveling in space."
+ ],
+ [
+  "Muffled",
+  "Adj",
+  "Not heard clearly because something is covering or softening the sound."
+ ],
+ [
+  "Hiss",
+  "N",
+  "A long “s” sound like air escaping or steam."
+ ],
+ [
+  "Harshly",
+  "Adv",
+  "In an unpleasant, severe, or unkind way."
+ ],
+ [
+  "Corridor",
+  "N",
+  "A long passage inside a building or vehicle with doors along it."
+ ],
+ [
+  "Disoriented",
+  "Adj",
+  "Confused about where you are or what is happening."
+ ],
+ [
+  "Gulp",
+  "V",
+  "To swallow suddenly because of emotion or dryness."
+ ],
+ [
+  "Hypoxia",
+  "N",
+  "A medical condition where the body does not receive enough oxygen."
+ ],
+ [
+  "Malfunction",
+  "V",
+  "To stop working correctly or fail to operate."
+ ],
+ [
+  "Grueling",
+  "Adj",
+  "Extremely tiring and demanding."
+ ],
+ [
+  "G-forces",
+  "N",
+  "The force of gravity or acceleration felt like weight."
+ ],
+ [
+  "Numb",
+  "Adj",
+  "Unable to feel anything physically or emotionally."
+ ],
+ [
+  "Harness",
+  "N",
+  "A set of straps used to hold a person or object securely."
+ ],
+ [
+  "Manual",
+  "N",
+  "A book that explains how to use or operate something."
+ ],
+ [
+  "Meteor",
+  "N",
+  "A piece of rock from space that burns when entering the Earth’s atmosphere."
+ ],
+ [
+  "Lurch",
+  "V",
+  "To move suddenly and roughly."
+ ],
+ [
+  "Plummet",
+  "V",
+  "To fall very quickly and suddenly."
+ ]
+];
+const readings=[
+ {
+  "title": "So you want to be an astronaut…",
+  "sections": [
+   "What would it take to become an astronaut? According to the article, you need to be extremely fit and have a university degree in engineering, science or mathematics. It helps if you are a military pilot with over 1,000 hours of flying experience. Even after selection, you could spend two years facing gruelling tests.",
+   "One machine spins you to recreate the powerful G-forces of space travel. The pressure can squeeze the air from your lungs. You learn ways to keep from losing your sight or passing out during the test.",
+   "A flight simulator recreates a different problem. Imagine being 22,000 feet up with too little oxygen in your body. This is called hypoxia. You might feel light-headed, and your face, hands and feet might feel numb.",
+   "Trainers have two nicknames for the KC-135 aeroplane. It climbs steeply and plunges back down, over and over. At the top of each climb, everyone floats for about 20 seconds. That explains “The Weightless Wonder”. The ride can also make people sick, which explains “The Vomit Comet”.",
+   "How do you practise repairing a spacecraft while floating? You spend up to seven hours underwater. The pool holds 22.7 million litres of water and a life-size model of a space vehicle that needs repairs. This prepares you for a spacewalk, when you work outside the spacecraft at the end of a cable.",
+   "The dunker recreates an aircraft crashing into water. A trainee sits strapped into the pilot’s seat as the water rises past the legs, chest, neck and mouth. Once underwater, the trainee has to get free of the harness, leave through the window and reach the surface, all without panicking.",
+   "Even then, the training continues. You practise public speaking so you can tell large audiences about your experiences. You learn about medical emergencies and survival in extreme conditions. You also study Russian so you can talk with other astronauts on the International Space Station. Only then are you ready for space."
+  ],
+  "qs": [
+   "3|1,7|Which heading fits the whole article best?|What it takes to get ready for space|Why pilots learn to speak to audiences|How to repair a spacecraft in a pool|The first flight of the KC-135|The article starts with qualifications, describes several tests and ends with other skills astronauts need.",
+   "0|1|Which experience does the writer say helps, without saying everyone must have it?|Over 1,000 hours of flying as a military pilot|A degree in one of the subjects listed|Being extremely fit|Completing training before travelling into space|The phrase “it helps” introduces the flying experience. The writer uses “need” for fitness and a degree.",
+   "1|2,3|Which two experiences does the article match correctly?|Spinning machine — strong G-forces. Flight simulator — low oxygen.|Spinning machine — low oxygen. Flight simulator — strong G-forces.|Spinning machine — floating. Flight simulator — escaping a cabin.|Spinning machine — underwater repairs. Flight simulator — public speaking.|The spinning machine recreates pressure. The simulator recreates conditions high in the air.",
+   "0|3|Which details help you work out what hypoxia means?|Too little oxygen, light-headedness and numbness|A steep climb, floating and feeling sick|A safety harness and water filling a cabin|Spinning quickly and pressure on the lungs|The simulator paragraph names the oxygen shortage and then describes how the body feels.",
+   "2|4|Why are both nicknames for the KC-135 suitable?|Passengers float briefly, but the ride may also make them sick.|The plane takes people to space and then brings them home.|The plane has two different groups of trainers.|One name describes a pool and the other describes a flight.|The names point to two effects of the same flight, floating and feeling sick.",
+   "1|5|Why is a life-size model placed in the pool?|To practise repairs while floating, as on a spacewalk|To teach trainees to swim to a cabin window|To measure how much water a space vehicle can hold|To test how high the aeroplane can climb|The model gives trainees something realistic to repair while the water helps them float.",
+   "3|6|Why does the writer describe the water reaching one part of the body after another?|To help readers feel the growing tension as the cabin fills|To compare the height of different trainees|To explain how the pool was built|To show that the water level stays the same|Following the water from the legs to the mouth makes readers imagine the pressure to stay calm.",
+   "2|6,7|A trainee passes the dunker test. What would be wrong with saying the trainee is ready for space straight away?|There are still communication, emergency and survival skills to learn.|The dunker has to be repeated for two more years.|Only a pilot can move on to the space station.|The trainee still has to earn a university degree after training.|The last paragraph lists several tasks that remain even after the physical challenges."
+  ]
+ },
+ {
+  "title": "Pan aboard The Unicorn",
+  "sections": [
+   "I’m Pan, the only survivor aboard The Unicorn, a spaceship travelling towards a new planet. The alarm sounded about twenty seconds ago. I switched off my music, took out my headphones and opened the ship’s manual on my screen.",
+   "The manual says that thirty seconds after the alarm sounds, all power will go to the automatic repair system. My screen counts down from five and goes blank. The cabin lights fade to a dull red. I remember how far I am from anyone else. Fear hits my stomach like a kick.",
+   "I run to the cockpit. It is dark. Usually the display lights up the room as it checks the engines, maps, steering and air supply. Now I see only an error message. The estimated repair time is four minutes.",
+   "Outside, I watch stars pass and bright streaks flash as meteors burn up. I can hear the engines whirring in the distance. Then the sound changes. The nose of the ship seems to dip. I lean forward and feel as if we are speeding up.",
+   "My voice shakes as I ask the computer to show our speed.",
+   "Silence.",
+   "The screen gives a new repair estimate of two minutes. It goes blank, flashes white and shows “Rebooting…” For a moment I feel relieved. Thirty seconds later, another word appears. “Failed.”",
+   "The ship lurches and drops. I am tipping out of my seat. My fingers fumble as I fasten the safety harness. Staring at the darkness, I feel trapped in a “tiny tin can” plunging through space. Tears sting my eyes. I grip the chair with sweaty hands, shut my eyes and try to keep breathing."
+  ],
+  "qs": [
+   "0|1|Which detail makes this emergency especially difficult for Pan?|Pan is the only survivor on the ship.|Pan has just turned the music off.|The ship has a manual on a screen.|The ship is travelling to a new planet.|Being the only survivor means there is nobody else on board to help.",
+   "1|2|What best explains the sudden change in the screen and cabin lights?|Power is being sent to the automatic repair system.|Pan has switched off the music.|The ship has reached its destination.|The meteors have blocked the light from the stars.|The manual explains where the power will go after the alarm. The countdown and darkness follow.",
+   "2|3|Why does Pan describe what the cockpit normally looks like?|To show how unusual and worrying the darkness is|To explain why the cabin lights are red by design|To show how Pan learnt to read maps|To prove that the engines are already repaired|The usual display is full of light and useful information. Now there is only an error message.",
+   "0|4|What causes the bright streaks outside the ship?|Meteors burning up|The cockpit lights coming back on|The countdown reaching zero|The screen flashing white|Pan sees the streaks outside as the meteors burn. The white screen flash comes later.",
+   "1|4,5|Why does Pan ask the computer for the ship’s speed?|The engine sound changes and the ship seems to dip and accelerate.|The manual says to ask for the speed after thirty seconds.|The screen says the ship has reached the new planet.|Pan needs to know how fast the meteors are moving.|The sound and movement give Pan a reason to suspect the ship is speeding up.",
+   "3|5,6,7|What effect does the single word “Silence.” have on the reader?|It makes the reader pause and wait with Pan for an answer.|It explains that all repairs are complete.|It tells us that Pan has stopped being afraid.|It shows that Pan has turned off the alarm.|The pause comes directly after a frightened question. The reader is left waiting, just like Pan.",
+   "2|7|Why does Pan feel relieved only briefly?|The computer seems to be restarting, but the restart fails.|The repair time rises from two minutes to four.|Another survivor answers and then leaves.|The ship stops falling when the screen flashes.|“Rebooting…” gives Pan hope. The word “Failed” takes that hope away.",
+   "3|8|What does the image of a “tiny tin can” suggest about Pan’s feelings?|Pan feels small and unprotected in the vast darkness.|Pan thinks the ship is moving in a circle.|Pan feels safe because the ship is made of metal.|Pan has discovered what the ship is built from.|The small, fragile image contrasts with the enormous space outside. Pan’s tears and grip on the chair support this reading."
+  ]
+ },
+ {
+  "title": "Cas and the black hole",
+  "sections": [
+   "Cas woke with a start. For a few moments he could not remember where he was. Stars shone through the window, but the room was dim. Blue light came from the monitors. He undid the belt holding him in place and rubbed his eyes.",
+   "His clothes were soaked with sweat and his mouth tasted sour. He was anxious, but he had to “hold his nerve”. A dream kept slipping away from him. A white horse stood among maple trees. Was it a memory of home? The images flickered like a film running at the wrong speed.",
+   "Cas smoothed his clothes, drank some water and straightened his shoulders. At the entrance to the bridge, the horse and the sweet smell of maple trees came back to him. He pushed the memory away and tried to look confident.",
+   "He heard computers humming and the quiet, urgent voices of Premila and Niki. He had thought the pounding in his ears was his pulse. Now he realised he was hearing the engines straining.",
+   "Niki told him that the navigation system had malfunctioned. Premila explained that the ship had drifted far off course. Something was pulling them towards Monocerotis.",
+   "Cas recognised the name. Suddenly he felt cold. Monocerotis was a black hole. In the story, Cas remembers that its extreme gravity could tear a spacecraft apart and crush the crew if they came too close.",
+   "He hurried to the control panel and switched on the main screen. Golden light swirled around a tiny point of complete darkness. The sight was frightening and beautiful at the same time. Perhaps no one had ever seen it like this before. Cas felt like an insignificant speck. He struggled to look away.",
+   "In a steady voice, Cas asked Niki whether they could reverse course. She turned the dials and looked up, her face lined with worry. The engines were already working hard just to hold the ship in place. Even a small loss of power could let the black hole pull them in."
+  ],
+  "qs": [
+   "0|1,2|Which detail shows that Cas is confused when he wakes?|He needs time to remember where he is.|He knows exactly why the ship has changed direction.|He asks Niki to reverse course.|He remembers the danger of Monocerotis.|His surroundings do not make sense to him straight away. The question about reversing comes much later.",
+   "3|2,3|What does “hold his nerve” mean here?|Stay calm enough to act despite feeling afraid|Keep thinking about the dream until it becomes clear|Hold on to the belt while sleeping|Try to hear the engines more clearly|Cas feels anxious, but he steadies himself and tries to look confident before joining the others.",
+   "2|2,3|Which detail suggests that the dream might be connected to home?|Cas wonders about home when the horse and trees come to mind.|Niki recognises the horse on the main screen.|Premila says they are travelling towards the maple trees.|Cas sees a white horse through the ship’s window.|Cas himself wonders about a link to home. The story leaves that link uncertain.",
+   "0|4|What does Cas finally realise about the pounding sound?|It comes from the struggling engines.|It comes from his own heartbeat.|It comes from the voices of his friends.|It comes from a film on a monitor.|Cas first thinks he hears his pulse, but he later identifies the engines as the source.",
+   "1|5,6|What puts the crew in danger?|Navigation fails and the ship drifts towards a black hole.|The crew reverses course and loses the stars from view.|Cas turns on a monitor and shuts off the engines.|The ship deliberately changes course to get a better view.|Niki identifies the fault. Premila explains where the ship has drifted as a result.",
+   "2|6,7|Why is it hard for Cas to look away even though he knows the danger?|The sight is beautiful and may be unlike anything anyone has seen.|He has forgotten why the black hole is dangerous.|He is looking for the maple trees on the screen.|He expects the darkness to disappear when he looks away.|Cas is frightened and fascinated at once. He wonders if the crew might be the first to see this view.",
+   "3|7|What is the writer showing by calling Cas an “insignificant speck”?|How small he feels beside the enormous sight|How far he is standing from the control panel|How hard it is for Niki to see him|How the blue light changes the colour of his clothes|A speck is tiny. The comparison helps the reader imagine the difference between Cas and the vast scene.",
+   "1|8|Why might reversing course be so difficult?|The engines are barely keeping the ship in place.|Cas cannot remember where the bridge is.|The main screen has gone dark again.|Niki has already switched the engines off.|Niki says that even a slight drop in power could pull them in. Holding still already takes great effort."
+  ]
+ },
+ {
+  "title": "Hiroyuki and Pilot X7",
+  "sections": [
+   "Loud knocking woke Hiroyuki. A girl was leaning over his sleep pod, shouting for him to get up. Her voice sounded muffled through the plastic lid. Still sleepy, he asked whether they were nearly there and whether something was wrong.",
+   "The girl pressed a red button above his head. The pod opened with a hiss. Hiroyuki stood up and asked what was happening. With fear in her eyes, the girl whispered that everyone else had gone. She said her parents, the other passengers and the crew had all disappeared.",
+   "Hiroyuki turned towards the place where his mum had been sleeping beside him. Her pod was gone. When he went to sleep, there had been a long row of people getting into pods. Now he saw empty white space in a huge white room.",
+   "A metallic voice introduced itself as Captain Pilot X7. It called Hiroyuki “Passenger 72350” and ordered him to return to his pod for “re-sleeping”.",
+   "The girl told him to ignore the voice. It was only a computer, she said, and it could not hurt him. The voice told him to ignore the human and return to his pod before he came to any harm.",
+   "The girl tugged at Hiroyuki’s sleeve and urged him to hurry. She pushed the door button. As the door slid open, Pilot X7 warned Hiroyuki that it would take action if he did not return to the pod.",
+   "Hiroyuki peered timidly into a dark, silent corridor. The girl pushed him through the doorway, telling him to move before it was too late."
+  ],
+  "qs": [
+   "0|1,2|What wakes Hiroyuki, and what opens the pod?|Loud knocking wakes him. The girl presses the red button to open it.|The hiss wakes him. Pilot X7 presses the door button.|Pilot X7 wakes him. His mum lifts the lid.|The door wakes him. He presses the button himself.|The knocking comes first. The hiss happens only after the girl presses the red button.",
+   "3|1|The girl is shouting. Why does her voice sound “muffled”?|The plastic lid makes her voice less clear.|She is speaking from the far end of the corridor.|The computer is using her voice.|She is whispering because the door is open.|The lid is between them. It softens the sound even though she is speaking loudly.",
+   "2|2,3|Which discovery gives Hiroyuki the strongest reason to believe the girl?|His mum’s pod and the long row of pods are missing.|The lid opens when the girl presses the button.|The girl knows how to open the door.|The metallic voice knows his passenger number.|He remembers his mum beside him and a row of pods. The empty space is evidence he can see for himself.",
+   "0|4,5|What does Pilot X7 want Passenger 72350 to do?|Go back into the pod and sleep again|Find the other passengers in the corridor|Help the girl open the sleep room door|Look for his mum in the next pod|Pilot X7 repeatedly orders Hiroyuki back to the pod for “re-sleeping”.",
+   "1|5,6|Why does Hiroyuki have a difficult choice to make?|The girl and Pilot X7 give him opposite instructions about what is safe.|Both want him to leave but disagree about which door to use.|He cannot hear either of them through the lid.|The girl and Pilot X7 both ask him to go back to sleep.|The girl urges him to leave. The voice warns him against leaving. He cannot follow both instructions.",
+   "2|6,7|Which actions best show that the girl thinks time is running out?|She tugs his sleeve and pushes him through the door.|She remembers the row of sleep pods.|She asks whether they are nearly there.|She waits for Pilot X7 to open the door.|Her actions hurry Hiroyuki along. Her warning about being too late supports the same idea.",
+   "3|7|How does the description of the corridor affect the ending?|The darkness and silence make the next step feel uncertain.|It tells us the other passengers are waiting safely outside.|It proves that the girl knows exactly where to go.|It shows that Pilot X7 has stopped working.|The reader cannot see what is ahead. Hiroyuki’s timid glance adds to the suspense.",
+   "1|2,7|Which question is still unanswered when the extract ends?|What happened to the missing passengers and crew?|Who pressed the red button above the pod?|What number did Pilot X7 use for Hiroyuki?|Did the girl get Hiroyuki through the doorway?|The girl reports that everyone has gone, but the extract ends without explaining how or why."
+  ]
+ }
+];
+const $=id=>document.getElementById(id);
+const subjects=['Grammar','Vocabulary','Reading'];
+const readingSkills=['Finding details','Cause and effect','Using clues','The writer’s words'];
+const bank=[],key='grade6.english.mixed.v1';
+grammar.forEach(([name,qs],unit)=>qs.forEach(raw=>{
+ const [prompt,...opts]=raw.split('|'),why=opts.pop();
+ bank.push({s:0,unit,name,prompt,opts,why})
+}));
+words.forEach(([word,part,meaning],unit)=>{
+ for(const dir of [0,1]){
+ const opts=words.map(w=>w[dir?0:2]);
+ bank.push({s:1,unit,dir,name:word,prompt:dir?meaning:word+' ('+part+')',opts,why:word+' — '+meaning})
+ }
+});
+readings.forEach(({title,qs},unit)=>qs.forEach(raw=>{
+ const [skill,ref,prompt,...opts]=raw.split('|'),why=opts.pop();
+ bank.push({s:2,unit,name:title,skill:+skill,refs:ref.split(',').map(Number),prompt,opts,why})
+}));
+bank.push({s:2,unit:4,name:'Pan and Cas',skill:4,prompt:'How do Pan and Cas respond in a similar way when their ships are in danger?',opts:['They both feel afraid but still take action.','They both follow orders from a crew member.','They both trust the computer to fix everything.','They both decide to reverse the ship’s course.'],why:'Pan’s voice shakes, yet Pan fastens the harness. Cas feels anxious, yet he asks Niki about reversing course in a steady voice.'});
+const ids=bank.map((_,i)=>i);
+const all=arr=>arr.map((_,i)=>i);
+function shuffle(arr){
+ const out=arr.slice();
+ for(let n=out.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[out[n],out[m]]=[out[m],out[n]]}
+ return out
+}
+const take=arr=>arr[Math.floor(Math.random()*arr.length)];
+const correct=q=>q.s===1?q.unit:0;
+function makeRow(id){
+ const q=bank[id];
+ let order=all(q.opts);
+ if(q.s===1){
+ const other=shuffle(order.filter(k=>k!==q.unit));
+ const close=other.filter(k=>words[k][1]===words[q.unit][1]).slice(0,2);
+ order=[q.unit,...close,...other.filter(k=>!close.includes(k)).slice(0,3-close.length)]
+ }
+ return {id,order:shuffle(order),pick:null,flag:false}
+}
+let marks=[],draft=null,canWrite=true;
+function makePaper(){
+ const past=marks.slice().reverse().find(r=>!r.practice);
+ const used=new Set(past?past.rows.map(r=>r.id):[]);
+ function choose(s,t,skill){
+ const pool=ids.filter(i=>bank[i].s===s&&bank[i].unit===t&&(skill===undefined||bank[i].skill===skill));
+ const fresh=pool.filter(i=>!used.has(i));return take(fresh.length?fresh:pool)
+ }
+ const gram=shuffle(all(grammar).map(t=>choose(0,t)));
+ const vocab=shuffle(all(words)).map((t,n)=>past?choose(1,t):ids.find(id=>bank[id].s===1&&bank[id].unit===t&&bank[id].dir===n%2));
+ const reading=[];
+ for(let pass=0;pass<4;pass++){
+ const order=shuffle(all(readings));if(reading.length&&bank[reading[reading.length-1]].unit===order[0])order.reverse();
+ for(const t of order)reading.push(choose(2,t,(pass+t)%4))
+ }
+ reading.push(bank.length-1);
+ const list=[];
+ for(let j=0;j<17;j++){
+ const group=shuffle([gram[j],vocab[j],reading[j]]);
+ if(j&&bank[group[0]].s===bank[list[list.length-1]].s)group.reverse();
+ list.push(...group)
+ }
+ return list.map(makeRow)
+}
+const answered=r=>r.rows.filter(a=>a.pick!==null).length;
+const right=a=>a.pick===correct(bank[a.id]);
+const points=rows=>rows.filter(right).length;
+const grade=rows=>points(rows)+' / '+rows.length;
+const percent=rows=>Math.round(100*points(rows)/rows.length);
+const groupBySubject=(r,s)=>r.rows.filter(a=>bank[a.id].s===s);
+const dateOf=r=>new Date(r.time).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function valid(r,done){
+ if(!r||typeof r.practice!=='boolean'||!Number.isSafeInteger(r.time)||r.time<=0||r.time>=8640000000000000||!Array.isArray(r.rows)||!r.rows.length||r.rows.length>51||!Number.isInteger(r.pos)||r.pos<0||r.pos>r.rows.length)return false;
+ if(!r.rows.every(a=>{
+ if(!a||!ids.includes(a.id)||typeof a.flag!=='boolean'||!Array.isArray(a.order))return false;
+ const q=bank[a.id];
+ return a.order.length===Math.min(4,q.opts.length)&&new Set(a.order).size===a.order.length&&a.order.every(k=>Number.isInteger(k)&&k>=0&&k<q.opts.length)&&a.order.includes(correct(q))&&(a.order.includes(a.pick)||(!done&&a.pick===null))
+ }))return false;
+ return new Set(r.rows.map(a=>a.id)).size===r.rows.length&&(r.practice||subjects.every((_,s)=>groupBySubject(r,s).length===17))
+}
+function unpack(d){
+ if(!d||d.version!==1||!Array.isArray(d.marks)||!d.marks.every(r=>valid(r,true))||(d.draft!==null&&!valid(d.draft,false)))throw Error();
+ return d
+}
+function pack(){return JSON.stringify({version:1,marks,draft})}
+function save(){
+ try{if(!canWrite)throw Error();localStorage.setItem(key,pack());$('warning').textContent=''}
+ catch{$('warning').textContent='Progress is only available in this tab. Use Save backup in My marks before closing.'}
+}
+try{const raw=localStorage.getItem(key);if(raw){const d=unpack(JSON.parse(raw));marks=d.marks;draft=d.draft}}
+catch{canWrite=false;save()}
+const btn=(title,fn,main=false)=>'<button class="'+(main?'primary':'')+'" onclick="'+fn+'">'+title+'</button>';
+const title=t=>'<h1 id="title" tabindex="-1">'+t+'</h1>';
+function put(body){
+ $('app').innerHTML=body;
+ $('title').focus({preventScroll:true});window.scrollTo(0,0)
+}
+const art=`<svg viewBox="0 0 300 220" aria-hidden="true">
+<g fill="#fbdb93"><path d="M100 38l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM242 155l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+<circle cx="88" cy="158" r="2"/><circle cx="209" cy="31" r="3"/><circle cx="61" cy="111" r="2"/><circle cx="275" cy="67" r="2"/><circle cx="152" cy="183" r="2"/></g>
+<g transform="rotate(-27 171 109)"><circle cx="171" cy="109" r="59" fill="#9181ef"/>
+<clipPath id="planet"><circle cx="171" cy="109" r="59"/></clipPath>
+<g clip-path="url(#planet)" fill="none"><path d="M100 68Q136 103 242 86M104 104Q139 135 250 112" stroke="#c3bcff" stroke-width="14"/><path d="M100 132Q150 163 242 138" stroke="#6956cb" stroke-width="24"/></g>
+<path d="M114 96C26 91 28 131 174 131C310 131 320 93 229 96" stroke="#f8cb75" stroke-width="9" fill="none" stroke-linecap="round"/>
+</g><circle cx="112" cy="183" r="10" fill="#73dacd"/></svg>`;
+function home(){
+ const last=marks.map(r=>!r.practice).lastIndexOf(true);
+ const intro=draft?'<div class="note"><b>'+answered(draft)+' of '+draft.rows.length+' answered</b><p>Your '+(draft.practice?'revision':'exam')+' is paused. You can continue from the same question.</p></div>':'';
+ put('<article><div class="hero">'+art+'<small>Grade 6 · English</small>'+title('Mixed final exam')+'<p>51 questions across three subjects. Each correct answer earns one mark.</p></div><div class="pad"><div class="subjects">'+subjects.map((name,s)=>'<div class="tile s'+s+'"><strong>'+name+'</strong><b>17</b><div>'+['lessons','words','questions'][s]+'</div></div>').join('')+'</div>'+intro+'<h2>Before you start</h2><p>Choose one answer at a time. Open the passage on reading questions and use the text to check your ideas.</p><p>Flag any question you want to revisit. You can pause and return in the same browser. Marks and corrections appear after you submit.</p><div class="action">'+(draft?btn('Resume '+(draft.practice?'revision':'exam'),'go(draft.pos)',true):btn(last<0?'Start final exam':'Take another exam','startPaper()',true))+(last>=0?btn('Latest assessment','report('+last+')'):btn('My marks','historyView()'))+'</div></div></article>')
+}
+function startPaper(previous=-1){
+ if(!draft){
+ const rows=previous<0?makePaper():shuffle(marks[previous].rows.filter(a=>!right(a)).map(a=>makeRow(a.id)));
+ if(!rows.length)return;
+ draft={time:Date.now(),rows,pos:0,practice:previous>=0}
+ }
+ go(draft.pos)
+}
+function passage(t){
+ const b=readings[t];
+ return '<details class="text"><summary>Read · '+b.title+'</summary><div class="muted">Short retelling from your book</div>'+b.sections.map((p,i)=>'<p><b>'+(i+1)+'</b>'+p+'</p>').join('')+'</details>'
+}
+function go(n){
+ if(!draft)return home();
+ const d=draft,N=d.rows.length;
+ if(n<0||n>N)return;
+ d.pos=n;save();
+ if(n===N)return review();
+ const a=d.rows[n],q=bank[a.id];
+ const label=subjects[q.s]+(q.s===1?(q.dir?' · Choose the word':' · Choose the meaning'):q.s===2?' · '+q.name:'');
+ put('<div class="row progress"><span id="number">'+(d.practice?'Revision':'Question')+' '+(n+1)+' of '+N+'</span><span id="count"></span>'+btn('Pause','home()')+'</div><div class="meter"><span id="fill"></span></div><article><div class="prompt s'+q.s+'"><div class="label">'+label+'</div>'+title(q.prompt)+(q.s===2?(q.unit===4?passage(1)+passage(2):passage(q.unit)):'')+'</div><div id="options"></div><footer class="row">'+(n?btn('Back','go('+(n-1)+')'):'')+'<button id="flag" onclick="toggleFlag()"></button>'+btn('All questions','go(draft.rows.length)')+btn(n===N-1?'Review answers':'Next','go('+(n+1)+')',true)+'</footer></article><p class="hint">You can skip a question and return to it before submitting.</p>');
+ a.order.forEach((k,j)=>{
+ const b=document.createElement('button');b.className='option';b.innerHTML='<span class="letter">'+'ABCD'[j]+'</span><span>'+q.opts[k]+'</span>';
+ b.onclick=()=>{if(draft!==d||d.pos!==n)return;a.pick=k;save();refresh()};$('options').append(b)
+ });
+ refresh()
+}
+function toggleFlag(){const a=draft.rows[draft.pos];a.flag=!a.flag;save();refresh()}
+function refresh(){
+ const a=draft.rows[draft.pos];
+ $('flag').textContent=a.flag?'Flagged ✓':'Flag for review';$('flag').className=a.flag?'flagged':'';$('flag').setAttribute('aria-pressed',String(a.flag));
+ $('count').textContent=answered(draft)+' answered';$('fill').style.width=100*answered(draft)/draft.rows.length+'%';
+ Array.from($('options').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(a.order[j]===a.pick)))
+}
+function review(){
+ const r=draft,left=r.rows.length-answered(r),flags=r.rows.filter(a=>a.flag).length;
+ const main=left?btn('First unanswered','go('+r.rows.findIndex(a=>a.pick===null)+')',true):btn(r.practice?'Submit revision':'Submit final exam','finish()',true);
+ put('<article><div class="prompt s0"><div class="label">'+answered(r)+' of '+r.rows.length+' answered</div>'+title('Review your answers')+'</div><div class="pad"><p>Tap a number to check or change your answer.</p><p class="muted">Green means answered. White means blank. Orange dots show flagged questions.</p><div class="grid">'+r.rows.map((a,k)=>'<button aria-label="Question '+(k+1)+(a.pick===null?', unanswered':', answered')+(a.flag?', flagged':'')+'" class="'+(a.pick===null?'':'chosen')+(a.flag?' flag':'')+'" onclick="go('+k+')">'+(k+1)+'</button>').join('')+'</div><div class="note"><strong>'+left+' unanswered · '+flags+' flagged</strong><p>'+(left?'Answer every question before submitting.':'Your answers are ready. Submitting saves your final mark.')+'</p></div><div class="action">'+main+(flags?btn('First flagged','go('+r.rows.findIndex(a=>a.flag)+')'):'')+btn('Pause','home()')+'</div></div></article>')
+}
+function finish(){
+ if(!draft||draft.pos!==draft.rows.length||answered(draft)!==draft.rows.length)return;
+ draft.time=Date.now();marks.push(draft);draft=null;save();report(marks.length-1)
+}
+function detail(a){
+ const q=bank[a.id];
+ if(q.s===0)return q.name;
+ if(q.s===1)return q.dir?'Meaning to word':'Word to meaning';
+ return q.unit===4?'Comparing stories':readingSkills[q.skill]
+}
+function correction(a,n){
+ const q=bank[a.id],ok=right(a);
+ const evidence=q.s!==2?'':q.unit===4?passage(1)+passage(2):'<details class="text"><summary>Evidence · '+q.name+' · '+(q.refs.length>1?'Paragraphs ':'Paragraph ')+q.refs.join(' and ')+'</summary>'+q.refs.map(k=>'<p><b>'+k+'</b>'+readings[q.unit].sections[k-1]+'</p>').join('')+'</details>';
+ return '<div class="correction"><div class="tag">Question '+(n+1)+' · '+subjects[q.s]+' · '+detail(a)+'</div><strong>'+q.prompt+'</strong>'+(ok?'':'<p class="miss">Your answer · '+q.opts[a.pick]+'</p>')+'<p><b>Correct answer · '+q.opts[correct(q)]+'</b></p>'+(q.s===1?'':'<p class="why">'+q.why+'</p>')+evidence+'</div>'
+}
+function report(index){
+ const r=marks[index],pct=percent(r.rows),missed=r.rows.filter(a=>!right(a)),good=r.rows.length-missed.length;
+ const sections=subjects.map((name,s)=>({name,s,rows:groupBySubject(r,s)})).filter(p=>p.rows.length);
+ const lowest=Math.min(...sections.map(p=>percent(p.rows))),highest=Math.max(...sections.map(p=>percent(p.rows)));
+ const need=sections.filter(p=>percent(p.rows)===lowest).map(p=>p.name);
+ const strengths=sections.filter(p=>percent(p.rows)===highest).map(p=>p.name);
+ const previous=marks.slice(0,index).filter(x=>!x.practice).pop();
+ const feedback=!missed.length?'Every answer was correct. Well done!':(highest>lowest?'Strongest '+(strengths.length===1?'subject':'subjects')+' · <b>'+strengths.join(' and ')+'</b>. ':'')+(need.length===3?'You scored equally in all three subjects. Review the missed questions below.':'Start your revision with <b>'+need.join(' and ')+'</b>.');
+ const head='<div class="prompt s1 score"><div class="dial" style="--p:'+pct+'%"><b>'+pct+'%</b></div><div><div class="label">'+(r.practice?'Revision result':'Final assessment')+'</div>'+title(grade(r.rows)+' correct')+'<p class="muted">'+dateOf(r)+'</p></div></div>';
+ const cards='<div class="subjects">'+sections.map(p=>'<div class="tile s'+p.s+'"><strong>'+p.name+'</strong><b>'+grade(p.rows)+'</b><div>'+percent(p.rows)+'%</div></div>').join('')+'</div>';
+ const stats='<p>'+feedback+'</p>'+(previous&&!r.practice?'<p class="muted">Previous full exam · '+grade(previous.rows)+' ('+percent(previous.rows)+'%)</p>':'');
+ const reviewList=sections.map(({s,name,rows})=>{
+ const wrong=rows.filter(a=>!right(a));
+ if(!wrong.length)return '';
+ const topics=[...new Set(wrong.map(a=>s===1?bank[a.id].name:detail(a)))];
+ return '<p><b>'+name+'</b> · '+topics.join(', ')+'</p>'
+ }).join('');
+ const action='<div class="action">'+(draft?btn('Resume paused work','go(draft.pos)',true):missed.length?btn('Retry missed questions ('+missed.length+')','startPaper('+index+')',true):btn('Take another exam','startPaper()',true))+btn('My marks','historyView()')+'</div>';
+ const fixes=missed.length?'<div class="note"><b>What to revise</b>'+reviewList+'</div><h2>Corrections</h2>'+r.rows.map((a,n)=>right(a)?'':correction(a,n)).join(''):'';
+ const answers=good?'<details><summary>Correct answers ('+good+')</summary>'+r.rows.map((a,n)=>right(a)?correction(a,n):'').join('')+'</details>':'';
+ put('<article>'+head+'<div class="pad">'+cards+stats+action+(missed.length?'<p class="muted">Revision is scored separately. Your exam mark stays the same.</p>':'')+fixes+answers+'<div class="action">'+btn('Home','home()')+'</div></div></article>')
+}
+function historyView(){
+ const exams=marks.filter(r=>!r.practice);
+ const summary=exams.length?'<h2>Full exams</h2><p>Latest · '+grade(exams[exams.length-1].rows)+' &nbsp; Best · '+exams.reduce((n,r)=>Math.max(n,points(r.rows)),0)+' / 51</p>':'<p>Complete your first exam to see your assessment.</p>';
+ put('<article><div class="prompt s0">'+title('My marks')+'</div><div class="pad">'+summary+'<div class="action">'+(draft?btn('Resume','go(draft.pos)',true):btn('Start an exam','startPaper()',true))+'</div>'+marks.map((r,n)=>'<div class="row history"><div><strong>'+(r.practice?'Revision':'Final exam')+' · '+grade(r.rows)+' · '+percent(r.rows)+'%</strong><div class="muted">'+dateOf(r)+'</div></div>'+btn('Assessment','report('+n+')')+'</div>').reverse().join('')+'<hr class="sep"><h2>Keep a copy</h2><p class="muted">Your marks and paused exam stay in this browser. Save a backup to Files before clearing data or changing devices. Restoring adds missing attempts and keeps any current exam.</p><div class="action">'+btn('Save backup','backup()')+btn('Restore backup',"$('file').click()")+'</div><input id="file" hidden type="file" accept=".json,application/json" onchange="restore(this)"><p id="status" role="status"></p></div></article>')
+}
+function backup(){
+ const url=URL.createObjectURL(new Blob([pack()],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='English-Final-Grade6-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+async function restore(input){
+ const file=input.files[0];if(!file)return;
+ input.value='';
+ try{
+ const data=unpack(JSON.parse(await file.text()));
+ const seen=new Set(marks.map(r=>r.time));let count=0;
+ for(const r of data.marks){if(!seen.has(r.time)){seen.add(r.time);marks.push(r);count++}}
+ marks.sort((a,b)=>a.time-b.time);
+ if(!draft&&data.draft&&!marks.some(r=>r.time>=data.draft.time&&r.rows.map(a=>a.id).join()===data.draft.rows.map(a=>a.id).join()))draft=data.draft;
+ save();historyView();$('status').textContent=count+' attempts added.';$('status').scrollIntoView({block:'nearest'})
+ }catch{$('status').textContent='Please choose an English Final Exam backup.'}
+}
+home()
+</script></body></html>
