@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172548">
+<title>Vocabulary Exam · Grade 6</title>
+<style>
+*{box-sizing:border-box}
+:root{font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172548;background:#f0f4fa}
+body{margin:0;padding-bottom:42px}
+header{background:#172548;color:white;padding:16px max(16px,calc((100% - 760px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;gap:12px;align-items:center;font-size:21px;letter-spacing:-.5px;font-weight:750}
+.brand svg{width:48px;height:48px}
+small,.label{font-size:13px;letter-spacing:1.3px;font-weight:750;text-transform:uppercase}
+.brand small{display:block;color:#aed8ff;font-size:11px}
+button{font:inherit;line-height:1.35;font-weight:650;cursor:pointer;min-height:48px;padding:12px 19px;border:1.5px solid #c8d3e5;border-radius:14px;background:#fff;color:inherit;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #c47812;outline-offset:3px}
+header button{background:#273b66;border-color:#45577a;font-size:15px;min-height:44px}
+button:disabled{background:#e5eaf3;color:#5c687f;cursor:default;border-color:transparent}
+main{width:min(760px,calc(100% - 32px));margin:26px auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress{color:#43516c;font-size:15px;font-weight:600}
+.track{display:flex;gap:5px;margin:11px 0 20px}
+.track span{height:7px;border-radius:7px;background:#ced9eb;flex:1}
+.track .filled{background:#168074}.track .current{background:#5951ca}
+article{border:1px solid #d9e1ef;background:white;border-radius:24px;box-shadow:0 6px 18px #26365f0a;overflow:hidden}
+.pad{padding:26px 30px}
+.prompt{background:#eeecff;padding:25px 30px 28px;color:#211e50}
+.prompt.alt{background:#dff5ef;color:#0d403b}
+.label{color:#5143b3}.alt .label{color:#11665d}
+h1,h2,p{margin:0}h1{line-height:1.28;letter-spacing:-.7px;font-size:clamp(27px,4vw,37px);margin-top:8px;outline:none}h1.definition{font-size:clamp(21px,3.4vw,26px);letter-spacing:-.3px}
+h2{font-size:21px;margin:6px 0 14px}p{margin-top:8px}.muted{color:#52617c;font-size:15px}
+.part{font-size:15px;font-weight:600;letter-spacing:0;vertical-align:middle;color:#585481}
+#options{display:grid;gap:11px;padding:22px 30px}
+.option{display:flex;align-items:center;gap:14px;text-align:left;padding:13px 16px;font-weight:550;line-height:1.4;min-height:64px}
+.letter{display:grid;place-items:center;background:#edf1f8;color:#475772;width:34px;height:34px;flex:none;border-radius:10px;font-size:15px;font-weight:750}
+@media(hover:hover){button:not(:disabled):hover{border-color:#6059cd}.primary:not(:disabled):hover{background:#4136ac}}
+.option[aria-pressed=true]{border-color:#5248c1;background:#f4f2ff;box-shadow:inset 0 0 0 1px #5248c1}
+.option[aria-pressed=true] .letter,.primary{background:#5145bc;color:#fff;border-color:#5145bc}
+footer{padding:18px 30px;border-top:1px solid #e3e9f3}
+.hint{text-align:center;margin-top:15px;font-size:14px;color:#51607c}
+#warning{background:#ffedb8;text-align:center;color:#663c0d;padding:8px}#warning:empty{display:none}
+.score{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.dial{width:108px;height:108px;border-radius:100%;display:grid;place-items:center;background:conic-gradient(#0e8576 var(--p),#c8e2df 0)}
+.dial b{display:grid;place-items:center;background:white;border-radius:100%;width:88px;height:88px;font-size:25px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+.correction{border-top:1px solid #e1e6ee;padding:16px 0}.correction strong{font-size:19px}.correction p{margin-top:4px}
+.miss{font-size:15px;color:#8e431e}.tag{font-size:13px;font-weight:700;letter-spacing:.4px;color:#6b5e8b;margin-bottom:5px}
+summary{padding:13px 0;cursor:pointer;font-weight:650}
+.history{border-top:1px solid #dce3ef;padding:14px 0}
+@media(max-width:560px){header{padding:12px}.brand{font-size:18px;gap:6px}.brand svg{width:35px}header button{padding:8px 12px;font-size:14px}main{width:calc(100% - 22px);margin-top:18px}.pad,.prompt,#options,footer{padding:17px}.option{font-size:16px;padding:11px;gap:10px}.track{gap:3px;margin-bottom:15px}.label,small{font-size:12px}.score{gap:14px}.dial{width:86px;height:86px}.dial b{width:70px;height:70px;font-size:20px}.progress{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 60 60" aria-hidden="true"><g transform="rotate(-28 30 30)"><circle cx="30" cy="30" r="18" fill="#c2b7ff"/><path d="M15 21Q28 26 46 23M14 37Q28 42 43 39" stroke="#9081e4" stroke-width="4" fill="none"/><path d="M12 26C-13 31 12 39 33 37S70 30 48 26" fill="none" stroke="#ffda84" stroke-width="4" stroke-linecap="round"/></g><path fill="#fff" d="M10 4l2 6 5 2-5 2-2 6-2-6-5-2 5-2zM49 42l1.5 4.5L55 48l-4.5 1.5L49 54l-1.5-4.5L43 48l4.5-1.5z"/></svg><div><small>Grade 6</small>Vocabulary Exam</div></div>
+<button id="marks" onclick="historyView()">My marks</button>
+</header>
+<div role="alert" id="warning"></div><main id="app"></main>
+<noscript>Open this page with JavaScript enabled to take the vocabulary exam.</noscript>
+<script>
+const words=[
+['Pod','N','A closed container or compartment used for a specific purpose, especially for sleeping or traveling in space.'],
+['Muffled','Adj','Not heard clearly because something is covering or softening the sound.'],
+['Hiss','N','A long “s” sound like air escaping or steam.'],
+['Harshly','Adv','In an unpleasant, severe, or unkind way.'],
+['Corridor','N','A long passage inside a building or vehicle with doors along it.'],
+['Disoriented','Adj','Confused about where you are or what is happening.'],
+['Gulp','V','To swallow suddenly because of emotion or dryness.'],
+['Hypoxia','N','A medical condition where the body does not receive enough oxygen.'],
+['Malfunction','V','To stop working correctly or fail to operate.'],
+['Grueling','Adj','Extremely tiring and demanding.'],
+['G-forces','N','The force of gravity or acceleration felt like weight.'],
+['Numb','Adj','Unable to feel anything physically or emotionally.'],
+['Harness','N','A set of straps used to hold a person or object securely.'],
+['Manual','N','A book that explains how to use or operate something.'],
+['Meteor','N','A piece of rock from space that burns when entering the Earth’s atmosphere.'],
+['Lurch','V','To move suddenly and roughly.'],
+['Plummet','V','To fall very quickly and suddenly.']
+];
+const $=id=>document.getElementById(id),key='vocab.space.grade6.v1';
+const ids=words.map((_,i)=>i);
+let log=[],active=null,canWrite=true;
+function shuffle(list){
+ const b=list.slice();
+ for(let n=b.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[b[n],b[j]]=[b[j],b[n]]}
+ return b
+}
+function validId(i){return Number.isInteger(i)&&i>=0&&i<words.length}
+function valid(r,done){
+ return r&&typeof r.full==='boolean'&&Number.isSafeInteger(r.time)&&r.time>0&&r.time<8640000000000000&&Array.isArray(r.qs)&&r.qs.length>0&&(!r.full||r.qs.length===words.length)&&Number.isInteger(r.pos)&&r.pos>=0&&r.pos<r.qs.length&&new Set(r.qs.map(q=>q.id)).size===r.qs.length&&r.qs.every(q=>validId(q.id)&&typeof q.showWord==='boolean'&&q.opts.length===4&&new Set(q.opts).size===4&&q.opts.every(validId)&&q.opts.includes(q.id)&&(q.opts.includes(q.pick)||(!done&&q.pick===null)))
+}
+function save(){
+ try{
+ if(!canWrite)throw Error();
+ localStorage.setItem(key,JSON.stringify({log,active}));$('warning').textContent=''
+ }catch{$('warning').textContent='Progress is only available in this tab. Keep it open to finish.'}
+}
+function create(previous=null,missesOnly=false){
+ let pairs;
+ if(previous){
+ const flipped=previous.qs.filter(q=>!missesOnly||q.pick!==q.id).map(q=>[q.id,!q.showWord]);
+ const left=shuffle(flipped.filter(x=>x[1])),right=shuffle(flipped.filter(x=>!x[1]));
+ pairs=[];while(left.length||right.length)pairs.push((left.length>=right.length?left:right).pop());
+ }else{
+ const order=shuffle(ids);pairs=order.map((id,i)=>[id,i%2===0])
+ }
+ if(!pairs.length)return;
+ const qs=pairs.map(([id,showWord])=>{
+ const pool=shuffle(ids.filter(i=>i!==id));
+ const similar=pool.filter(i=>words[i][1]===words[id][1]).slice(0,2);
+ const other=pool.filter(i=>!similar.includes(i)).slice(0,3-similar.length);
+ return {id,showWord,opts:shuffle([id,...similar,...other]),pick:null}
+ });
+ active={full:!missesOnly,time:Date.now(),qs,pos:0};save();render()
+}
+function newExam(){create(log.slice().reverse().find(r=>r.full))}
+function put(html){
+ $('marks').textContent='My marks';$('marks').onclick=historyView;
+ $('app').innerHTML=html;$('title').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function render(){
+ if(!active)return historyView();
+ const {pos,qs,full}=active,q=qs[pos],word=words[q.id],end=pos===qs.length-1;
+ put('<div class="row progress"><span>'+(full?'Question':'Revision')+' '+(pos+1)+' of '+qs.length+'</span><span id="count"></span></div><div class="track" id="track" aria-hidden="true"></div>'+
+ '<article><div class="prompt '+(q.showWord?'':'alt')+'"><div class="label">'+(q.showWord?'Choose the meaning':'Choose the word')+'</div><h1 tabindex="-1" id="title" class="'+(q.showWord?'':'definition')+'">'+(q.showWord?word[0]+' <span class="part">('+word[1]+')</span>':word[2])+'</h1></div>'+
+ '<div id="options"></div><footer class="row"><button id="back" onclick="move(-1)" '+(!pos?'disabled':'')+'>Back</button><button class="primary" id="next" onclick="advance()">'+(end?'Finish & see mark':'Next question')+'</button></footer></article>'+
+ '<div class="hint">Choose one answer. You can go back and change it before finishing.</div>');
+ q.opts.forEach((id,n)=>{
+ const b=document.createElement('button');b.className='option';
+ b.innerHTML='<span class="letter">'+('ABCD'[n])+'</span><span>'+words[id][q.showWord?2:0]+'</span>';
+ b.onclick=()=>{q.pick=id;save();update()};$('options').append(b)
+ });
+ update()
+}
+function update(){
+ const {qs,pos}=active,q=qs[pos];
+ $('count').textContent=qs.filter(a=>a.pick!==null).length+' answered';
+ $('track').innerHTML=qs.map((a,n)=>'<span class="'+(n===pos?'current':a.pick!==null?'filled':'')+'"></span>').join('');
+ Array.from($('options').children).forEach((b,n)=>b.setAttribute('aria-pressed',String(q.opts[n]===q.pick)));
+ $('next').disabled=q.pick===null
+}
+function move(delta){
+ if(!active||active.pos+delta<0||active.pos+delta>=active.qs.length)return;
+ active.pos+=delta;save();render()
+}
+function advance(){
+ if(!active||active.qs[active.pos].pick===null)return;
+ if(active.pos+1<active.qs.length)return move(1);
+ if(active.qs.some(q=>q.pick===null))return;
+ active.time=Date.now();log.push(active);active=null;save();results(log.length-1)
+}
+const points=qs=>qs.filter(q=>q.pick===q.id).length;
+const mark=qs=>points(qs)+' / '+qs.length;
+const when=r=>new Date(r.time).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function row(q){
+ const [word,part,meaning]=words[q.id];
+ return '<div class="correction"><div class="tag">'+(q.showWord?'Word → meaning':'Meaning → word')+'</div><strong>'+word+' ('+part+')</strong><p>'+meaning+'</p>'+(q.pick!==q.id?'<p class="miss">You chose “'+words[q.pick][q.showWord?2:0]+'”</p>':'')+'</div>'
+}
+function results(index){
+ const r=log[index],qs=r.qs,bad=qs.filter(q=>q.pick!==q.id),good=qs.filter(q=>q.pick===q.id);
+ const pct=Math.round(points(qs)*100/qs.length);
+ const split=[true,false].map(value=>{
+ const part=qs.filter(q=>q.showWord===value);
+ return part.length?'<div class="row history"><span>'+(value?'Word → meaning':'Meaning → word')+'</span><b>'+mark(part)+'</b></div>':''
+ }).join('');
+ let buttons=active?'<button class="primary" onclick="render()">Resume current exam</button>':(bad.length?'<button class="primary" onclick="create(log['+index+'],true)">Practise missed words ('+bad.length+')</button>':'')+'<button '+(!bad.length?'class="primary"':'')+' onclick="newExam()">New mixed exam</button>';
+ put('<article><div class="prompt alt score"><div class="dial" style="--p:'+pct+'%"><b>'+pct+'%</b></div><div><div class="label">'+(r.full?'Exam':'Revision')+' result</div><h1 id="title" tabindex="-1">'+mark(qs)+' correct</h1><p class="muted">'+when(r)+'</p></div></div><div class="pad">'+split+
+ '<p>'+(bad.length?'Review the correct pairs below. Practise the missed words in the other direction.':'Excellent! You matched every word correctly.')+'</p><div class="actions">'+buttons+'</div>'+
+ (bad.length?'<h2>Words to revise</h2>'+bad.map(row).join(''):'')+
+ (good.length?'<details><summary>Correct pairs ('+good.length+')</summary>'+good.map(row).join('')+'</details>':'')+'</div></article>')
+}
+function historyView(){
+ const rows=log.map((r,index)=>'<div class="row history"><div><strong>'+(r.full?'Exam':'Revision')+' · '+mark(r.qs)+'</strong><div class="muted">'+when(r)+'</div></div><button onclick="results('+index+')">Review</button></div>').reverse().join('');
+ put('<article><div class="prompt"><div class="label">Vocabulary</div><h1 id="title" tabindex="-1">My marks</h1></div><div class="pad"><p class="muted">Marks are kept in this browser on this device. Private browsing or clearing website data can erase them.</p><div class="actions">'+(active?'<button class="primary" onclick="render()">Resume '+(active.full?'exam':'revision')+'</button>':'<button class="primary" onclick="newExam()">New mixed exam</button>')+'</div>'+(rows||'<p>Finish the exam to see your first mark.</p>')+'</div></article>');
+ $('marks').textContent=active?'Resume':'Latest result';$('marks').onclick=()=>active?render():results(log.length-1)
+}
+try{
+ const raw=localStorage.getItem(key);
+ if(raw){const data=JSON.parse(raw);if(!Array.isArray(data.log)||!data.log.every(r=>valid(r,true))||(data.active&&!valid(data.active,false)))throw Error();
+ log=data.log;active=data.active}
+}catch{canWrite=false}
+if(active)render();else if(log.length)results(log.length-1);else newExam();
+</script></body></html>
