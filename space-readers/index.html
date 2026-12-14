@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172548">
+<title>Space Readers · Grade 6</title>
+<style>
+*{box-sizing:border-box}
+:root{font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172548;background:#f0f4fa}
+body{margin:0;padding-bottom:42px}
+header{background:#172548;color:white;padding:16px max(16px,calc((100% - 760px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;gap:12px;align-items:center;font-size:21px;letter-spacing:-.5px;font-weight:750}
+.brand svg{width:48px;height:48px}
+small,.label{font-size:13px;letter-spacing:1.3px;font-weight:750;text-transform:uppercase}
+.brand small{display:block;color:#aed8ff;font-size:11px}
+button{font:inherit;line-height:1.35;font-weight:650;cursor:pointer;min-height:48px;padding:12px 19px;border:1.5px solid #c8d3e5;border-radius:14px;background:#fff;color:inherit;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #c47812;outline-offset:3px}
+header button{background:#273b66;border-color:#45577a;font-size:15px;min-height:44px}
+button:disabled{background:#e5eaf3;color:#5c687f;cursor:default;border-color:transparent}
+main{width:min(760px,calc(100% - 32px));margin:26px auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress{color:#43516c;font-size:15px;font-weight:600}
+.track{display:flex;gap:5px;margin:11px 0 20px}
+.track span{height:7px;border-radius:7px;background:#ced9eb;flex:1}
+.track .filled{background:#168074}.track .current{background:#5951ca}
+article{border:1px solid #d9e1ef;background:white;border-radius:24px;box-shadow:0 6px 18px #26365f0a;overflow:hidden}
+.pad{padding:26px 30px}
+.prompt{background:#eeecff;padding:25px 30px 28px;color:#211e50}
+.prompt.alt{background:#dff5ef;color:#0d403b}
+.label{color:#5143b3}.alt .label{color:#11665d}
+h1,h2,p{margin:0}h1{line-height:1.28;letter-spacing:-.7px;font-size:clamp(27px,4vw,37px);margin-top:8px;outline:none}h1.definition{font-size:clamp(21px,3.4vw,26px);letter-spacing:-.3px}
+h2{font-size:21px;margin:6px 0 14px}p{margin-top:8px}.muted{color:#52617c;font-size:15px}
+.part{font-size:15px;font-weight:600;letter-spacing:0;vertical-align:middle;color:#585481}
+#options{display:grid;gap:11px;padding:22px 30px}
+.option{display:flex;align-items:center;gap:14px;text-align:left;padding:13px 16px;font-weight:550;line-height:1.4;min-height:64px}
+.letter{display:grid;place-items:center;background:#edf1f8;color:#475772;width:34px;height:34px;flex:none;border-radius:10px;font-size:15px;font-weight:750}
+@media(hover:hover){button:not(:disabled):hover{border-color:#6059cd}.primary:not(:disabled):hover{background:#4136ac}}
+.option[aria-pressed=true]{border-color:#5248c1;background:#f4f2ff;box-shadow:inset 0 0 0 1px #5248c1}
+.option[aria-pressed=true] .letter,.primary{background:#5145bc;color:#fff;border-color:#5145bc}
+footer{padding:18px 30px;border-top:1px solid #e3e9f3}
+.hint{text-align:center;margin-top:15px;font-size:14px;color:#51607c}
+#warning{background:#ffedb8;text-align:center;color:#663c0d;padding:8px}#warning:empty{display:none}
+.score{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.dial{width:108px;height:108px;border-radius:100%;display:grid;place-items:center;background:conic-gradient(#0e8576 var(--p),#c8e2df 0)}
+.dial b{display:grid;place-items:center;background:white;border-radius:100%;width:88px;height:88px;font-size:25px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+.correction{border-top:1px solid #e1e6ee;padding:16px 0}.correction strong{font-size:19px}.correction p{margin-top:4px}
+.miss{font-size:15px;color:#8e431e}.tag{font-size:13px;font-weight:700;letter-spacing:.4px;color:#6b5e8b;margin-bottom:5px}
+summary{padding:13px 0;cursor:pointer;font-weight:650}
+.history{border-top:1px solid #dce3ef;padding:14px 0}
+@media(max-width:560px){header{padding:12px}.brand{font-size:18px;gap:6px}.brand svg{width:35px}header button{padding:8px 12px;font-size:14px}main{width:calc(100% - 22px);margin-top:18px}.pad,.prompt,#options,footer{padding:17px}.option{font-size:16px;padding:11px;gap:10px}.track{gap:3px;margin-bottom:15px}.label,small{font-size:12px}.score{gap:14px}.dial{width:86px;height:86px}.dial b{width:70px;height:70px;font-size:20px}.progress{font-size:14px}}
+
+.links{display:flex;gap:7px}.books{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.books article{display:flex;flex-direction:column;align-items:flex-start;padding:22px}
+.books h2{line-height:1.25;font-size:23px;margin:14px 0 6px}.books p{margin:0 0 18px}.books button{margin-top:auto}
+.books article:before{content:'';width:52px;height:6px;border-radius:5px;background:var(--ink);margin-bottom:16px}
+.books small{color:var(--ink)}.label{letter-spacing:1px}
+.paras p{display:grid;grid-template-columns:28px 1fr;gap:10px;line-height:1.65;margin:0 0 17px}
+.paras p:last-child{margin-bottom:0}.paras p>span:first-child{font:700 14px/28px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center;border-radius:9px;background:#e9effb;height:28px;color:#405278}
+.paras{font:19px/1.65 Georgia,serif}.paras p.hot{background:#fff5ce;border-radius:8px;padding:6px}
+.look{margin:0 30px 18px;border-top:1px solid #d9e1ef}
+summary{color:#40359b}.note{background:#fff4da;border-radius:15px;margin:16px 0;padding:17px}
+.note summary{padding-bottom:2px}.note h2{margin-bottom:4px}.note p{margin-top:4px}
+.why{border-left:3px solid #24968a;padding-left:12px;margin-top:12px}
+button{font-size:16px}.tag{font-weight:750;color:#5c5283}.option{font-size:17px}.score h1{font-size:27px}
+@media(max-width:600px){.books{grid-template-columns:1fr}.books article{padding:18px}.books h2{font-size:21px}.links button{font-size:14px;padding:7px 10px}.look{margin:0 16px 12px}.brand svg{display:none}.paras{font-size:18px}.brand{font-size:16px}.brand small{font-size:10px}.option{font-size:16px}header{flex-wrap:wrap}.links{gap:5px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 60 60" aria-hidden="true"><g transform="rotate(-28 30 30)"><circle cx="30" cy="30" r="18" fill="#c2b7ff"/><path d="M15 21Q28 26 46 23M14 37Q28 42 43 39" stroke="#9081e4" stroke-width="4" fill="none"/><path d="M12 26C-13 31 12 39 33 37S70 30 48 26" fill="none" stroke="#ffda84" stroke-width="4" stroke-linecap="round"/></g><path fill="#fff" d="M10 4l2 6 5 2-5 2-2 6-2-6-5-2 5-2zM49 42l1.5 4.5L55 48l-4.5 1.5L49 54l-1.5-4.5L43 48l4.5-1.5z"/></svg><div><small>Grade 6</small>Space Readers</div></div>
+<div class="links"><button onclick="home()">Readings</button><button onclick="historyView()">My marks</button></div>
+</header>
+<div role="alert" id="warning"></div><main id="app"></main>
+<noscript>Open this page with JavaScript enabled to take the reading quizzes.</noscript>
+<script>
+const texts=[
+{
+title:'So you want to be an astronaut…',type:'Article',sections:[
+'What would it take to become an astronaut? According to the article, you need to be extremely fit and have a university degree in engineering, science or mathematics. It helps if you are a military pilot with over 1,000 hours of flying experience. Even after selection, you could spend two years facing gruelling tests.',
+'One machine spins you to recreate the powerful G-forces of space travel. The pressure can squeeze the air from your lungs. You learn ways to keep from losing your sight or passing out during the test.',
+'A flight simulator recreates a different problem. Imagine being 22,000 feet up with too little oxygen in your body. This is called hypoxia. You might feel light-headed, and your face, hands and feet might feel numb.',
+'Trainers have two nicknames for the KC-135 aeroplane. It climbs steeply and plunges back down, over and over. At the top of each climb, everyone floats for about 20 seconds. That explains “The Weightless Wonder”. The ride can also make people sick, which explains “The Vomit Comet”.',
+'How do you practise repairing a spacecraft while floating? You spend up to seven hours underwater. The pool holds 22.7 million litres of water and a life-size model of a space vehicle that needs repairs. This prepares you for a spacewalk, when you work outside the spacecraft at the end of a cable.',
+'The dunker recreates an aircraft crashing into water. A trainee sits strapped into the pilot’s seat as the water rises past the legs, chest, neck and mouth. Once underwater, the trainee has to get free of the harness, leave through the window and reach the surface, all without panicking.',
+'Even then, the training continues. You practise public speaking so you can tell large audiences about your experiences. You learn about medical emergencies and survival in extreme conditions. You also study Russian so you can talk with other astronauts on the International Space Station. Only then are you ready for space.'
+],
+qs:[
+'3|1,7|Which heading fits the whole article best?|What it takes to get ready for space|Why pilots learn to speak to audiences|How to repair a spacecraft in a pool|The first flight of the KC-135|The article starts with qualifications, describes several tests and ends with other skills astronauts need.',
+'0|1|Which experience does the writer say helps, without saying everyone must have it?|Over 1,000 hours of flying as a military pilot|A degree in one of the subjects listed|Being extremely fit|Completing training before travelling into space|The phrase “it helps” introduces the flying experience. The writer uses “need” for fitness and a degree.',
+'1|2,3|Which two experiences does the article match correctly?|Spinning machine — strong G-forces. Flight simulator — low oxygen.|Spinning machine — low oxygen. Flight simulator — strong G-forces.|Spinning machine — floating. Flight simulator — escaping a cabin.|Spinning machine — underwater repairs. Flight simulator — public speaking.|The spinning machine recreates pressure. The simulator recreates conditions high in the air.',
+'0|3|Which details help you work out what hypoxia means?|Too little oxygen, light-headedness and numbness|A steep climb, floating and feeling sick|A safety harness and water filling a cabin|Spinning quickly and pressure on the lungs|The simulator paragraph names the oxygen shortage and then describes how the body feels.',
+'2|4|Why are both nicknames for the KC-135 suitable?|Passengers float briefly, but the ride may also make them sick.|The plane takes people to space and then brings them home.|The plane has two different groups of trainers.|One name describes a pool and the other describes a flight.|The names point to two effects of the same flight, floating and feeling sick.',
+'1|5|Why is a life-size model placed in the pool?|To practise repairs while floating, as on a spacewalk|To teach trainees to swim to a cabin window|To measure how much water a space vehicle can hold|To test how high the aeroplane can climb|The model gives trainees something realistic to repair while the water helps them float.',
+'3|6|Why does the writer describe the water reaching one part of the body after another?|To help readers feel the growing tension as the cabin fills|To compare the height of different trainees|To explain how the pool was built|To show that the water level stays the same|Following the water from the legs to the mouth makes readers imagine the pressure to stay calm.',
+'2|6,7|A trainee passes the dunker test. What would be wrong with saying the trainee is ready for space straight away?|There are still communication, emergency and survival skills to learn.|The dunker has to be repeated for two more years.|Only a pilot can move on to the space station.|The trainee still has to earn a university degree after training.|The last paragraph lists several tasks that remain even after the physical challenges.'
+],
+oral:['How are the pool and the dunker different, even though both use water?','The pool lets trainees practise repairs while floating. The dunker tests whether they can escape a flooded cabin calmly.']
+},
+{
+title:'Pan aboard The Unicorn',type:'Short story',sections:[
+'I’m Pan, the only survivor aboard The Unicorn, a spaceship travelling towards a new planet. The alarm sounded about twenty seconds ago. I switched off my music, took out my headphones and opened the ship’s manual on my screen.',
+'The manual says that thirty seconds after the alarm sounds, all power will go to the automatic repair system. My screen counts down from five and goes blank. The cabin lights fade to a dull red. I remember how far I am from anyone else. Fear hits my stomach like a kick.',
+'I run to the cockpit. It is dark. Usually the display lights up the room as it checks the engines, maps, steering and air supply. Now I see only an error message. The estimated repair time is four minutes.',
+'Outside, I watch stars pass and bright streaks flash as meteors burn up. I can hear the engines whirring in the distance. Then the sound changes. The nose of the ship seems to dip. I lean forward and feel as if we are speeding up.',
+'My voice shakes as I ask the computer to show our speed.',
+'Silence.',
+'The screen gives a new repair estimate of two minutes. It goes blank, flashes white and shows “Rebooting…” For a moment I feel relieved. Thirty seconds later, another word appears. “Failed.”',
+'The ship lurches and drops. I am tipping out of my seat. My fingers fumble as I fasten the safety harness. Staring at the darkness, I feel trapped in a “tiny tin can” plunging through space. Tears sting my eyes. I grip the chair with sweaty hands, shut my eyes and try to keep breathing.'
+],
+qs:[
+'0|1|Which detail makes this emergency especially difficult for Pan?|Pan is the only survivor on the ship.|Pan has just turned the music off.|The ship has a manual on a screen.|The ship is travelling to a new planet.|Being the only survivor means there is nobody else on board to help.',
+'1|2|What best explains the sudden change in the screen and cabin lights?|Power is being sent to the automatic repair system.|Pan has switched off the music.|The ship has reached its destination.|The meteors have blocked the light from the stars.|The manual explains where the power will go after the alarm. The countdown and darkness follow.',
+'2|3|Why does Pan describe what the cockpit normally looks like?|To show how unusual and worrying the darkness is|To explain why the cabin lights are red by design|To show how Pan learnt to read maps|To prove that the engines are already repaired|The usual display is full of light and useful information. Now there is only an error message.',
+'0|4|What causes the bright streaks outside the ship?|Meteors burning up|The cockpit lights coming back on|The countdown reaching zero|The screen flashing white|Pan sees the streaks outside as the meteors burn. The white screen flash comes later.',
+'1|4,5|Why does Pan ask the computer for the ship’s speed?|The engine sound changes and the ship seems to dip and accelerate.|The manual says to ask for the speed after thirty seconds.|The screen says the ship has reached the new planet.|Pan needs to know how fast the meteors are moving.|The sound and movement give Pan a reason to suspect the ship is speeding up.',
+'3|5,6,7|What effect does the single word “Silence.” have on the reader?|It makes the reader pause and wait with Pan for an answer.|It explains that all repairs are complete.|It tells us that Pan has stopped being afraid.|It shows that Pan has turned off the alarm.|The pause comes directly after a frightened question. The reader is left waiting, just like Pan.',
+'2|7|Why does Pan feel relieved only briefly?|The computer seems to be restarting, but the restart fails.|The repair time rises from two minutes to four.|Another survivor answers and then leaves.|The ship stops falling when the screen flashes.|“Rebooting…” gives Pan hope. The word “Failed” takes that hope away.',
+'3|8|What does the image of a “tiny tin can” suggest about Pan’s feelings?|Pan feels small and unprotected in the vast darkness.|Pan thinks the ship is moving in a circle.|Pan feels safe because the ship is made of metal.|Pan has discovered what the ship is built from.|The small, fragile image contrasts with the enormous space outside. Pan’s tears and grip on the chair support this reading.'
+],
+oral:['Does Pan show fear and still take action? Give one clue for each.','Pan’s voice shakes or Pan’s hands sweat. Even so, Pan checks the manual, asks about the speed or clips on the harness.']
+},
+{
+title:'Cas and the black hole',type:'Science fiction',sections:[
+'Cas woke with a start. For a few moments he could not remember where he was. Stars shone through the window, but the room was dim. Blue light came from the monitors. He undid the belt holding him in place and rubbed his eyes.',
+'His clothes were soaked with sweat and his mouth tasted sour. He was anxious, but he had to “hold his nerve”. A dream kept slipping away from him. A white horse stood among maple trees. Was it a memory of home? The images flickered like a film running at the wrong speed.',
+'Cas smoothed his clothes, drank some water and straightened his shoulders. At the entrance to the bridge, the horse and the sweet smell of maple trees came back to him. He pushed the memory away and tried to look confident.',
+'He heard computers humming and the quiet, urgent voices of Premila and Niki. He had thought the pounding in his ears was his pulse. Now he realised he was hearing the engines straining.',
+'Niki told him that the navigation system had malfunctioned. Premila explained that the ship had drifted far off course. Something was pulling them towards Monocerotis.',
+'Cas recognised the name. Suddenly he felt cold. Monocerotis was a black hole. In the story, Cas remembers that its extreme gravity could tear a spacecraft apart and crush the crew if they came too close.',
+'He hurried to the control panel and switched on the main screen. Golden light swirled around a tiny point of complete darkness. The sight was frightening and beautiful at the same time. Perhaps no one had ever seen it like this before. Cas felt like an insignificant speck. He struggled to look away.',
+'In a steady voice, Cas asked Niki whether they could reverse course. She turned the dials and looked up, her face lined with worry. The engines were already working hard just to hold the ship in place. Even a small loss of power could let the black hole pull them in.'
+],
+qs:[
+'0|1,2|Which detail shows that Cas is confused when he wakes?|He needs time to remember where he is.|He knows exactly why the ship has changed direction.|He asks Niki to reverse course.|He remembers the danger of Monocerotis.|His surroundings do not make sense to him straight away. The question about reversing comes much later.',
+'3|2,3|What does “hold his nerve” mean here?|Stay calm enough to act despite feeling afraid|Keep thinking about the dream until it becomes clear|Hold on to the belt while sleeping|Try to hear the engines more clearly|Cas feels anxious, but he steadies himself and tries to look confident before joining the others.',
+'2|2,3|Which detail suggests that the dream might be connected to home?|Cas wonders about home when the horse and trees come to mind.|Niki recognises the horse on the main screen.|Premila says they are travelling towards the maple trees.|Cas sees a white horse through the ship’s window.|Cas himself wonders about a link to home. The story leaves that link uncertain.',
+'0|4|What does Cas finally realise about the pounding sound?|It comes from the struggling engines.|It comes from his own heartbeat.|It comes from the voices of his friends.|It comes from a film on a monitor.|Cas first thinks he hears his pulse, but he later identifies the engines as the source.',
+'1|5,6|What puts the crew in danger?|Navigation fails and the ship drifts towards a black hole.|The crew reverses course and loses the stars from view.|Cas turns on a monitor and shuts off the engines.|The ship deliberately changes course to get a better view.|Niki identifies the fault. Premila explains where the ship has drifted as a result.',
+'2|6,7|Why is it hard for Cas to look away even though he knows the danger?|The sight is beautiful and may be unlike anything anyone has seen.|He has forgotten why the black hole is dangerous.|He is looking for the maple trees on the screen.|He expects the darkness to disappear when he looks away.|Cas is frightened and fascinated at once. He wonders if the crew might be the first to see this view.',
+'3|7|What is the writer showing by calling Cas an “insignificant speck”?|How small he feels beside the enormous sight|How far he is standing from the control panel|How hard it is for Niki to see him|How the blue light changes the colour of his clothes|A speck is tiny. The comparison helps the reader imagine the difference between Cas and the vast scene.',
+'1|8|Why might reversing course be so difficult?|The engines are barely keeping the ship in place.|Cas cannot remember where the bridge is.|The main screen has gone dark again.|Niki has already switched the engines off.|Niki says that even a slight drop in power could pull them in. Holding still already takes great effort.'
+],
+oral:['How do Cas’s feelings differ from the way he tries to appear? Give two clues.','He is anxious and sweating, yet he straightens his shoulders and speaks steadily. He tries to look confident while feeling afraid.']
+},
+{
+title:'Hiroyuki and Pilot X7',type:'Story extract',sections:[
+'Loud knocking woke Hiroyuki. A girl was leaning over his sleep pod, shouting for him to get up. Her voice sounded muffled through the plastic lid. Still sleepy, he asked whether they were nearly there and whether something was wrong.',
+'The girl pressed a red button above his head. The pod opened with a hiss. Hiroyuki stood up and asked what was happening. With fear in her eyes, the girl whispered that everyone else had gone. She said her parents, the other passengers and the crew had all disappeared.',
+'Hiroyuki turned towards the place where his mum had been sleeping beside him. Her pod was gone. When he went to sleep, there had been a long row of people getting into pods. Now he saw empty white space in a huge white room.',
+'A metallic voice introduced itself as Captain Pilot X7. It called Hiroyuki “Passenger 72350” and ordered him to return to his pod for “re-sleeping”.',
+'The girl told him to ignore the voice. It was only a computer, she said, and it could not hurt him. The voice told him to ignore the human and return to his pod before he came to any harm.',
+'The girl tugged at Hiroyuki’s sleeve and urged him to hurry. She pushed the door button. As the door slid open, Pilot X7 warned Hiroyuki that it would take action if he did not return to the pod.',
+'Hiroyuki peered timidly into a dark, silent corridor. The girl pushed him through the doorway, telling him to move before it was too late.'
+],
+qs:[
+'0|1,2|What wakes Hiroyuki, and what opens the pod?|Loud knocking wakes him. The girl presses the red button to open it.|The hiss wakes him. Pilot X7 presses the door button.|Pilot X7 wakes him. His mum lifts the lid.|The door wakes him. He presses the button himself.|The knocking comes first. The hiss happens only after the girl presses the red button.',
+'3|1|The girl is shouting. Why does her voice sound “muffled”?|The plastic lid makes her voice less clear.|She is speaking from the far end of the corridor.|The computer is using her voice.|She is whispering because the door is open.|The lid is between them. It softens the sound even though she is speaking loudly.',
+'2|2,3|Which discovery gives Hiroyuki the strongest reason to believe the girl?|His mum’s pod and the long row of pods are missing.|The lid opens when the girl presses the button.|The girl knows how to open the door.|The metallic voice knows his passenger number.|He remembers his mum beside him and a row of pods. The empty space is evidence he can see for himself.',
+'0|4,5|What does Pilot X7 want Passenger 72350 to do?|Go back into the pod and sleep again|Find the other passengers in the corridor|Help the girl open the sleep room door|Look for his mum in the next pod|Pilot X7 repeatedly orders Hiroyuki back to the pod for “re-sleeping”.',
+'1|5,6|Why does Hiroyuki have a difficult choice to make?|The girl and Pilot X7 give him opposite instructions about what is safe.|Both want him to leave but disagree about which door to use.|He cannot hear either of them through the lid.|The girl and Pilot X7 both ask him to go back to sleep.|The girl urges him to leave. The voice warns him against leaving. He cannot follow both instructions.',
+'2|6,7|Which actions best show that the girl thinks time is running out?|She tugs his sleeve and pushes him through the door.|She remembers the row of sleep pods.|She asks whether they are nearly there.|She waits for Pilot X7 to open the door.|Her actions hurry Hiroyuki along. Her warning about being too late supports the same idea.',
+'3|7|How does the description of the corridor affect the ending?|The darkness and silence make the next step feel uncertain.|It tells us the other passengers are waiting safely outside.|It proves that the girl knows exactly where to go.|It shows that Pilot X7 has stopped working.|The reader cannot see what is ahead. Hiroyuki’s timid glance adds to the suspense.',
+'1|2,7|Which question is still unanswered when the extract ends?|What happened to the missing passengers and crew?|Who pressed the red button above the pod?|What number did Pilot X7 use for Hiroyuki?|Did the girl get Hiroyuki through the doorway?|The girl reports that everyone has gone, but the extract ends without explaining how or why.'
+],
+oral:['Can we be certain that Pilot X7 cannot hurt Hiroyuki? Explain using both voices.','The girl says it cannot hurt him, but Pilot X7 warns that it may take action. The extract ends before we learn whether it can carry out the threat.']
+}
+];
+const $=id=>document.getElementById(id);
+const skills=['Finding details','Causes and connections','Using clues','The writer’s words'];
+const tips=['Look for exactly who did what. Check what happened first.','Find the problem and trace what happened because of it.','Choose an idea you can support with a specific action or detail.','Reread the phrase. What does it make you picture or feel?'];
+const tones=['#5145bc','#106c62','#a24d16','#355992'];
+const key='grade6.space.reading.1';
+let log=[],work={},write=true;
+function unpack(t,id){
+ const [s,refs,prompt,...opts]=texts[t].qs[id].split('|'),why=opts.pop();
+ return {s:+s,refs:refs.split(',').map(Number),prompt,opts,why}
+}
+const validT=t=>Number.isInteger(t)&&t>=0&&t<texts.length;
+const validIndex=i=>Number.isInteger(i)&&i>=0&&i<8;
+function valid(r,done){
+ return r&&validT(r.t)&&Number.isSafeInteger(r.time)&&r.time>0&&r.time<8640000000000000&&typeof r.retry==='boolean'&&Array.isArray(r.rows)&&r.rows.length>0&&r.rows.length<=8&&(r.retry||r.rows.length===8)&&Number.isInteger(r.pos)&&r.pos>=0&&r.pos<r.rows.length&&new Set(r.rows.map(a=>a.id)).size===r.rows.length&&r.rows.every(a=>validIndex(a.id)&&Array.isArray(a.order)&&a.order.slice().sort().join(',')==='0,1,2,3'&&a.order.every(Number.isInteger)&&(a.order.includes(a.pick)||(!done&&a.pick===null)))
+}
+try{
+ const data=JSON.parse(localStorage.getItem(key)||'{"log":[],"work":{}}');
+ if(!data.log.every(r=>valid(r,true))||!Object.entries(data.work).every(([t,r])=>valid(r,false)&&String(r.t)===t))throw Error();
+ log=data.log;work=data.work;
+}catch{write=false}
+function save(){
+ try{if(!write)throw Error();localStorage.setItem(key,JSON.stringify({log,work}));$('warning').textContent=''}
+ catch{$('warning').textContent='Progress is only available in this tab. Keep it open to finish.'}
+}
+function shuffle(a){
+ const copy=a.slice();for(let n=copy.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[copy[j],copy[n]]=[copy[n],copy[j]]}return copy
+}
+function put(html){
+ $('app').innerHTML=html;$('title').focus({preventScroll:true});window.scrollTo(0,0)
+}
+const btn=(txt,fn,main=false)=>'<button class="'+(main?'primary':'')+'" onclick="'+fn+'">'+txt+'</button>';
+const score=rows=>rows.filter(a=>a.pick===0).length;
+const mark=rows=>score(rows)+' / '+rows.length;
+const heading=txt=>'<h1 id="title" tabindex="-1">'+txt+'</h1>';
+const latest=t=>log.filter(r=>r.t===t&&!r.retry).pop();
+const dateOf=r=>new Date(r.time).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function home(){
+ const count=texts.filter((_,t)=>latest(t)).length;
+ put('<article><div class="prompt"><div class="label">Reading comprehension · '+count+' of 4 complete</div>'+heading('Travels in space')+'<p>Read a passage, then try eight questions. Look back at the text whenever you need a clue.</p></div></article><div class="books">'+texts.map((b,t)=>{
+ const last=latest(t),now=work[t];
+ return '<article style="--ink:'+tones[t]+'"><small>'+b.type+'</small><h2>'+b.title+'</h2><p class="muted">'+(now?now.rows.filter(a=>a.pick!==null).length+' of '+now.rows.length+' answered':last?'Latest quiz · '+mark(last.rows):b.sections.length+' paragraphs · 8 questions')+'</p>'+btn(now?'Continue':'Read passage',now?'question('+t+')':'readText('+t+')',true)+'</article>'
+ }).join('')+'</div><p class="hint">Short retellings based on the pages in your book. Paragraph numbers refer to this page.</p>')
+}
+function passage(t,refs=[]){
+ return '<div class="paras">'+texts[t].sections.map((p,n)=>'<p class="'+(refs.includes(n+1)?'hot':'')+'"><span>'+(n+1)+'</span><span>'+p+'</span></p>').join('')+'</div>'
+}
+function readText(t){
+ const b=texts[t],last=latest(t);
+ put('<article><div class="prompt"><div class="label">'+b.type+' · Retold for Grade 6</div>'+heading(b.title)+'</div><div class="pad">'+passage(t)+'</div><footer class="row">'+(last?btn('Last report','report('+log.indexOf(last)+')'):btn('All readings','home()'))+btn(work[t]?'Continue quiz':'Start quiz','begin('+t+')',true)+'</footer></article>')
+}
+function begin(t,previous=-1){
+ if(!work[t]){
+ const ids=previous<0?texts[t].qs.map((_,j)=>j):log[previous].rows.filter(a=>a.pick!==0).map(a=>a.id);
+ if(!ids.length)return;
+ work[t]={t,retry:previous>=0,time:Date.now(),pos:0,rows:ids.map(id=>({id,order:shuffle([0,1,2,3]),pick:null}))};save()
+ }
+ question(t)
+}
+function question(t){
+ const r=work[t],n=r.pos,a=r.rows[n],q=unpack(t,a.id),last=n===r.rows.length-1;
+ put('<div class="row progress"><b>'+texts[t].title+'</b><span>'+(r.retry?'Revision':'Question')+' '+(n+1)+' of '+r.rows.length+'</span></div><div class="track">'+r.rows.map((x,j)=>'<span class="'+(j===n?'current':x.pick===null?'':'filled')+'"></span>').join('')+'</div><article><div class="prompt"><div class="label">'+skills[q.s]+'</div><h1 id="title" tabindex="-1" class="definition">'+q.prompt+'</h1></div><div id="options"></div><details class="look"><summary>Look back at the passage</summary>'+passage(t)+'</details><footer class="row">'+btn(n?'Back':'Pause',n?'step('+t+',-1)':'home()')+'<button class="primary" id="next" onclick="step('+t+',1)">'+(last?'Finish & see mark':'Next question')+'</button></footer></article><div class="hint">You can change your answers before finishing.</div>');
+ a.order.forEach((k,j)=>{
+ const b=document.createElement('button');b.className='option';b.innerHTML='<span class="letter">'+'ABCD'[j]+'</span><span>'+q.opts[k]+'</span>';
+ b.onclick=()=>{a.pick=k;save();update()};$('options').append(b)
+ });
+ function update(){Array.from($('options').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(a.order[j]===a.pick)));$('next').disabled=a.pick===null}
+ update()
+}
+function step(t,delta){
+ const r=work[t];if(!r||r.pos+delta<0||(delta===1&&r.rows[r.pos].pick===null))return;
+ if(r.pos+delta<r.rows.length){r.pos+=delta;save();return question(t)}
+ if(r.rows.some(a=>a.pick===null))return;
+ r.time=Date.now();log.push(r);delete work[t];save();report(log.length-1)
+}
+function breakdown(list){
+ return skills.map((name,s)=>{
+ const arr=list.flatMap(r=>r.rows.filter(a=>unpack(r.t,a.id).s===s));
+ return arr.length?'<div class="history"><div class="row"><b>'+name+'</b><strong>'+mark(arr)+'</strong></div>'+(score(arr)<arr.length?'<p class="muted">'+tips[s]+'</p>':'')+'</div>':''
+ }).join('')
+}
+function explanation(t,a){
+ const q=unpack(t,a.id);
+ return '<div class="correction"><div class="tag">'+skills[q.s]+'</div><strong>'+q.prompt+'</strong>'+(a.pick?'<p class="miss">Your choice · '+q.opts[a.pick]+'</p>':'')+'<p><b>✓ '+q.opts[0]+'</b></p><div class="why">'+q.why+'</div><details><summary>Evidence · Paragraph'+(q.refs.length>1?'s ':' ')+q.refs.join(' and ')+'</summary>'+q.refs.map(n=>'<p><b>'+n+'.</b> '+texts[t].sections[n-1]+'</p>').join('')+'</details></div>'
+}
+function report(index){
+ const r=log[index],t=r.t,b=texts[t],wrong=r.rows.filter(a=>a.pick!==0),right=r.rows.filter(a=>a.pick===0),pct=Math.round(100*score(r.rows)/r.rows.length);
+ const actions=work[t]?btn('Resume current quiz','question('+t+')',true):(wrong.length?btn('Retry missed questions','begin('+t+','+index+')',true):'')+btn('Read again','readText('+t+')');
+ put('<article><div class="prompt alt score"><div class="dial" style="--p:'+pct+'%"><b>'+pct+'%</b></div><div><div class="label">'+(r.retry?'Revision':'Quiz')+' · '+mark(r.rows)+' correct</div>'+heading(b.title)+'</div></div><div class="pad"><h2>Reading skills</h2>'+breakdown([r])+'<div class="actions">'+actions+btn('All readings','home()')+'</div>'+
+ '<div class="note"><h2>Explain it aloud</h2><p>'+b.oral[0]+'</p><p class="muted">Use two details from the text. This part is ungraded.</p><details><summary>Show a sample answer</summary><p>'+b.oral[1]+'</p></details></div>'+
+ (wrong.length?'<h2>Questions to revisit</h2>'+wrong.map(a=>explanation(t,a)).join(''):'<h2>Every answer was correct!</h2>')+
+ (right.length?'<details><summary>Correct answers and evidence ('+right.length+')</summary>'+right.map(a=>explanation(t,a)).join('')+'</details>':'')+'</div></article>')
+}
+function historyView(){
+ const list=texts.map((_,t)=>latest(t)).filter(Boolean);
+ put('<article><div class="prompt">'+heading('My marks')+'<p>'+list.length+' of 4 passages completed</p></div><div class="pad">'+(list.length?'<h2>Latest quizzes · '+mark(list.flatMap(r=>r.rows))+'</h2>'+breakdown(list)+'<h2>All attempts</h2>':'<p>Finish a quiz to see your reading skills here.</p>')+
+ log.map((r,j)=>'<div class="row history"><div><strong>'+texts[r.t].title+' · '+mark(r.rows)+'</strong><div class="muted">'+(r.retry?'Revision':'Quiz')+' · '+dateOf(r)+'</div></div>'+btn('See report','report('+j+')')+'</div>').reverse().join('')+'<p class="muted">Only your latest full quiz for each reading counts towards the total. Marks stay in this browser. Clearing site data or using private browsing may erase them.</p><div class="actions">'+btn('All readings','home()',true)+'</div></div></article>')
+}
+home();
+</script></body></html>
