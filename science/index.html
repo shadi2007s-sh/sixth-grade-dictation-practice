@@ -223,6 +223,49 @@ const showHome=home;
 home=function(){showHome()
 if(allDone()&&!S[0].revised)app.insertAdjacentHTML('afterbegin',`<div class="tip"><b>All lessons complete.</b><p>Do the revision to unlock the final exam.</p>${btn('Start revision','finalRevision()')}</div>`)}
 home()
+const DAY=864e5
+function options(q,fn){return mix([1,2,3]).map(a=>`<button onclick="${fn}(this,${a===1})">${q[a]}</button>`).join(' ')}
+const plainStudy=study;
+study=function(i,s){plainStudy(i,s);if(!s||!app.querySelector('#advance'))return
+S[i].last=Date.now();save()
+const done=S[i].checks||(S[i].checks={})
+app.querySelectorAll('.panel').forEach((p,j)=>{if(j>1)return
+const k=i*6+(s-1)*2+j,q=skill(k).qs[4]
+p.insertAdjacentHTML('beforeend',`<div class="check tip" data-i="${i}" data-k="${k}" ${k in done?'data-done':''}><b>Quick check: ${q[0]}</b><div>${options(q,'checkTap')}</div><small aria-live="polite">${k in done?'Already answered':''}</small></div>`)})}
+function checkTap(b,ok){const c=b.closest('.check'),done=S[c.dataset.i].checks,k=c.dataset.k
+if(!(k in done)&&!ok)c.dataset.slip=1
+c.querySelector('small').textContent=ok?'✅ Correct':'Not yet. Read the card and try again.'
+if(ok){c.dataset.done='';if(!(k in done))done[k]=!c.dataset.slip;save()}}
+app.addEventListener('click',e=>{if(!e.target.closest('#advance'))return
+const c=app.querySelector('.check:not([data-done])')
+if(c){e.stopPropagation();c.querySelector('small').textContent='Answer this before going on.';c.scrollIntoView({block:'center'})}},true)
+
+function reviews(){const all=S[0].spaced||(S[0].spaced={})
+S.slice(0,6).forEach(a=>a.reports.forEach(r=>r.items.filter(e=>e.a!==0).forEach(e=>{
+if(!all[e.k]||r.date>all[e.k].miss)all[e.k]={miss:r.date,n:0,due:r.date+3*DAY}})))
+return all}
+const due=()=>Object.entries(reviews()).filter(([k,v])=>v.n<2&&v.due<=Date.now()).map(([k])=>+k)
+function review(){const k=due()[0]
+if(k===undefined)return home()
+const q=skill(k).qs[2+reviews()[k].n%2]
+show(`${btn('← All lessons','home()','plain')}<h1>Review: ${skill(k).name}</h1><div class="panel"><h3>${q[0]}</h3><div class="actions">${options(q,`reviewTap.bind(null,${k})`)}</div></div>`)}
+function reviewTap(k,b,ok){const v=reviews()[k]
+v.n=ok?v.n+1:0;v.due=Date.now()+(ok?7:3)*DAY;save()
+show(`<h1>${ok?'✅ Correct':'Not yet'}</h1>${ok?'':concept(k)}<div class="actions">${btn(due().length?'Next subject':'Done',due().length?'review()':'home()')}</div>`)}
+
+function summary(){
+const day=t=>t?new Date(t).toLocaleDateString('en-GB'):'Not yet'
+const rows=L.map((l,i)=>{const a=S[i],r=a.reports,c=Object.values(a.checks||{}),last=Math.max(a.last||0,...r.map(x=>x.date))
+return `<div class="panel"><h3>${l.title}</h3><p>First quiz: ${r.length?mark(r[0]):'not taken'} · Latest: ${r.length?mark(r[r.length-1]):'none'}</p><p>Quick checks right first time: ${c.filter(Boolean).length}/${c.length}</p><p>Last studied: ${day(last)}</p></div>`}).join('')
+const n={};S.slice(0,6).forEach(a=>a.reports.forEach(r=>r.items.filter(e=>e.a!==0).forEach(e=>n[e.k]=(n[e.k]||0)+1)))
+const top=Object.keys(n).sort((a,b)=>n[b]-n[a]).slice(0,5).map(k=>`<p>${skill(+k).name}: ${n[k]} wrong</p>`).join('')
+const exam=S[6].reports.filter(r=>r.kind==='Exam')
+show(`${btn('← All lessons','home()','plain')}<h1>Parent summary</h1><div class="panel"><h3>Weakest subjects</h3>${top||'<p>No wrong answers recorded.</p>'}<p>Final exam: ${exam.length?mark(exam[exam.length-1]):'not taken'}</p></div>${rows}`)}
+
+const baseHome=home;
+home=function(){baseHome();const n=due().length
+app.insertAdjacentHTML('afterbegin',`<div class="actions">${btn('Parent summary','summary()','')}${n?btn('Review '+n+' weak '+(n===1?'subject':'subjects'),'review()'):''}</div>`)}
+home()
 window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){S=JSON.parse(e.newValue);home()}})
 home()
 
