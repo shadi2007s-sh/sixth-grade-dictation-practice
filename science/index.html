@@ -6,7 +6,16 @@
 @media(hover:hover){button:not(:disabled):hover{border-color:#198169;box-shadow:0 3px 12px #15453815}.primary:hover,.gold:hover{filter:brightness(1.06)}.plain:hover{box-shadow:none!important;color:#146957}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero>svg{right:0;width:35%}.hero p{max-width:65%}.hero{padding:27px}.hero .actions{gap:12px}}
 @media(max-width:660px){body{font-size:16px}.hero{padding:22px}.hero>svg{width:110px;height:102px;right:-10px;top:-6px}.hero h1{font-size:33px;max-width:80%;margin-bottom:13px}.hero p{max-width:100%}.hero .actions{display:grid}.progress{width:100%}.grid{grid-template-columns:1fr;gap:12px}.card{padding:17px}.card .tag{margin-top:11px}.card h3{margin-bottom:14px}.badge{width:44px;height:44px;border-radius:12px}.badge svg{width:29px;height:29px}header .wrap{height:68px}header button{font-size:14px;padding:8px 11px}.logo{font-size:19px}main{padding-top:18px}.section{margin-top:23px}.exam{padding:18px}.row,.actions{gap:9px}.actions button{flex:auto}.history{font-size:15px}.history small{font-size:13px}.panel{border-radius:17px}.lab{padding:14px}.dots button{width:43px}.option{padding:12px}.narrow h1{font-size:27px}}
-[hidden]{display:none!important}.pic{font-size:22px;text-align:center;background:#e8f3ef;border-radius:12px;padding:14px;margin:12px 0}.sort{border-top:1px solid #cbd9d5;padding:12px 0}.sort span{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}</style></head><body>
+[hidden]{display:none!important}.pic{font-size:22px;text-align:center;background:#e8f3ef;border-radius:12px;padding:14px;margin:12px 0}.sort{border-top:1px solid #cbd9d5;padding:12px 0}.sort span{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.panel h2{color:#11695d;margin-bottom:8px}.panel>p{font-size:19px;line-height:1.65}
+.pic{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.pic button{font-size:22px;min-height:58px;background:white;border:2px solid #b9d8cf}
+.pic button.later{color:transparent;text-shadow:none;background:#d5e8e2;position:relative}
+.pic button.later::after{content:'Tap';position:absolute;inset:0;display:grid;place-items:center;color:#11695d;font-size:15px}
+.check{border:2px solid #ffcf62;border-radius:14px;padding:14px}.check div{display:grid;gap:8px;margin:10px 0}
+.check button,.sort button{min-height:52px}
+button.right{background:#d9f2df;border-color:#23834a}button.wrong{background:#fde6df;border-color:#c4533a}
+.sort.solved{background:#eef8f0}.score{font-weight:700;color:#11695d}
+</style></head><body>
 <header><div class="wrap"><button class="plain logo" id="brand" onclick="home()"></button><button onclick="historyView()" id="marks"></button></div></header>
 <div id="warning" role="alert"></div><main id="app" class="wrap" tabindex="-1"></main>
 <script>
@@ -266,6 +275,21 @@ const baseHome=home;
 home=function(){baseHome();const n=due().length
 app.insertAdjacentHTML('afterbegin',`<div class="actions">${btn('Parent summary','summary()','')}${n?btn('Review '+n+' weak '+(n===1?'subject':'subjects'),'review()'):''}</div>`)}
 home()
+function dressLesson(){
+app.querySelectorAll('.pic:not([data-ready])').forEach(el=>{el.dataset.ready=1;el.removeAttribute('aria-hidden')
+const parts=el.textContent.split(/\s*(?:→|·)\s*/).filter(Boolean);el.textContent=''
+parts.forEach((t,j)=>{const b=document.createElement('button');b.textContent=t
+if(j){b.className='later';b.setAttribute('aria-label','Show the next part')}
+b.onclick=()=>{b.classList.remove('later');b.removeAttribute('aria-label')};el.append(b)})})
+const rows=app.querySelectorAll('.sort')
+if(rows.length&&!app.querySelector('.score'))rows[0].insertAdjacentHTML('beforebegin',`<p class="score" aria-live="polite">Sorted 0 of ${rows.length}</p>`)}
+new MutationObserver(dressLesson).observe(app,{childList:true,subtree:true})
+app.addEventListener('click',e=>{const b=e.target.closest('.check button,.sort button');if(!b)return
+const box=b.closest('.check,.sort'),ok=b.getAttribute('onclick').includes('true')
+box.querySelectorAll('button').forEach(x=>x.classList.remove('wrong'));b.classList.add(ok?'right':'wrong')
+if(ok&&box.classList.contains('sort')){box.classList.add('solved')
+const all=app.querySelectorAll('.sort').length,n=app.querySelectorAll('.sort.solved').length
+app.querySelector('.score').textContent=n===all?'All '+all+' sorted. Well done!':'Sorted '+n+' of '+all}})
 window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){S=JSON.parse(e.newValue);home()}})
 home()
 
